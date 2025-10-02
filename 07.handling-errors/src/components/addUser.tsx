@@ -1,0 +1,19 @@
+import { addUser } from "~/lib/api";
+
+const log = console.log;
+
+export function AddUser() {
+  return (
+    <>
+      <form class="bg-red" action={addUser} method={"post"}>
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required />
+
+        <label for="isadmin">Is admin</label>
+        <input type="checkbox" name="isadmin" id="isadmin" value="true" />
+
+        <button type="submit">Add User</button>
+      </form>
+    </>
+  );
+}
