@@ -6,7 +6,7 @@ import {
   Switch,
 } from "solid-js";
 import { createAsync} from "@solidjs/router";
-import { getAllUsers, updateUser, deleteUser } from "~/lib/api";
+import { getUsers, updateUser, deleteUser } from "~/lib/api";
 import type  { User } from "~/types";
 
 const log = console.log;
@@ -77,7 +77,7 @@ function SingleUser(props: { user: User }) {
 }
 
 export function ShowUsers() {
-  const users = createAsync(() => getAllUsers());
+  const users = createAsync(() => getUsers());
   // const contactsLength = () => contacts()?.length || 0;
   // https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-
   //* `users()?.length! > 0` the `!` is well protected

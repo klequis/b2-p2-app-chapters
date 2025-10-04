@@ -6,12 +6,12 @@ import { validateNumber, arrayReplaceObj, logFn } from "~/utils";
 const log = console.log;
 const modName = "api.ts";
 
-export const getAllUsers = query(async (): Promise<User[]> => {
+export const getUsers = query(async (): Promise<User[]> => {
   "use server";
   const data = (await getData("users", "data")) as User[];
   if (!data) return [];
   return data;
-}, "getAllUsers");
+}, "getUsers");
 
 //* TypeScript suggest using `crypto.randomUUID()` for `id`
 //* It is a 'string'
@@ -56,7 +56,7 @@ export const deleteUser = action(
       // log("id", id);
       if (!validateNumber(idAsNum))
         return json(new Error("Missing param 'id'"));
-      const allUsers = await getAllUsers();
+      const allUsers = await getUsers();
       // log("allUsers", allUsers);
       const user = allUsers.find((u) => u.id === idAsNum);
       // log("user", user);
@@ -94,7 +94,7 @@ export const updateUser = action(async (formData: FormData) => {
     const userIn = _validateUser(formData);
     log("userIn", userIn);
     // check if it was an error
-    const allUsers = await getAllUsers();
+    const allUsers = await getUsers();
     log("allUsers", allUsers);
     if (allUsers instanceof Error) return allUsers;
     const newUser = userIn as User;
@@ -159,7 +159,7 @@ async function _addUser(name: string, admin: boolean) {
     const id = await _nextID();
     log("_addUser id:", id);
     const newUser: User = { id, name, admin, default: false };
-    const currentUsers = await getAllUsers();
+    const currentUsers = await getUsers();
     const newUsers = currentUsers ? [...currentUsers, newUser] : [newUser];
     _setUsers(newUsers, id);
     // return redirect("/errInJSON");
