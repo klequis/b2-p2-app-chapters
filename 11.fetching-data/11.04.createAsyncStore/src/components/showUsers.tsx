@@ -1,13 +1,15 @@
-import { createAsync } from "@solidjs/router";
+import { createAsyncStore } from "@solidjs/router";
 import { For, Match, Show, Switch } from "solid-js";
+import { createStore } from "solid-js/store";
 import { getUsers } from "~/lib/api";
 import type { User } from "~/types";
 
-function SingleUser(props: {user: User}) {
+function SingleUser(props: { user: User }) {
   return (
     <li class="user-li">
       <span>
-        {props.user.id}, {props.user.name}, {props.user.admin ? "is admin" : "not admin"}
+        {props.user.id}, {props.user.name},{" "}
+        {props.user.admin ? "is admin" : "not admin"}
       </span>
     </li>
   );
@@ -19,7 +21,8 @@ function SingleUser(props: {user: User}) {
 //* each={users()!.sort((a,b) => a.id - b.id)}
 
 export function ShowUsers() {
-  const users = createAsync(() => getUsers());
+  const users = createAsyncStore(() => getUsers());
+
   return (
     <Show when={users()}>
       <Switch fallback={<div>Loading...</div>}>
