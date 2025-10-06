@@ -16,7 +16,7 @@ function SingleUser(props: { user: User }) {
 
 export const route = {
   preload() {
-      getUsers()
+    getUsers();
   },
 } satisfies RouteDefinition;
 
@@ -31,15 +31,18 @@ export default function Users() {
   //   console.log('users', users());
   // })
   return (
-    <Show when={users()}>
-      <Switch fallback={<div>Loading...</div>}>
-        <Match when={users()?.length === 0}>No users found</Match>
-        <Match when={users()?.length! > 0}>
-          <ul>
-            <For each={users()}>{(u) => <SingleUser user={u} />}</For>
-          </ul>
-        </Match>
-      </Switch>
-    </Show>
+    <>
+      <h1>Users</h1>
+      <Show when={users()}>
+        <Switch fallback={<div>Loading...</div>}>
+          <Match when={users()?.length === 0}>No users found</Match>
+          <Match when={users()?.length! > 0}>
+            <ul>
+              <For each={users()}>{(u) => <SingleUser user={u} />}</For>
+            </ul>
+          </Match>
+        </Switch>
+      </Show>
+    </>
   );
 }
