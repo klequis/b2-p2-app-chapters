@@ -1,4 +1,4 @@
-import { A } from "@solidjs/router";
+import { A } from '@solidjs/router'
 export function Nav() {
   return (
     <nav>
@@ -6,5 +6,5 @@ export function Nav() {
       <A href="/users">Users</A>
       <A href="/about">About</A>
     </nav>
-  );
+  )
 }

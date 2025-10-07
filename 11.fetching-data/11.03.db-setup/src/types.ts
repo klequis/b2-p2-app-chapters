@@ -1,6 +1,6 @@
 export type User = {
-  id: number;
-  name: string;
-  admin: boolean;
-  default?: boolean;
-};
+  id: number
+  name: string
+  admin: boolean
+  default?: boolean
+}

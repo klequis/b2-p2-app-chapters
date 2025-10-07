@@ -1,14 +1,15 @@
 body {
-  font-family: Gordita, Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-family: Gordita, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans',
+    'Helvetica Neue', sans-serif;
   margin: 4px;
 }
 
 code {
-  font-family: "Ubuntu Mono", "Courier New", Courier, monospace;
+  font-family: 'Ubuntu Mono', 'Courier New', Courier, monospace;
   font-weight: 400;
   background-color: #f8f9fa;
   padding: 0.2rem 0.4rem;
-  border-radius: .25rem;
+  border-radius: 0.25rem;
   opacity: 80%;
 }
 
@@ -105,17 +106,17 @@ div.filename:nth-child(2) {
 }
 
 .blue-layout {
-  background-color: #9FD5FE;
+  background-color: #9fd5fe;
   padding: 15px;
 }
 
 .purple-layout {
-  background-color: #D79FFD;
+  background-color: #d79ffd;
   padding: 15px;
 }
 
 .periwinkle-layout {
-  background-color: #B9CBFE;
+  background-color: #b9cbfe;
   padding: 15px;
 }
 

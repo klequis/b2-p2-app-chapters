@@ -6,4 +6,3 @@ export { logFn } from './logFn'
 export { logTime } from './logTime'
 export { printObj } from './printObj'
 export { validateNumber } from './validateNumber'
-

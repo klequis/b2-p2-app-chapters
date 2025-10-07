@@ -1,17 +1,17 @@
-import { createAsync } from "@solidjs/router";
-import { For, Match, Show, Switch } from "solid-js";
-import { getUsers } from "~/lib/api";
-import type { User } from "~/types";
+import { createAsync } from '@solidjs/router'
+import { For, Match, Show, Switch } from 'solid-js'
+import { getUsers } from '~/lib/api'
+import type { User } from '~/types'
 
 function SingleUser(props: { user: User }) {
   return (
     <li class="user-li">
       <span>
-        {props.user.id}, {props.user.name},{" "}
-        {props.user.admin ? "is admin" : "not admin"}
+        {props.user.id}, {props.user.name},{' '}
+        {props.user.admin ? 'is admin' : 'not admin'}
       </span>
     </li>
-  );
+  )
 }
 
 //* sorted users. could make function
@@ -20,21 +20,21 @@ function SingleUser(props: { user: User }) {
 //* each={users()!.sort((a,b) => a.id - b.id)}
 
 export default function Users() {
-  const users = createAsync(() => getUsers());
+  const users = createAsync(() => getUsers())
 
   return (
     <>
-    <h1>Home</h1>
-    <Show when={users()}>
-      <Switch fallback={<div>Loading...</div>}>
-        <Match when={users()?.length === 0}>No users found</Match>
-        <Match when={users()?.length! > 0}>
-          <ul>
-            <For each={users()}>{(u) => <SingleUser user={u} />}</For>
-          </ul>
-        </Match>
-      </Switch>
-    </Show>
+      <h1>Home</h1>
+      <Show when={users()}>
+        <Switch fallback={<div>Loading...</div>}>
+          <Match when={users()?.length === 0}>No users found</Match>
+          <Match when={users()?.length! > 0}>
+            <ul>
+              <For each={users()}>{(u) => <SingleUser user={u} />}</For>
+            </ul>
+          </Match>
+        </Switch>
+      </Show>
     </>
-  );
+  )
 }

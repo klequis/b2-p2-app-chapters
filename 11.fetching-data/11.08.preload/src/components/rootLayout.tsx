@@ -1,6 +1,6 @@
-import { ErrorBoundary, Suspense } from "solid-js";
-import { Nav } from "./nav";
-import type { RouteSectionProps } from "@solidjs/router";
+import { ErrorBoundary, Suspense } from 'solid-js'
+import { Nav } from './nav'
+import type { RouteSectionProps } from '@solidjs/router'
 
 export function RootLayout(props: RouteSectionProps) {
   return (
@@ -13,5 +13,5 @@ export function RootLayout(props: RouteSectionProps) {
         </ErrorBoundary>
       </Suspense>
     </main>
-  );
+  )
 }

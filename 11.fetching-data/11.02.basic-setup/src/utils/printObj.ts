@@ -2,28 +2,28 @@
 
 function printKeys(obj) {
   for (const key in obj) {
-    if (typeof obj[key] === "object" && obj[key] !== null) {
-      printKeys(obj[key]); // Recursive call for nested objects
+    if (typeof obj[key] === 'object' && obj[key] !== null) {
+      printKeys(obj[key]) // Recursive call for nested objects
     } else {
-      console.log(`${key}: ${obj[key]}`);
+      console.log(`${key}: ${obj[key]}`)
     }
   }
 }
 
 function printEachKey(keyName, obj) {
-  if (typeof obj[keyName] === "string") {
-    console.log(keyName, obj[keyName]);
+  if (typeof obj[keyName] === 'string') {
+    console.log(keyName, obj[keyName])
   } else {
-    printKeys(obj[keyName]);
+    printKeys(obj[keyName])
   }
 }
 
 export function printObj(objName, obj) {
-  console.group(objName);
+  console.group(objName)
   for (const key in obj) {
     console.group(key)
-    printEachKey(key, obj);
+    printEachKey(key, obj)
     console.groupEnd()
   }
-  console.groupEnd();
+  console.groupEnd()
 }

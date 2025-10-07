@@ -1,10 +1,10 @@
-import { Router } from "@solidjs/router";
-import { FileRoutes } from "@solidjs/start/router";
-import { RootLayout } from "./components/rootLayout";
-import { Link, MetaProvider, Title } from "@solidjs/meta";
-import "./app.css";
+import { Router } from '@solidjs/router'
+import { FileRoutes } from '@solidjs/start/router'
+import { RootLayout } from './components/rootLayout'
+import { Link, MetaProvider, Title } from '@solidjs/meta'
+import './app.css'
 //! --- DEV ONLY ---
-import "./dev.css";
+import './dev.css'
 const log = console.log
 
 export default function App() {
@@ -17,9 +17,9 @@ export default function App() {
         integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
         crossorigin="anonymous"
       />
-      <Router root={RootLayout}> 
+      <Router root={RootLayout}>
         <FileRoutes />
       </Router>
     </MetaProvider>
-  );
+  )
 }
