@@ -24,7 +24,7 @@ export default function Users() {
 
   return (
     <>
-      <h1>Home</h1>
+      <h1>Users</h1>
       <Show when={users()}>
         <Switch fallback={<div>Loading...</div>}>
           <Match when={users()?.length === 0}>No users found</Match>
