@@ -21,10 +21,21 @@ export const route = {
   },
 } satisfies RouteDefinition
 
+//? Sorting
+//? -------
 //* sorted users. could make function
 //* each={users()?.sort((a,b) => a.id - b.id)}
 //* OR use !
 //* each={users()!.sort((a,b) => a.id - b.id)}
+
+//? Use of "!" non-null assertion operator
+//? --------------------------------------
+// const contactsLength = () => contacts()?.length || 0;
+// https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-
+//* `users()?.length! > 0` the `!` is well protected
+//*  by <Show when={users()}> and we can safely use
+//*  the non-null assertion operator `!` to tell TypeScript
+//*  that `users()?.length` will not be null or undefined.
 
 export default function Users() {
   const users = createAsyncStore(() => getUsers())

@@ -1,17 +1,26 @@
 import type { User } from '~/types'
-import { action, query } from '@solidjs/router'
+import { action, query, json } from '@solidjs/router'
 import { getData, setData } from './db'
 import { arrayInsertObj } from '~/utils'
 
-export const getUsers = query(async (id?: string): Promise<User[]> => {
+// export const getUsers = query(async (id?: string): Promise<User[]> => {
+export const getUsers = query(async (id?: string) => {
   'use server'
+  try {
   const data = (await getData('users', 'data')) as User[]
-  if (!data) return []
+  throw new Error('Simulated fetch error')
+  if (!data) return json([])
   if (id) {
     const a = data.find((user) => user.id === Number(id))
-    return a ? [a] : []
+    return a ? json([a]) : json([])
   }
+
   return data
+  } catch (e) {
+    console.error('Error in getUsers:', e)
+    return json(new Error('Failed to fetch users'))
+
+  }
 }, 'getUsers')
 
 export const addUser = action(async (formData: FormData) => {
