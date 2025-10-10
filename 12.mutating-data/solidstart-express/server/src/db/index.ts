@@ -2,13 +2,15 @@ import { log } from 'console'
 import { createStorage } from 'unstorage'
 import fsLiteDriver from 'unstorage/drivers/fs-lite'
 
+
+
 const storage = createStorage({
   driver: fsLiteDriver({
-    base: './db/data',
+    base: 'src/db/data',
   }),
 })
 
-export async function getData(collection, item) {
+export async function getData(collection: string, item: string) {
   'use server'
   const r = await storage.getItem(`${collection}:${item}`)
   // const r = await storage.getItem(`users:data`)

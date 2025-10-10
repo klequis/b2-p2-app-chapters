@@ -6,7 +6,8 @@
   "scripts": {
     "zz-dev-server": "node --watch app.js",
     "build": "tsc",
-    "dev": "ts-node src/app.ts"
+    "zz-dev": "ts-node src/app.ts",
+    "dev": "npx tsx --watch src/app.ts"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.9",
