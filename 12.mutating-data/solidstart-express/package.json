@@ -4,7 +4,7 @@
   "type": "module",
   "main": "server.ts",
   "scripts": {
-    "dev-server": "cd server && node --watch app.js",
+    "dev-server": "cd server && pnpm tsx --watch src/app.ts",
     "dev-client": "cd client && pnpm dev-client",
     "dev": "concurrently 'pnpm dev-server' 'pnpm dev-client'"
   },

@@ -7,7 +7,7 @@
     "zz-dev-server": "node --watch app.js",
     "build": "tsc",
     "zz-dev": "ts-node src/app.ts",
-    "dev": "npx tsx --watch src/app.ts"
+    "dev-server": "pnpm tsx --watch src/app.ts"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.9",
@@ -24,6 +24,7 @@
     "debug": "^4.4.3",
     "express": "^5.1.0",
     "morgan": "^1.10.1",
+    "tsx": "^4.20.6",
     "unstorage": "^1.17.1"
   }
 }
