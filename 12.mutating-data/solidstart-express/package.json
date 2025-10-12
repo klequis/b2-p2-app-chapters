@@ -12,6 +12,7 @@
     "node": ">=24"
   },
   "dependencies": {
-    "concurrently": "^9.2.1" 
+    "@colors/colors": "^1.6.0",
+    "concurrently": "^9.2.1"
   }
 }

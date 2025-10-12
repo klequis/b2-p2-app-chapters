@@ -8,11 +8,18 @@ importers:
 
   .:
     dependencies:
+      '@colors/colors':
+        specifier: ^1.6.0
+        version: 1.6.0
       concurrently:
         specifier: ^9.2.1
         version: 9.2.1
 
 packages:
+
+  '@colors/colors@1.6.0':
+    resolution: {integrity: sha512-Ir+AOibqzrIsL6ajt3Rz3LskB7OiMVHqltZmspbW/TJuTVuyOMirVqAkjfY6JISiLHgyNqicAC8AyHHGzNd/dA==}
+    engines: {node: '>=0.1.90'}
 
   ansi-regex@5.0.1:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
@@ -112,6 +119,8 @@ packages:
     engines: {node: '>=12'}
 
 snapshots:
+
+  '@colors/colors@1.6.0': {}
 
   ansi-regex@5.0.1: {}
 

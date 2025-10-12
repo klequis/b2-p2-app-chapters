@@ -12,9 +12,11 @@ const storage = createStorage({
 
 export async function getData(collection: string, item: string) {
   'use server'
+  log('red', '************ DB before getItem')
+  // const r: string | number | boolean | object | null
   const r = await storage.getItem(`${collection}:${item}`)
-  // const r = await storage.getItem(`users:data`)
-  log('r', r )
+  log('red', '************ DB after getItem')
+  throw new Error('Simulated getData error')
   return r
 }
 
