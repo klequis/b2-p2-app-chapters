@@ -19,9 +19,9 @@ const router = express.Router();
 
 /* GET users listing. */
 router.get("/", async function (req, res, next) {
-  log("green", "USERS before getData")
+  // log("green", "USERS before getData")
   const a = await getData("users", "data") as object[] | null;
-  log("green", "USERS after getData")
+  // log("green", "USERS after getData")
   res.send(a ?? []);
 });
 

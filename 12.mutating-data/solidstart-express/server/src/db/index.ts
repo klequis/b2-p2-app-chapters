@@ -2,8 +2,6 @@ import { log } from 'console'
 import { createStorage } from 'unstorage'
 import fsLiteDriver from 'unstorage/drivers/fs-lite'
 
-
-
 const storage = createStorage({
   driver: fsLiteDriver({
     base: 'src/db/data',
@@ -12,11 +10,11 @@ const storage = createStorage({
 
 export async function getData(collection: string, item: string) {
   'use server'
-  log('red', '************ DB before getItem')
+  // log('red', '************ DB before getItem')
   // const r: string | number | boolean | object | null
   const r = await storage.getItem(`${collection}:${item}`)
-  log('red', '************ DB after getItem')
-  throw new Error('Simulated getData error')
+  // log('red', '************ DB after getItem')
+  // throw new Error('Simulated getData error')
   return r
 }
 

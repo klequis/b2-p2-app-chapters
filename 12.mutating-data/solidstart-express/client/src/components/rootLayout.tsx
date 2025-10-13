@@ -4,7 +4,7 @@ import type { RouteSectionProps } from '@solidjs/router'
 
 export function RootLayout(props: RouteSectionProps) {
   return (
-    <main class="component root-layout">
+    <main id="root-layout" class="component root-layout">
       <div class="filename-lg">root-layout.jsx</div>
       <Nav />
       <Suspense>

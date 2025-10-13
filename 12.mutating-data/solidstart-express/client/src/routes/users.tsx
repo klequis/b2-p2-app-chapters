@@ -1,8 +1,10 @@
-import { createAsyncStore, RouteDefinition } from '@solidjs/router'
+import { createAsyncStore, RouteDefinition, Navigate } from '@solidjs/router'
 import { createEffect, For, Match, Show, Switch } from 'solid-js'
-import { getUsers } from '~/lib/api'
+import { getUsers, type UserResponse } from '~/lib/api'
 import type { User } from '~/types'
 import { AddUser } from '~/components/addUser'
+import { log } from '~/utils/log'
+import Fatal from '~/components/fatal'
 
 function SingleUser(props: { user: User }) {
   return (
@@ -37,21 +39,74 @@ export const route = {
 //*  the non-null assertion operator `!` to tell TypeScript
 //*  that `users()?.length` will not be null or undefined.
 
+//! const users: AccessorWithLatest<Error | User[] | undefined>
+
+/*
+const users: AccessorWithLatest<never[] | {
+    success: boolean;
+    data: never[];
+    error: string;
+} | {
+    success: boolean;
+    data: User[];
+    error: null;
+} | undefined>
+
+*/
+
+/*
+  const users: AccessorWithLatest<never[] | {
+      success: boolean;
+      data: User[];
+      error: string;
+  } | {
+      success: boolean;
+      data: User[];
+      error: null;
+  } | undefined>
+*/
+
 export default function Users() {
   const users = createAsyncStore(() => getUsers())
+
+  //! if success -> render users or "no users found"
+  //! if !success -> <Fatal message={users()?.error} />
+  
+
   createEffect(() => {
     if (users()) {
-      console.log('Users component - users data:', users());
+      const u = users()
+      log('blue', 'u:', u)
+      log('blue', 'u():', u())
+      if (!(u!.success)) {
+        // log('red', 'Users component - error:', u.error)
+        // throw new Error(u.error || 'Unknown error in Users component')
+       log('blue', 'Users u.error:', u!.error) 
+      } else {
+        log('blue', 'Users u.data:', u!.data)
+      }
+      log('blue', 'ZZZZ Users component:', users()?.data  )
+      // console.log(users())
+      // log('blue', '-----------------------------------------')
+      // console.log('Users component - users data:', users() instanceof Error)
+      // log('blue', '-----------------------------------------')
     }
   })
 
   return (
     <>
       <h1>Users</h1>
-      <Show when={users()}>
-        <Switch fallback={<div>userss.tsx fallback: Loading...</div>}>
+      <Show when={users() instanceof Error}>
+        {/* <div class="error">
+          <h2>Error loading users</h2>
+          <p>{(users() as Error).message}</p>
+        </div> */}
+        <Fatal error={users() as Error} />
+      </Show>
+      <Show when={!(users() instanceof Error)}>
+        <Switch fallback={'<div>Loading users...</div}'}>
           <Match when={users()?.length === 0}>No users found</Match>
-          <Match when={users()?.length! > 0}>
+          <Match when={users()?.length > 0}>
             <ul>
               <For each={users()}>{(u) => <SingleUser user={u} />}</For>
             </ul>

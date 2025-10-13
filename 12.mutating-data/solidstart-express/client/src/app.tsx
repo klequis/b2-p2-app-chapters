@@ -2,10 +2,20 @@ import { Router } from '@solidjs/router'
 import { FileRoutes } from '@solidjs/start/router'
 import { RootLayout } from './components/rootLayout'
 import { Link, MetaProvider, Title } from '@solidjs/meta'
+import { onCleanup, onMount } from 'solid-js'
 import './app.css'
 //! --- DEV ONLY ---
 import './dev.css'
+
 const log = console.log
+
+onMount(() => {
+  log('blue', 'APP MOUNTING')
+})
+
+onCleanup(() => {
+  log('blue', 'APP UNMOUNTING')
+})
 
 export default function App() {
   return (

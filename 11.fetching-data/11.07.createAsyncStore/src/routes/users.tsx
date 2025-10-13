@@ -1,5 +1,5 @@
 import { createAsyncStore } from '@solidjs/router'
-import { For, Match, Show, Switch } from 'solid-js'
+import { createEffect, For, Match, Show, Switch } from 'solid-js'
 import { getUsers } from '~/lib/api'
 import type { User } from '~/types'
 
@@ -21,6 +21,13 @@ function SingleUser(props: { user: User }) {
 
 export default function Users() {
   const users = createAsyncStore(() => getUsers())
+
+  createEffect(() => {
+    console.log('users:', users);
+    //* this syntax for console.store with createAsyncStore 
+    //* when it is an array
+    console.log('users():', users()?.[0].name) 
+  })
 
   return (
     <>
