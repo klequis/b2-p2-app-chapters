@@ -43,10 +43,18 @@ export default function Users() {
   const _String = createAsync(() => getString())
   const _Number = createAsync(() => getNumber())
   const _Object = createAsync(() => getObject())
-  const _ObjectArray = createAsyncStore(() => getObjectArray())
+  const _ObjectArray = createAsync(() => getObjectArray())
   const _StringArray = createAsync(() => getStringArray())
   const _Boolean = createAsync(() => getBoolean())
   const _Null = createAsync(() => getNull())
+
+  // const _String = createAsyncStore(() => getString())
+  // const _Number = createAsyncStore(() => getNumber())
+  // const _Object = createAsyncStore(() => getObject())
+  // const _ObjectArray = createAsyncStore(() => getObjectArray())
+  // const _StringArray = createAsyncStore(() => getStringArray())
+  // const _Boolean = createAsyncStore(() => getBoolean())
+  // const _Null = createAsyncStore(() => getNull())
 
   createEffect(() => {
     print('_string', _String)
@@ -59,43 +67,139 @@ export default function Users() {
   })
   //
 
-  function print(grpName: string, res: any) {
-    
-    console.group(grpName)
-    console.log(grpName, res)
-    // console.log(`${grpName} isProxy:`, res().toString())
-    console.log(`${grpName}():`, res())
-    console.log(`typeof ${grpName}():`, typeof res())
-    console.log(`${grpName}.latest:`, res.latest)
+  function print(name: string, res: any) {
+    console.group(name)
+    // console.log(`${name}:`, res)
+    console.log(`${name}():`, res())
+    // console.log(`typeof ${name}():`, typeof res())
+    // console.log(`${name}.latest:`, res.latest)
     console.groupEnd()
   }
 
   return (
     <>
-      <h1>Summary</h1>
-      <p>The returned value of <code>createAsync</code> is always a <code>() => resource()</code>.</p>
-      <p>When the query returns:</p>
-      <ul>
-        
-        <li>a primitive you will get back a primitive of the type returned</li>
-        <li>an array of primitives you will get back an array of primitives of the type returned</li>
-        <li>an object you will get back an object.</li>
-        <li>an array of objects you will get back a proxy.</li>
-      </ul>
+      
+      <section>
+        <h2>
+          <code>string</code>
+        </h2>
+        <Show
+          when={_String()}
+          fallback={
+            <p>
+              Loading <code>string</code>...
+            </p>
+          }
+        >
+          <p>{_String()}</p>
+        </Show>
+        <h2>
+          <code>number</code>
+        </h2>
+        <Show
+          when={_Number()}
+          fallback={
+            <p>
+              Loading <code>number</code>...
+            </p>
+          }
+        >
+          <p>{_Number()}</p>
+        </Show>
+        <h2>
+          <code>boolean</code>
+        </h2>
+        <Show
+          when={_Boolean() !== undefined}
+          fallback={
+            <p>
+              Loading <code>boolean</code>...
+            </p>
+          }
+        >
+          <p>{_Boolean() ? 'true' : 'false'}</p>
+        </Show>
+        <h2>
+          <code>null</code>
+        </h2>
+        <Show
+          when={_Null() === null}
+          fallback={
+            <p>
+              Loading <code>null</code>...
+            </p>
+          }
+        >
+          <p>{String(_Null())}</p>
+        </Show>
+        <h2>
+          <code>object</code>
+        </h2>
+        <Show
+          when={_Object()}
+          fallback={
+            <p>
+              Loading <code>object</code>...
+            </p>
+          }
+        >
+          <pre>{JSON.stringify(_Object(), null, 2)}</pre>
+        </Show>
+        <h2>
+          <code>string[]</code>
+        </h2>
+        <Show
+          when={_StringArray()}
+          fallback={
+            <p>
+              Loading <code>string[]</code>...
+            </p>
+          }
+        >
+          <For each={_StringArray()}>{(item) => <p>{item}</p>}</For>
+        </Show>
+        <h2>
+          <code>object[]</code>
+        </h2>
+        <Show
+          when={_ObjectArray()}
+          fallback={
+            <p>
+              Loading <code>object[]</code>...
+            </p>
+          }
+        >
+          <For each={_ObjectArray()}>
+            {(item) => (<pre>{JSON.stringify(item, null, 2)}</pre>)}
+          </For>
+          <For each={_ObjectArray() as User[]}>
+            {(props) =>
+              // using the User type here to show that the objects can be
+              // treated as Users
+              <li class="user-li">
+                <span>
+                  {props.id}, {props.name},{' '}
+                  {props.admin ? 'is admin' : 'not admin'}
+                </span>
+              </li>
+            }
+          </For>
+        </Show>
+      </section>
     </>
   )
 }
 
 // createEffect(() => {
-//   // for createAsyncStore
-//   // console.group('createAsyncStore')
-//   // console.log('users:', uAsyncStore) // () => resource()
-//   // console.log('users():', uAsyncStore()) // Proxy(Array)
-//   // // These two are different syntaxes to get the latest value
-//   // console.log('users()?.[0]:', uAsyncStore()?.[0])
-//   // console.log('users.latest', uAsyncStore.latest?.[0])
-//   // console.groupEnd()
-//   // print('createAsyncStore', uAsyncStore)
+//   for createAsyncStore
+//   console.group('createAsyncStore')
+//   console.log('users:', uAsyncStore) // () => resource()
+//   console.log('users():', uAsyncStore()) // Proxy(Array)
+//   These two are different syntaxes to get the latest value
+//   console.log('users()?.[0]:', uAsyncStore()?.[0])
+//   console.log('users.latest', uAsyncStore.latest?.[0])
+//   console.groupEnd()
+//   print('createAsyncStore', uAsyncStore)
 // })
 // createEffect(() => {
 //   // for createAsync

@@ -9,7 +9,7 @@ export function wait(ms: number = 2000) {
 
 export const getString = query(async (): Promise<string> => {
   'use server'
-  return 'getString: hello world'
+  return 'hello world'
 }, 'getString')
 
 export const getNumber = query(async (): Promise<number> => {
