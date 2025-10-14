@@ -20,9 +20,16 @@ const router = express.Router();
 /* GET users listing. */
 router.get("/", async function (req, res, next) {
   // log("green", "USERS before getData")
+  // throw new Error('router.get: Test error handling');
   const a = await getData("users", "data") as object[] | null;
-  // log("green", "USERS after getData")
+  log("green", "USERS after getData a:", a);
   res.send(a ?? []);
+});
+
+router.post('/users-add', (req, res) => {
+  // res.redirect('/users');
+  const a = req.body;
+  console.log({ a });
 });
 
 export default router;
