@@ -1,1 +1,22 @@
-[{"id":0,"name":"zero","admin":false},{"id":1,"name":"one","admin":false},{"id":2,"name":"two","admin":false},{"id":3,"name":"three","admin":false}]
+[
+  {
+    "id": 0,
+    "name": "zero",
+    "admin": false
+  },
+  {
+    "id": 1,
+    "name": "one",
+    "admin": false
+  },
+  {
+    "id": 2,
+    "name": "two",
+    "admin": false
+  },
+  {
+    "id": 3,
+    "name": "three",
+    "admin": false
+  }
+]

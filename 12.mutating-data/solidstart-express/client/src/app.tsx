@@ -1,6 +1,6 @@
 import { Router } from '@solidjs/router'
 import { FileRoutes } from '@solidjs/start/router'
-import { RootLayout } from './components/rootLayout'
+import { RootLayout } from './components/RootLayout'
 import { Link, MetaProvider, Title } from '@solidjs/meta'
 import { onCleanup, onMount } from 'solid-js'
 import './app.css'
@@ -9,13 +9,13 @@ import './dev.css'
 
 const log = console.log
 
-onMount(() => {
-  log('blue', 'APP MOUNTING')
-})
+// onMount(() => {
+//   log('blue', 'APP MOUNTING')
+// })
 
-onCleanup(() => {
-  log('blue', 'APP UNMOUNTING')
-})
+// onCleanup(() => {
+//   log('blue', 'APP UNMOUNTING')
+// })
 
 export default function App() {
   return (

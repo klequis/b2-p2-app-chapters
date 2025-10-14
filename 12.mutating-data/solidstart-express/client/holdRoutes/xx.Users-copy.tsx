@@ -2,9 +2,9 @@ import { createAsyncStore, RouteDefinition, Navigate } from '@solidjs/router'
 import { createEffect, For, Match, Show, Switch } from 'solid-js'
 import { getUsers } from '~/lib/api'
 import type { User } from '~/types'
-import { AddUser } from '~/components/addUser'
+import { AddUser } from '~/components/AddUser'
 import { log } from '~/utils/log'
-import Fatal from '~/components/fatal'
+import Fatal from '~/components/Fatal'
 
 function SingleUser(props: { user: User }) {
   return (

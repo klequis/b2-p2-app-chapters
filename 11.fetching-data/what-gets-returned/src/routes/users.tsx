@@ -43,7 +43,10 @@ export default function Users() {
   const _String = createAsync(() => getString())
   const _Number = createAsync(() => getNumber())
   const _Object = createAsync(() => getObject())
+
+  // AccessorWithLatest<object[] | undefined>
   const _ObjectArray = createAsync(() => getObjectArray())
+  
   const _StringArray = createAsync(() => getStringArray())
   const _Boolean = createAsync(() => getBoolean())
   const _Null = createAsync(() => getNull())
