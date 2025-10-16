@@ -1,4 +1,4 @@
-import { createAsyncStore, RouteDefinition } from '@solidjs/router'
+import { A, createAsyncStore, RouteDefinition } from '@solidjs/router'
 import {
   createEffect,
   For,
@@ -19,7 +19,7 @@ function SingleUser(props: { user: User }) {
   return (
     <li class="user-li">
       <span>
-        {props.user.id}, {props.user.name},{' '}
+        {props.user.id}, <A href={`/user/${props.user.id}`}>{props.user.name}</A>,{' '}
         {props.user.admin ? 'is admin' : 'not admin'}
       </span>
     </li>
@@ -78,6 +78,11 @@ const users: AccessorWithLatest<never[] | {
 export default function Users() {
   //* AccessorWithLatest<UserResponse | undefined>
   const users = createAsyncStore(() => getUsers(),{
+    //* setting a typed initial value simplifies the syntax
+    //* in the JSX in the rturn statement.
+    //TODO: If you have time, explain 
+    //TODO: what it would be if you din't set the initial value
+    //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as User[], error: null },
   })
   console.log('1. users.data.length:', users()?.data?.length)

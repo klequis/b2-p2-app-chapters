@@ -34,9 +34,9 @@ router.get("/:id", async (req, res, next) => {
   if (a) {
     const b = a.find((user: any) => user.id === Number(id));
     log("green", "USERS after find b:", b);
-    res.send(b ?? {});
+    res.send(b ?? []);
   } else {
-    res.send({});
+    res.send([]);
   }
 });
 

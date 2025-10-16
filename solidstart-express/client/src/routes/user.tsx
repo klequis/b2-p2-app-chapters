@@ -1,0 +1,39 @@
+import { createResource, createSignal, Show } from 'solid-js'
+import { createAsync, useParams } from '@solidjs/router'
+import type { User } from '../types'
+import { getUsers } from '~/lib/api'
+
+export default function UserDetail() {
+  const params = useParams()
+  // make this an if user || []
+  const user = createAsync(() => getUsers(params.id), {
+    //* setting a typed initial value simplifies the syntax
+    //* in the JSX in the rturn statement.
+    //TODO: If you have time, explain
+    //TODO: what it would be if you din't set the initial value
+    //TODO: maybe show what it would be if the return type were simplier
+    initialValue: { success: true, data: [] as User[], error: null },
+  })
+
+  return (
+    <div>
+      <h2>User Detail</h2>
+      <Show when={user().data.length > 0} fallback={<p>Loading...</p>}>
+        <div>
+          <p>
+            <strong>ID:</strong> {user().data[0].id}
+          </p>
+          <p>
+            <strong>Name:</strong> {user().data[0].name}
+          </p>
+          <p>
+            <strong>Admin:</strong> {user().data[0].admin ? 'Yes' : 'No'}
+          </p>
+          <p>
+            <strong>Default:</strong> {user().data[0].default ? 'Yes' : 'No'}
+          </p>
+        </div>
+      </Show>
+    </div>
+  )
+}
