@@ -26,7 +26,21 @@ router.get("/", async function (req, res, next) {
   res.send(a ?? []);
 });
 
-router.post('/users-add', (req, res) => {
+router.get("/:id", async (req, res, next) => {
+  const { id } = req.params;
+  log("green", "USERS id:", id);
+  const a = await getData("users", "data") as object[] | null;
+  log("green", "USERS after getData a:", a);
+  if (a) {
+    const b = a.find((user: any) => user.id === Number(id));
+    log("green", "USERS after find b:", b);
+    res.send(b ?? {});
+  } else {
+    res.send({});
+  }
+});
+
+router.post('/', (req, res) => {
   // res.redirect('/users');
   const a = req.body;
   console.log({ a });

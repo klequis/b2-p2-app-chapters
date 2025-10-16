@@ -34,7 +34,7 @@ export const getUsers = query(async (id?: string): Promise<ApiResponse<User>> =>
       return { success: false, data: [] as User[], error: err }
     }
     if (id) {
-      const a:User[] = res.data.find((user: User) => user.id === Number(id))
+      const a = res.data.find((user: User) => user.id === Number(id))
       const b = a ? [a] : ([] as User[])
       return { success: true, data: b, error: null }
     }
