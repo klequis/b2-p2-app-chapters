@@ -1,9 +1,16 @@
 import { createResource, createSignal, Show } from 'solid-js'
 import { createAsync, useParams } from '@solidjs/router'
-import type { User } from '../types'
+import type { User } from '../../types'
 import { getUsers } from '~/lib/api'
 
-export default function UserDetail() {
+//TODO: Preload
+// export const route = {
+//   preload(props: { id: string }) {
+//     return getUsers(props.id)
+//   },
+// }
+
+export default function User  () {
   const params = useParams()
   // make this an if user || []
   const user = createAsync(() => getUsers(params.id), {

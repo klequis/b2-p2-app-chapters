@@ -4,29 +4,38 @@
 
 import { FetchResponse } from '~/types'
 import { logFn } from '~/utils'
+import { log } from '~/utils/log'
 
 // maybe: Accept: 'application/json',
 const headers = { 'Content-Type': 'application/json' }
 
 const modName = 'jsonFetch'
 
-async function wrappedFetch(url: string, options: RequestInit) {
+// async function wrappedFetch(url: string, options: RequestInit) {
+async function wrappedFetch(url: string, method: string, body?: object) {
   logFn(modName, 'wrappedFetch')
-  console.log({ url, options })
+  log('blue', 'url,method,body:',{ url, method, body })
   //   console.log('wrappedFetch options:', options)
   //   const res = await fetch(url, options)
-  const res = await fetch(url)
-  console.log({ res })
-  console.log({ ok: res.ok, status: res.status, statusText: res.statusText })
+  const fetchOpt = {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+  }
+  log('blue', 'fetchOpt:', fetchOpt)
+  // const resZ = await fetch(url)
+  const res = await fetch(url, fetchOpt)// .then((res) => res.json())
+  log('blue', 'fetch response:', { res })
+  // console.log({ ok: res.ok, status: res.status, statusText: res.statusText })
 
   //   console.log('red', 'res.status:', res.status)
   if (!res.ok) {
     const error = { status: res.status, statusText: res.statusText }
-    return Promise.reject(mkResponse(false, null, error))
+    return Promise.reject(mkResponse(false, [], error))
   }
   const json = await res.json()
-  console.log('wrappedFetch r:', json)
-  return mkResponse(true, json, null)  
+  log('blue', 'wrappedFetch r:', json)
+  return mkResponse(true, json, null)
 }
 
 // export function fetchJson(url: string, method: string) {
@@ -42,16 +51,19 @@ function mkResponse(
 }
 
 export function getJson(url: string) {
-  logFn(modName, 'getJson')
-  return wrappedFetch(url, { method: 'GET', headers })
+  // logFn(modName, 'getJson')
+  return wrappedFetch(url, 'GET')
 }
 
 export function postJson(url: string, body: object): Promise<FetchResponse> {
-  return fetch(url, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(body),
-  }).then((res) => res.json())
+  logFn(modName, 'postJson')
+  
+  return wrappedFetch(url, 'POST', body)
+  // return fetch(url, {
+  //   method: 'POST',
+  //   headers,
+  //   body: JSON.stringify(body),
+  // }).then((res) => res.json())
 }
 
 export function deleteJson(url: string): Promise<FetchResponse> {

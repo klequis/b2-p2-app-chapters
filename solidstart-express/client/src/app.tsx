@@ -7,7 +7,7 @@ import './app.css'
 //! --- DEV ONLY ---
 import './dev.css'
 
-const log = console.log
+// const log = console.log
 
 // onMount(() => {
 //   log('blue', 'APP MOUNTING')

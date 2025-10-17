@@ -9,11 +9,9 @@ export type ApiResponse<T> =
   | { success: boolean; data: T[]; error: null }
   | { success: false; data: T[]; error: string }
 
-  //ApiResponse
-//FetchResponse
-
 export type FetchResponse = {
   success: boolean //res.ok
-  data: []
+  data: [] //res.json()
+  // res.status, res.statusText
   error: {status: number, statusText: string} | null
 }

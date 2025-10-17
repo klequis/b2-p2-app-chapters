@@ -19,7 +19,8 @@ function SingleUser(props: { user: User }) {
   return (
     <li class="user-li">
       <span>
-        {props.user.id}, <A href={`/user/${props.user.id}`}>{props.user.name}</A>,{' '}
+        {props.user.id},
+        <A href={`/users/${props.user.id}`}>{props.user.name}</A>,{' '}
         {props.user.admin ? 'is admin' : 'not admin'}
       </span>
     </li>
@@ -77,18 +78,18 @@ const users: AccessorWithLatest<never[] | {
 
 export default function Users() {
   //* AccessorWithLatest<UserResponse | undefined>
-  const users = createAsyncStore(() => getUsers(),{
+  const users = createAsyncStore(() => getUsers(), {
     //* setting a typed initial value simplifies the syntax
     //* in the JSX in the rturn statement.
-    //TODO: If you have time, explain 
+    //TODO: If you have time, explain
     //TODO: what it would be if you din't set the initial value
     //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as User[], error: null },
   })
-  console.log('1. users.data.length:', users()?.data?.length)
+  log('blue','1. users.data.length:', users()?.data?.length)
 
   createEffect(() => {
-    console.log('users():', users())
+    log('blue', 'users():', users())
   })
 
   return (
@@ -97,17 +98,19 @@ export default function Users() {
       <p>Show's fallback does not display.</p>
       <p>If you put Suspense inside of Show its fallback will not display.</p>
 
-      {/* <Suspense fallback={<h2 style={{ color: 'red' }}>Suspense: Loading users...</h2>}> */}
-
-      <Switch fallback={<div>Loading users...</div>}>
-        <Match when={users().data.length === 0}>No users found</Match>
-        <Match when={users().data.length > 0}>
-          <ul>
-            <For each={users()?.data}>{(u) => <SingleUser user={u} />}</For>
-          </ul>
-        </Match>
-      </Switch>
-      {/* </Suspense> */}
+      <Suspense
+        fallback={<h2 style={{ color: 'green' }}>Suspense: Loading users...</h2>}
+      >
+        <Switch
+          fallback={<h2 style={{ color: 'red' }}>Switch: No users found</h2>}
+        >
+          <Match when={users().data.length > 0}>
+            <ul>
+              <For each={users()?.data}>{(u) => <SingleUser user={u} />}</For>
+            </ul>
+          </Match>
+        </Switch>
+      </Suspense>
       <AddUser />
     </>
   )

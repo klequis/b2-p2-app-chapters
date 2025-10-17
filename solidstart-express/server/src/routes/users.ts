@@ -1,6 +1,9 @@
 import express from "express";
-import { getData } from "../db/index.js";
+import { getData, insertItem } from "../db/index.js";
 import { log } from "../utils/log.js";
+import { logFn } from "../utils/logFn.js";
+
+const modName = "routes/users";
 
 type User = {
   id: number;
@@ -9,7 +12,6 @@ type User = {
 };
 
 const router = express.Router();
-
 
 /**
  * getData returns: string | number | boolean | object | null
@@ -21,7 +23,7 @@ const router = express.Router();
 router.get("/", async function (req, res, next) {
   // log("green", "USERS before getData")
   // throw new Error('router.get: Test error handling');
-  const a = await getData("users", "data") as object[] | null;
+  const a = (await getData("users", "data")) as object[] | null;
   log("green", "USERS after getData a:", a);
   res.send(a ?? []);
 });
@@ -29,7 +31,7 @@ router.get("/", async function (req, res, next) {
 router.get("/:id", async (req, res, next) => {
   const { id } = req.params;
   log("green", "USERS id:", id);
-  const a = await getData("users", "data") as object[] | null;
+  const a = (await getData("users", "data")) as object[] | null;
   log("green", "USERS after getData a:", a);
   if (a) {
     const b = a.find((user: any) => user.id === Number(id));
@@ -40,10 +42,14 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-router.post('/', (req, res) => {
-  // res.redirect('/users');
-  const a = req.body;
-  console.log({ a });
+router.post("/", async (req, res) => {
+  logFn(modName, "router.post /");
+  log("green", "router.post / body:", req.body);
+  const { name, isadmin } = req.body;
+  const u = { name, isadmin };
+  log("green", "router.post / u:", { u });
+  await insertItem("users", u);
+  res.send({ success: true });
 });
 
 export default router;

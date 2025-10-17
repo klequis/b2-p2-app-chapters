@@ -17,16 +17,12 @@ const modName = 'client api'
 //ServerData
 // DataResponse
 
-function findUser(id: number, users: User[]): User[] {
-  const user = users.find((u) => u.id === id)
-  return user ? [user] : []
-}
-
 export const getUsers = query(async (id?: string): Promise<ApiResponse<User>> => {
   'use server'
-
+  // await wait(2000)
+  // return { success: false, data: [] as User[], error: "fake error" }
   try {
-    logFn(modName, 'getUsers')
+    // logFn(modName, 'getUsers')
     const res = await getJson('http://localhost:4001/users')
     if (!res.success) {
       const err = `${res.error?.status}: ${res.error?.statusText}`
@@ -80,25 +76,23 @@ async update(userId, todoId, todo) {
 
 export const addUser = action(async (formData: FormData) => {
   'use server'
+  logFn(modName, 'addUser')
   const name = formData.get('name') as string
-  const admin = formData.get('isadmin') === 'true' ? true : false
-  log('green', 'addUser:', { name, admin })
+  const isadmin = formData.get('isadmin') === 'true' ? true : false
+  log('blue', 'addUser:', { name, admin: isadmin })
   // const allUsers = await getUsers()
   // const allUsers = await getData('users', 'data') as User[]
   // const newId = await _nextID()
-  const newUserData = { name, admin }
+  const newUserData = { name, isadmin }
 
-  const data = await postJson(`/add-user`, {
-    method: 'POST',
-    body: JSON.stringify(newUserData),
-  })
-  log('green', 'addUser data:', data)
+  const data = await postJson(`http://localhost:4001/users`, newUserData)
+  log('blue', 'addUser data:', data)
 }, 'addUser')
 
 /*
-log('green', 'addUser:', {newUser, allUsers})
+log('blue', 'addUser:', {newUser, allUsers})
   const newUsers = arrayInsertObj(newUser, allUsers, newId)
-  log('green', 'newUsers:', newUsers)
+  log('blue', 'newUsers:', newUsers)
   await Promise.all([
     setData('users', 'data', newUsers),
     setData('users', 'counter', newId),

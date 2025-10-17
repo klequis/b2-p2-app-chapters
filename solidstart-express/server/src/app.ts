@@ -14,6 +14,8 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/users/:id', usersRouter);
+app
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
