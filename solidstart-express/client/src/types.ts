@@ -1,7 +1,8 @@
 export type User = {
   id: number
   name: string
-  admin: boolean
+  age: number | "not disclosed"
+  isadmin: boolean
   default?: boolean
 }
 

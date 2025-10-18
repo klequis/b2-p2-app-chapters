@@ -36,7 +36,7 @@ nav {
   gap: 10px;
 }
 
-a {
+/* a {
   color: #0d6efd;
   color: inherit;
   appearance: button;
@@ -55,7 +55,7 @@ a {
 a:hover {
   background-color: #0d6efd;
   color: #fff;
-}
+} */
 
 .app {
   border-radius: 5px;
@@ -136,4 +136,11 @@ div.filename:nth-child(2) {
 .user-li {
   display: flex;
   margin: 4px;
+}
+
+.input-row {
+  margin: 8px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }

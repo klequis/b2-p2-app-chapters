@@ -12,7 +12,7 @@ function SingleUser(props: { user: User }) {
     <li class="user-li">
       <span>
         {props.user.id}, {props.user.name},{' '}
-        {props.user.admin ? 'is admin' : 'not admin'}
+        {props.user.isadmin ? 'is admin' : 'not admin'}
       </span>
     </li>
   )

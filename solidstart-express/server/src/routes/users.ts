@@ -1,5 +1,5 @@
 import express from "express";
-import { getData, insertItem } from "../db/index.js";
+import { getData, insertItem, updateItem } from "../db/index.js";
 import { log } from "../utils/log.js";
 import { logFn } from "../utils/logFn.js";
 
@@ -49,6 +49,18 @@ router.post("/", async (req, res) => {
   const u = { name, isadmin };
   log("green", "router.post / u:", { u });
   await insertItem("users", u);
+  res.send({ success: true });
+});
+
+// update
+router.patch("/:id", async (req, res) => {
+  logFn(modName, "router.patch /:id");
+  const { id } = req.params;
+  log("green", "router.patch /:id id:", id);
+  const { name, isadmin } = req.body;
+  const u = { name, isadmin };
+  log("green", "router.patch /:id u:", u);
+  await updateItem("users", Number(id), u);
   res.send({ success: true });
 });
 

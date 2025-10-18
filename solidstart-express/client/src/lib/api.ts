@@ -2,43 +2,37 @@ import type { User, ApiResponse } from '~/types'
 import { action, query, json, redirect } from '@solidjs/router'
 import { arrayInsertObj, logFn } from '~/utils'
 import { log } from '~/utils/log'
-import { getJson, postJson } from './jsonFetch'
+import { deleteJson, getJson, patchJson, postJson } from './jsonFetch'
 
 import { wait } from '~/routes/wait'
 
-
 const modName = 'client api'
 
-//ClientResponse
-//ServerResponse
-//ResponseData
-//ApiData
-//FetchData
-//ServerData
-// DataResponse
-
-export const getUsers = query(async (id?: string): Promise<ApiResponse<User>> => {
-  'use server'
-  // await wait(2000)
-  // return { success: false, data: [] as User[], error: "fake error" }
-  try {
-    // logFn(modName, 'getUsers')
-    const res = await getJson('http://localhost:4001/users')
-    if (!res.success) {
-      const err = `${res.error?.status}: ${res.error?.statusText}`
-      // log('red', 'data not OK', err)
-      return { success: false, data: [] as User[], error: err }
+export const getUsers = query(
+  async (id?: string): Promise<ApiResponse<User>> => {
+    'use server'
+    // await wait(2000)
+    // return { success: false, data: [] as User[], error: "fake error" }
+    try {
+      // logFn(modName, 'getUsers')
+      const res = await getJson('http://localhost:4001/users')
+      if (!res.success) {
+        const err = `${res.error?.status}: ${res.error?.statusText}`
+        // log('red', 'data not OK', err)
+        return { success: false, data: [] as User[], error: err }
+      }
+      if (id) {
+        const a = res.data.find((user: User) => user.id === Number(id))
+        const b = a ? [a] : ([] as User[])
+        return { success: true, data: b, error: null }
+      }
+      return { success: true, data: res.data, error: null }
+    } catch (e) {
+      return { success: false, data: [] as User[], error: 'Unknown error' }
     }
-    if (id) {
-      const a = res.data.find((user: User) => user.id === Number(id))
-      const b = a ? [a] : ([] as User[])
-      return { success: true, data: b, error: null }
-    }
-    return { success: true, data: res.data, error: null }
-  } catch (e) {
-    return { success: false, data: [] as User[], error: 'Unknown error' }
-  }
-}, 'getUsers')
+  },
+  'getUsers'
+)
 
 //! addUser notes
 /*
@@ -74,20 +68,47 @@ async update(userId, todoId, todo) {
 }
 */
 
+function _userFromFormData(formData: FormData): Partial<User> {
+  const hasId = formData.get('id') !== null
+  const id = hasId ? Number(formData.get('id')) : undefined
+
+  const name = formData.get('name') as User['name']
+  const age = formData.get('age') as User['age'] // as number | "not disclosed"
+  const isadmin = formData.get('isadmin') === 'true' ? true : false
+
+  const userData: Partial<User> = hasId
+    ? { id, name, age, isadmin }
+    : { name, age, isadmin }
+  return userData
+}
+
 export const addUser = action(async (formData: FormData) => {
   'use server'
   logFn(modName, 'addUser')
-  const name = formData.get('name') as string
-  const isadmin = formData.get('isadmin') === 'true' ? true : false
-  log('blue', 'addUser:', { name, admin: isadmin })
-  // const allUsers = await getUsers()
-  // const allUsers = await getData('users', 'data') as User[]
-  // const newId = await _nextID()
-  const newUserData = { name, isadmin }
-
-  const data = await postJson(`http://localhost:4001/users`, newUserData)
-  log('blue', 'addUser data:', data)
+  const newUserData = _userFromFormData(formData) as User
+  log('blue', 'addUser|newUserData:', { newUserData })
+  const res = await postJson(`http://localhost:4001/users`, newUserData)
+  log('blue', 'addUser|postJson res:', res)
 }, 'addUser')
+
+export const updateUser = action(async (formData: FormData) => {
+  'use server'
+  logFn(modName, 'updateUser')
+  const newUserData = _userFromFormData(formData) as User
+  log('blue', 'updateUser|newUserData:', { newUserData })
+  const res = await patchJson(
+    `http://localhost:4001/users/${id}`,
+    newUserData
+  )
+  log('blue', 'updateUser|res:', res)
+}, 'updateUser')
+
+export const deleteUser = action(async (id: number) => {
+  'use server'
+  logFn(modName, 'deleteUser')
+  const res = await deleteJson(`http://localhost:4001/users/${id}`)
+  log('blue', 'deleteUser|res:', res)
+}, 'deleteUser')
 
 /*
 log('blue', 'addUser:', {newUser, allUsers})

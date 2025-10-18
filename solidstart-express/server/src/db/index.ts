@@ -90,17 +90,20 @@ export async function updateItem<T extends { id: number }>(
   data: Partial<T>
 ): Promise<T> {
   "use server";
-  const a = (await getData(collection, "data")) as T[] | null;
-  if (!a) {
+  // get all items
+  const   allItems = (await getData(collection, "data")) as T[] | null;
+  if (!allItems) {
     throw new Error(collectionEmpty(collection));
   }
-  const index = a.findIndex((item) => item.id === id);
+  // find item index
+  const index = allItems.findIndex((item) => item.id === id);
   if (index === -1) {
     throw new Error(itemNotFound(id));
   }
-  const updatedItem = { ...a[index], ...data };
-  a[index] = updatedItem;
-  await storage.setItem(`${collection}:data`, a);
+  // create updated item
+  const updatedItem = { ...allItems[index], ...data };
+  allItems[index] = updatedItem;
+  await storage.setItem(`${collection}:data`, allItems);
   return updatedItem;
 }
 

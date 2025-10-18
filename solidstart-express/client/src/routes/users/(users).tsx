@@ -18,11 +18,12 @@ import Fatal from '~/components/Fatal'
 function SingleUser(props: { user: User }) {
   return (
     <li class="user-li">
-      <span>
-        {props.user.id},
-        <A href={`/users/${props.user.id}`}>{props.user.name}</A>,{' '}
-        {props.user.admin ? 'is admin' : 'not admin'}
-      </span>
+      {props.user.id},<A href={`/users/${props.user.id}`}>{props.user.name}</A>,{' '}
+      {props.user.isadmin ? 'is admin' : 'not admin'}
+      <A class="btn btn-primary" href={`/users/edit/${props.user.id}`}>
+        Edit
+      </A>
+      <button class="btn btn-danger">Delete</button>
     </li>
   )
 }
@@ -51,31 +52,6 @@ export const route = {
 
 //! const users: AccessorWithLatest<Error | User[] | undefined>
 
-/*
-const users: AccessorWithLatest<never[] | {
-    success: boolean;
-    data: never[];
-    error: string;
-} | {
-    success: boolean;
-    data: User[];
-    error: null;
-} | undefined>
-
-*/
-
-/*
-  const users: AccessorWithLatest<never[] | {
-      success: boolean;
-      data: User[];
-      error: string;
-  } | {
-      success: boolean;
-      data: User[];
-      error: null;
-  } | undefined>
-*/
-
 export default function Users() {
   //* AccessorWithLatest<UserResponse | undefined>
   const users = createAsyncStore(() => getUsers(), {
@@ -86,7 +62,7 @@ export default function Users() {
     //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as User[], error: null },
   })
-  log('blue','1. users.data.length:', users()?.data?.length)
+  log('blue', '1. users.data.length:', users()?.data?.length)
 
   createEffect(() => {
     log('blue', 'users():', users())
@@ -99,7 +75,9 @@ export default function Users() {
       <p>If you put Suspense inside of Show its fallback will not display.</p>
 
       <Suspense
-        fallback={<h2 style={{ color: 'green' }}>Suspense: Loading users...</h2>}
+        fallback={
+          <h2 style={{ color: 'green' }}>Suspense: Loading users...</h2>
+        }
       >
         <Switch
           fallback={<h2 style={{ color: 'red' }}>Switch: No users found</h2>}
