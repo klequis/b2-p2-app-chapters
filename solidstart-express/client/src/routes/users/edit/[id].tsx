@@ -1,5 +1,5 @@
 import { Show } from 'solid-js'
-import { createAsync, useParams } from '@solidjs/router'
+import { createAsync, useParams, useSubmission } from '@solidjs/router'
 import type { User } from '~/types'
 import { getUsers, updateUser } from '~/lib/api'
 
@@ -22,9 +22,15 @@ export default function User() {
     initialValue: { success: true, data: [] as User[], error: null },
   })
 
+  const sub = useSubmission(updateUser)
+  
+
   return (
       <>
         <h2 class="mb-4">Edit User</h2>
+        {/* <Show when={sub.result}>
+          <Show when={sub.result}
+        </Show> */}
         <Show
           when={user().data.length > 0}
           fallback={
@@ -36,6 +42,7 @@ export default function User() {
           }
         >
           <form action={updateUser} method='post'>
+            <input type="hidden" name="id" value={user().data[0].id} />
             <div class="d-flex mb-3">
               <label for="id" style="width: 100px;">
                 ID:
@@ -93,7 +100,7 @@ export default function User() {
                 Cancel
               </button>
               <button type="submit" class="btn btn-primary">
-                Save Changes
+                Save
               </button>
             </div>
           </form>

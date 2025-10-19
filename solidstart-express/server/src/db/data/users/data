@@ -1,1 +1,1 @@
-[{"name":"five","admin":false},{"id":1,"name":"five","isadmin":false},{"id":2,"name":"six","isadmin":false},{"id":3,"name":"8","isadmin":false},{"id":4,"name":"7","isadmin":false},{"id":5,"name":"9","isadmin":true}]
+[{"name":"five","admin":false},{"id":1,"name":"five","isadmin":null},{"id":2,"name":"six","isadmin":false},{"id":3,"name":"8","isadmin":false},{"id":4,"name":"7","isadmin":false},{"id":5,"name":"9","isadmin":true}]
