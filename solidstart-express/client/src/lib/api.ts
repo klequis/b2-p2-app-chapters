@@ -1,68 +1,38 @@
 import type { User, ApiResponse, ActionResponse } from '~/types'
+import { UserSchema } from '~/types'
 import { action, query, json, redirect } from '@solidjs/router'
 import { arrayInsertObj, logFn } from '~/utils'
 import { log } from '~/utils/log'
-import { deleteJson, getJson, patchJson, postJson } from './jsonFetch'
+// import { deleteJson, getJson, patchJson, postJson } from './jsonFetch'
 
 import { wait } from '~/routes/wait'
 import { isNumber, isBoolean, toBoolean } from '~/utils/validate'
 // import { db } from '~/lib/db'
-import { db} from './db'
+import { db } from './db'
 
 const modName = 'client api'
 
-/*
-async read(userId) {
-  const data = await fetchJson(`api/todo/${userId}`, {
-    method: 'GET'
-  })
-  return data
-},
-*/
-
-export const deleteUser2 = action(async (id: number) => {
-  'use server'
-  logFn(modName, 'deleteUser')
-  // const res = await deleteJson(`http://localhost:4001/users/${id}`)
-  const res = await db('/users', 'delete', id)
-  log('blue', 'deleteUser|res:', res)
-}, 'deleteUser')
-
-export const getQ = query(async () => {
-  'use server'
-  const res = await db('/users', 'get')
-}, 'getQ')
-
-
-export const addUser2 = action(async (formData: FormData) => {
-  'use server'
-  logFn(modName, 'addUser')
-  const newUserData = _userFromFormData(formData) as User
-  log('blue', 'addUser|newUserData:', { newUserData })
-  // const res = await postJson(`http://localhost:4001/users`, newUserData)
-  const res = await db('/users', 'add', newUserData)
-  log('blue', 'addUser|postJson res:', res)
-}, 'addUser')
+//*-------------------------
+//* DONE
 
 export const getUsers = query(
   async (id?: string): Promise<ApiResponse<User>> => {
     'use server'
     // await wait(2000)
-    // return { success: false, data: [] as User[], error: "fake error" }
     try {
       // logFn(modName, 'getUsers')
-      const res = await getJson('http://localhost:4001/users')
-      if (!res.success) {
-        const err = `${res.error?.status}: ${res.error?.statusText}`
-        // log('red', 'data not OK', err)
+      const res = await db('/users', 'get')
+      if (!res.ok) {
+        const err = `${res.status}: ${res.statusText}`
         return { success: false, data: [] as User[], error: err }
       }
+      const resData = await res.json()
       if (id) {
-        const a = res.data.find((user: User) => user.id === Number(id))
+        const a = resData.find((user: User) => user.id === Number(id))
         const b = a ? [a] : ([] as User[])
         return { success: true, data: b, error: null }
       }
-      return { success: true, data: res.data, error: null }
+      return { success: true, data: resData, error: null }
     } catch (e) {
       return { success: false, data: [] as User[], error: 'Unknown error' }
     }
@@ -70,17 +40,64 @@ export const getUsers = query(
   'getUsers'
 )
 
-//! addUser notes
+//*-------------------------
+//* PENDING
 
-/*
-async create(userId, todo) {
-  const data = await fetchJson(`api/todo/${userId}`, {
-    method: 'POST',
-    body: JSON.stringify(todo)
-  })
-  return data
-}
-*/
+//TODO Update
+export const updateUser = action(
+  async (formData: FormData): Promise<ActionResponse> => {
+    'use server'
+    logFn(modName, 'updateUser')
+    console.clear()
+    const data = formDataToObject(formData)
+    const validate = UserSchema.safeParse(data)
+    log('blue', 'updateUser|validate:', validate)
+    if (!validate.success) {
+      log('red', 'updateUser|validation errors:', validate.error.format())
+      // const fieldErrors = validate.error.flatten().fieldErrors
+      return {
+        success: false,
+        data: [],
+        errors: 'Validation errors',
+        // errors: {
+        //   errors: Object.entries(fieldErrors).map(([field, messages]) => ({
+        //     field,
+        //     message: messages ? messages.join(', ') : 'Invalid value',
+        //   })),
+        // },
+      }
+    }
+    const { id, name, age, isAdmin, isDefault } = validate.data
+
+    logFn(modName, 'updateUser')
+    //TODO: get rid of this step
+    const newUserData = { id, name, age, isAdmin, isDefault } as User
+
+    log('blue', 'updateUser:', { newUserData })
+    const res = await db(`/users/${id}`, 'update', newUserData)
+    
+    log('blue', 'updateUser|res:', res)
+  },
+  'updateUser'
+)
+
+//TODO Add
+export const addUser2 = action(async (formData: FormData) => {
+  'use server'
+  logFn(modName, 'addUser')
+  // const newUserData = _userFromFormData(formData) as User
+  const newUserData = formDataToObject(formData)
+  const v = UserSchema.safeParse(newUserData)
+  console.log('validation v:', v)
+  if (!v.success) {
+    log('red', 'addUser|validation errors:', v.error.format())
+    return
+  }
+  log('blue', 'addUser|newUserData:', { newUserData })
+  // const res = await postJson(`http://localhost:4001/users`, newUserData)
+  // const res = await db('/users', 'add', newUserData)
+  log('blue', 'addUser|postJson res:', res)
+}, 'addUser')
 
 export const addUser = action(async (formData: FormData) => {
   'use server'
@@ -90,6 +107,34 @@ export const addUser = action(async (formData: FormData) => {
   const res = await postJson(`http://localhost:4001/users`, newUserData)
   log('blue', 'addUser|postJson res:', res)
 }, 'addUser')
+
+//TODO Delete
+
+export const deleteUser2 = action(async (id: number) => {
+  'use server'
+  logFn(modName, 'deleteUser')
+  // const res = await deleteJson(`http://localhost:4001/users/${id}`)
+  const res = await db(`/users/${id}`, 'delete')
+  log('blue', 'deleteUser|res:', res)
+}, 'deleteUser')
+
+export const deleteUser = action(async (id: number) => {
+  'use server'
+  logFn(modName, 'deleteUser')
+  const res = await deleteJson(`http://localhost:4001/users/${id}`)
+  log('blue', 'deleteUser|res:', res)
+}, 'deleteUser')
+
+//*-------------------------
+//* UTILITY
+
+function formDataToObject(formData: FormData): Record<string, any> {
+  const obj: Record<string, any> = {}
+  formData.forEach((value, key) => {
+    obj[key] = value
+  })
+  return obj
+}
 
 /*
 async update(userId, todoId, todo) {
@@ -127,61 +172,12 @@ function _getFormData(formData: FormData) {
   const x = { id: '1', name: 'five', age: 'undefined' }
 
   const formObject = Object.fromEntries(formData.entries())
-  log('blue', 'id', isNumber(formObject.id) ? Number(formObject.id) : "error id is required")
+  log(
+    'blue',
+    'id',
+    isNumber(formObject.id) ? Number(formObject.id) : 'error id is required'
+  )
 }
-
-export const updateUser = action(
-  async (formData: FormData): Promise<ActionResponse> => {
-    'use server'
-    _getFormData(formData)
-    // for (const pair of formData.entries()) {
-    //   console.log(pair[0], pair[1])
-    // }
-    
-    // const a = formData.entries()
-    // const a = formData.entries() //.map(([key, value]) => console.log([key, value]));
-    
-    
-    
-    const errors: string[] = []
-    // step 1: get raw values
-    const idRaw = formData.get('id')
-    const nameRaw = formData.get('name')
-    const ageRaw = formData.get('age')
-    const isadminRaw = formData.get('isadmin')
-    const defaultRaw = formData.get('default')
-    log('blue', 'updateUser|raw values:', {
-      idRaw,
-      nameRaw,
-      ageRaw,
-      isadminRaw,
-      defaultRaw,
-    })
-
-    const id = isNumber(idRaw) ? Number(idRaw) : errors.push('Invalid ID')
-    const name = nameRaw ? String(nameRaw) : errors.push('Name is required')
-    const age = isNumber(ageRaw) ? Number(ageRaw) : errors.push('Invalid Age')
-    // isadmin and isdefault will be `false` if `null`
-    const isadmin = isBoolean(isadminRaw) ? toBoolean(isadminRaw) : null
-    const isdefault = isBoolean(defaultRaw) ? toBoolean(defaultRaw) : null
-
-    if (errors.length > 0) {
-      // return new Error(JSON.stringify({ errors }))
-      return { success: false, data: [], errors: errors }
-    }
-
-    logFn(modName, 'updateUser')
-    const newUserData = { id, name, age, isadmin, default: isdefault } as User
-
-    log('blue', 'updateUser:', { newUserData })
-    const res = await patchJson(
-      `http://localhost:4001/users/${id}`,
-      newUserData
-    )
-    log('blue', 'updateUser|res:', res)
-  },
-  'updateUser'
-)
 
 /*
 async delete(userId, todoId) {
@@ -191,13 +187,6 @@ async delete(userId, todoId) {
   return data
 },
 */
-
-export const deleteUser = action(async (id: number) => {
-  'use server'
-  logFn(modName, 'deleteUser')
-  const res = await deleteJson(`http://localhost:4001/users/${id}`)
-  log('blue', 'deleteUser|res:', res)
-}, 'deleteUser')
 
 /*
 log('blue', 'addUser:', {newUser, allUsers})
@@ -222,8 +211,8 @@ function _userFromFormData(formData: FormData): Partial<User> {
   const isadmin = formData.get('isadmin') === 'true' ? true : false
 
   const userData: Partial<User> = hasId
-    ? { id, name, age, isadmin }
-    : { name, age, isadmin }
+    ? { id, name, age, isAdmin: isadmin }
+    : { name, age, isAdmin: isadmin }
   return userData
 }
 

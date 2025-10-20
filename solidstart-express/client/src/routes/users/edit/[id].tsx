@@ -90,7 +90,7 @@ export default function User() {
                   name="isadmin"
                   type="checkbox"
                   class="form-check-input"
-                  checked={user().data[0].isadmin}
+                  checked={user().data[0].isAdmin}
                   // disabled
                 />
               </div>

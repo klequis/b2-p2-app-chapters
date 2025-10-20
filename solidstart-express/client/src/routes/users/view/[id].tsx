@@ -34,10 +34,10 @@ export default function User  () {
             <strong>Name:</strong> {user().data[0].name}
           </p>
           <p>
-            <strong>Admin:</strong> {user().data[0].isadmin ? 'Yes' : 'No'}
+            <strong>Admin:</strong> {user().data[0].isAdmin ? 'Yes' : 'No'}
           </p>
           <p>
-            <strong>Default:</strong> {user().data[0].default ? 'Yes' : 'No'}
+            <strong>Default:</strong> {user().data[0].isDefault ? 'Yes' : 'No'}
           </p>
         </div>
       </Show>

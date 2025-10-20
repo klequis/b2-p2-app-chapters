@@ -19,7 +19,7 @@ function SingleUser(props: { user: User }) {
   return (
     <li class="user-li">
       {props.user.id},<A href={`/users/${props.user.id}`}>{props.user.name}</A>,{' '}
-      {props.user.isadmin ? 'is admin' : 'not admin'}
+      {props.user.isAdmin ? 'is admin' : 'not admin'}
       <A class="btn btn-primary" href={`/users/edit/${props.user.id}`}>
         Edit
       </A>
@@ -62,7 +62,8 @@ export default function Users() {
     //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as User[], error: null },
   })
-  log('blue', '1. users.data.length:', users()?.data?.length)
+  //* for use debugging useSubmission
+  // log('blue', '1. users.data.length:', users()?.data?.length)
 
   createEffect(() => {
     log('blue', 'users():', users())

@@ -1,10 +1,33 @@
-export type User = {
-  id: number
-  name: string
-  age?: number
-  isadmin: boolean
-  default?: boolean
-}
+import * as z from "zod";
+// export type User = {
+//   id: number
+//   name: string
+//   age?: number
+//   isadmin: boolean
+//   default?: boolean
+// }
+
+export const UserSchema = z.object({
+  // id: z.number().min(1),
+  // id: z.string().pipe(z.transform(val => z.coerce.number(val)).transform(num => z.number())),
+  id: z.coerce.number().min(1),
+  name: z.string().min(1).max(100),
+  age: z.coerce.number().min(0).optional(),
+  isAdmin: z.coerce.boolean(),
+  isDefault: z.coerce.boolean().optional(),
+});
+
+// export const UserSchema = z.object({
+//   id: z.number().min(1),
+//   name: z.string().min(5).max(100),
+//   age: z.number().min(0).optional(),
+//   isadmin: z.boolean(),
+//   default: z.boolean().optional(),
+// });
+
+export type User = z.infer<typeof UserSchema>;
+
+
 
 // export type ApiResponse<T> =
 //   | { success: true; data: T[]; error: null }
@@ -30,7 +53,12 @@ export type QueryResponse = {
 export type ActionResponse = {
   success: boolean
   data: []
-  errors: {
-    errors: [{field: string, message: string}]
-  }
+  errors: any
+  
 } | void
+
+/*
+errors: {
+    errors: any // [{field: string, message: string}]
+  }
+*/

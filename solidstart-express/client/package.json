@@ -15,7 +15,8 @@
     "@solidjs/start": "^1.2.0",
     "solid-js": "^1.9.9",
     "unstorage": "^1.17.1",
-    "vinxi": "^0.5.8"
+    "vinxi": "^0.5.8",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
     "prettier": "^2.8.8"
