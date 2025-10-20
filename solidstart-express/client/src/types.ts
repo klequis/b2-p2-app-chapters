@@ -8,13 +8,11 @@ import * as z from "zod";
 // }
 
 export const UserSchema = z.object({
-  // id: z.number().min(1),
-  // id: z.string().pipe(z.transform(val => z.coerce.number(val)).transform(num => z.number())),
   id: z.coerce.number().min(1),
   name: z.string().min(1).max(100),
   age: z.coerce.number().min(0).optional(),
-  isAdmin: z.coerce.boolean(),
-  isDefault: z.coerce.boolean().optional(),
+  isAdmin: z.coerce.boolean().default(false),
+  isDefault: z.coerce.boolean().default(false),
 });
 
 // export const UserSchema = z.object({

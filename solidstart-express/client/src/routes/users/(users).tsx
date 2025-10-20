@@ -14,6 +14,7 @@ import type { User } from '~/types'
 import { AddUser } from '~/components/AddUser'
 import { log } from '~/utils/log'
 import Fatal from '~/components/Fatal'
+import { DeleteUser } from '~/components/DeleteUser'
 
 function SingleUser(props: { user: User }) {
   return (
@@ -23,7 +24,7 @@ function SingleUser(props: { user: User }) {
       <A class="btn btn-primary" href={`/users/edit/${props.user.id}`}>
         Edit
       </A>
-      <button class="btn btn-danger">Delete</button>
+      <DeleteUser id={props.user.id} />
     </li>
   )
 }

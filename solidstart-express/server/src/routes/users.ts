@@ -1,5 +1,5 @@
 import express from "express";
-import { getData, insertItem, updateItem } from "../db/index.js";
+import { getData, insertItem, updateItem, deleteItem } from "../db/index.js";
 import { log } from "../utils/log.js";
 import { logFn } from "../utils/logFn.js";
 
@@ -54,14 +54,105 @@ router.post("/", async (req, res) => {
 
 // update
 router.patch("/:id", async (req, res) => {
-  logFn(modName, "router.patch /:id");
-  const { id } = req.params;
-  log("green", "router.patch /:id id:", id);
-  const { name, isadmin } = req.body;
-  const u = { name, isadmin };
-  log("green", "router.patch /:id u:", u);
-  await updateItem("users", Number(id), u);
-  res.send({ success: true });
+  try {
+    logFn(modName, "router.patch /:id");
+    const { id } = req.params;
+    log("green", "router.patch /:id id:", id);
+    log("green", "router.patch /:id req.body:", req.body);
+
+    // Validate id parameter
+    if (!id || isNaN(Number(id))) {
+      log("red", "Invalid id parameter:", id);
+      return res.status(400).json({
+        success: false,
+        error: "Invalid ID parameter",
+        message: "ID must be a valid number",
+      });
+    }
+
+    // Validate request body
+    if (!req.body || Object.keys(req.body).length === 0) {
+      log("red", "Empty request body");
+      return res.status(400).json({
+        success: false,
+        error: "Empty request body",
+        message: "Request body is required for update",
+      });
+    }
+
+    const { name, isadmin, age, default: isDefault } = req.body;
+    const u = { id: Number(id), name, isadmin, age, default: isDefault };
+    log("green", "router.patch /:id update data:", u);
+
+    await updateItem("users", Number(id), u);
+    log("green", "router.patch /:id - update successful");
+    res.send({ success: true });
+  } catch (error) {
+    log("red", "router.patch /:id error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
+});
+
+router.delete("/:id", async (req, res) => {
+  try {
+    logFn(modName, "router.delete");
+    const { id } = req.params;
+    log("green", "", { id });
+
+    // Validate id parameter
+    // if (!id || isNaN(Number(id))) {
+    //   log("red", "Invalid id parameter:", id);
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: "Invalid ID parameter",
+    //     message: "ID must be a valid number"
+    //   });
+    // }
+
+    const result = await deleteItem("users", Number(id));
+    log("green", "router.delete /:id - delete successful:", result);
+    res.send({ success: true });
+  } catch (error) {
+    log("red", "router.delete /:id error:", error);
+    // res.status(500).json({
+    //   success: false,
+    //   error: "Internal server error",
+    //   message: error instanceof Error ? error.message : "Unknown error"
+    // });
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
+});
+
+// Catch-all route for unmatched paths
+router.use((req, res) => {
+  logFn(modName, "catch-all route");
+  log("red", "Unmatched route:", {
+    method: req.method,
+    path: req.path,
+    originalUrl: req.originalUrl,
+    params: req.params,
+    query: req.query,
+  });
+
+  res.status(404).json({
+    success: false,
+    error: "Route not found",
+    message: `${req.method} ${req.path} is not a valid endpoint`,
+    availableRoutes: [
+      "GET /users",
+      "GET /users/:id",
+      "POST /users",
+      "PATCH /users/:id",
+    ],
+  });
 });
 
 export default router;

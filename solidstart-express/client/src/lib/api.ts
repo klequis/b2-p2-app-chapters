@@ -68,11 +68,8 @@ export const updateUser = action(
       }
     }
     const { id, name, age, isAdmin, isDefault } = validate.data
-
-    logFn(modName, 'updateUser')
     //TODO: get rid of this step
     const newUserData = { id, name, age, isAdmin, isDefault } as User
-
     log('blue', 'updateUser:', { newUserData })
     const res = await db(`/users/${id}`, 'update', newUserData)
     
@@ -80,6 +77,25 @@ export const updateUser = action(
   },
   'updateUser'
 )
+
+//TODO Delete
+
+export const deleteUser = action(async (id: number) => {
+  'use server'
+  logFn(modName, 'deleteUser')
+  // const res = await deleteJson(`http://localhost:4001/users/${id}`)
+  const res = await db(`/users/${id}`, 'delete')
+  log('blue', 'deleteUser|res:', res)
+}, 'deleteUser')
+
+// export const deleteUser = action(async (id: number) => {
+//   'use server'
+//   logFn(modName, 'deleteUser')
+//   const res = await deleteJson(`http://localhost:4001/users/${id}`)
+//   log('blue', 'deleteUser|res:', res)
+// }, 'deleteUser')
+
+
 
 //TODO Add
 export const addUser2 = action(async (formData: FormData) => {
@@ -108,22 +124,7 @@ export const addUser = action(async (formData: FormData) => {
   log('blue', 'addUser|postJson res:', res)
 }, 'addUser')
 
-//TODO Delete
 
-export const deleteUser2 = action(async (id: number) => {
-  'use server'
-  logFn(modName, 'deleteUser')
-  // const res = await deleteJson(`http://localhost:4001/users/${id}`)
-  const res = await db(`/users/${id}`, 'delete')
-  log('blue', 'deleteUser|res:', res)
-}, 'deleteUser')
-
-export const deleteUser = action(async (id: number) => {
-  'use server'
-  logFn(modName, 'deleteUser')
-  const res = await deleteJson(`http://localhost:4001/users/${id}`)
-  log('blue', 'deleteUser|res:', res)
-}, 'deleteUser')
 
 //*-------------------------
 //* UTILITY

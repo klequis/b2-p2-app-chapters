@@ -1,3 +1,6 @@
+// import { logFn } from "~/lib/utils";
+import { logFn, log } from '~/utils'
+
 const BASE_URL = 'http://localhost:4001';
 
 const fullUrl = (path: string) => `${BASE_URL}${path}`;
@@ -51,22 +54,32 @@ function _fetchOptions(method: string, data?: any) {
   };
 }
 
-function _get(path: string) {
-    return fetch(fullUrl(path), _fetchOptions("get"));
+async function _get(path: string) {
+    return await fetch(fullUrl(path), _fetchOptions("GET"));
 }
 
-function _add<T extends { id: number }>(path: string, data: T) {
-    return fetch(fullUrl(path), _fetchOptions("add", data));
+async function _add<T extends { id: number }>(path: string, data: T) {
+    return await fetch(fullUrl(path), _fetchOptions("POST", data));
 }
 
-function _update<T extends { id: number }>(path: string, data: T) {
-    return fetch(fullUrl(path), _fetchOptions("update", data));
+async function _update<T extends { id: number }>(path: string, data: T) {
+    logFn('db', '_update')
+    const urlFull = fullUrl(path)
+    log('blue', '', {path, data, urlFull})
+
+    const res = await fetch(urlFull, _fetchOptions("PATCH", data));
+    
+    return res
 }
 
-function _delete(path: string) {
-    return fetch(fullUrl(path), _fetchOptions("delete"));
-}
+async function _delete(path: string) {
+    logFn('db', '_delete')
+    const urlFull = fullUrl(path)
+    log('blue', '', {path, urlFull})
 
+    const res = await fetch(fullUrl(path), _fetchOptions("DELETE"));
+    return res
+}
 /**
  * Fetch data from the database
  * @param path - The endpoint path, must begin with '/'.

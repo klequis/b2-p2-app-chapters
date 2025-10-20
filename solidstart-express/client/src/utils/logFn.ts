@@ -1,8 +1,8 @@
-const log = console.log
+import { log } from './log.ts'
 
 export const logFn = (modName: string, fnName: string) => {
-  log()
-  log('*********')
-  log(`${modName}-${fnName}`)
-  log('---------')
+  console.log("")
+  log("blue", "*********")
+  log("blue", `${modName}-${fnName}`)
+  log("blue", '---------')
 }
