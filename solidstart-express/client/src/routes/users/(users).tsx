@@ -7,21 +7,25 @@ import {
   Switch,
   Suspense,
   createSignal,
+  onMount,
 } from 'solid-js'
 // import { getUsers } from '~/lib/api'
 import { getUsers } from '~/lib/api'
 import type { User } from '~/types'
 import { AddUser } from '~/components/AddUser'
-import { log } from '~/utils/log'
+import { log, logFn } from '~/utils'
 import Fatal from '~/components/Fatal'
 import { DeleteUser } from '~/components/DeleteUser'
 
-function SingleUser(props: { user: User }) {
+function DisplayUser(props: { user: User }) {
+  logFn('blue', '<SingleUser />')
+  log('blue', '', { user: props.user })
   return (
     <li class="user-li">
       {props.user.id},<A href={`/users/${props.user.id}`}>{props.user.name}</A>,{' '}
       {props.user.isAdmin ? 'is admin' : 'not admin'}
-      <A class="btn btn-primary" href={`/users/edit/${props.user.id}`}>
+      {/* <A class="btn btn-primary" href={`/users/edit/${props.user.id}`}> */}
+      <A class="btn btn-primary" href={`/users/edit/6`}>
         Edit
       </A>
       <DeleteUser id={props.user.id} />
@@ -54,6 +58,7 @@ export const route = {
 //! const users: AccessorWithLatest<Error | User[] | undefined>
 
 export default function Users() {
+  logFn('blue', '<Users />')
   //* AccessorWithLatest<UserResponse | undefined>
   const users = createAsyncStore(() => getUsers(), {
     //* setting a typed initial value simplifies the syntax
@@ -66,9 +71,18 @@ export default function Users() {
   //* for use debugging useSubmission
   // log('blue', '1. users.data.length:', users()?.data?.length)
 
-  createEffect(() => {
-    log('blue', 'users():', users())
-  })
+onMount(() => {
+  log('blue', '--- <Users /> onMount ---')
+  log('blue', 'users:', users)      // resource
+  log('blue', 'users():', users())  // proxy object
+})
+
+  // createEffect(() => {
+  //   log('red', '--- <Users /> createEffect ---')
+  //   log('blue', 'users:', users)      // resource
+  //   log('blue', 'users():', users())  // proxy object
+
+  // })
 
   return (
     <>
@@ -86,7 +100,7 @@ export default function Users() {
         >
           <Match when={users().data.length > 0}>
             <ul>
-              <For each={users()?.data}>{(u) => <SingleUser user={u} />}</For>
+              <For each={users()?.data}>{(u) => <DisplayUser user={u} />}</For>
             </ul>
           </Match>
         </Switch>

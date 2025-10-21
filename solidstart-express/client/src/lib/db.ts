@@ -62,7 +62,7 @@ function _fetchOptions(method: string, data?: any) {
 //TODO implement getting by id here
 //TODO  - path will be /item/ or /item/id
 //TODO  - need to implement route for /item/id in server
-async function _get(path: string) {
+async function _get(path: string): Promise<Response> {
   return await fetch(fullUrl(path), _fetchOptions('GET'))
 }
 

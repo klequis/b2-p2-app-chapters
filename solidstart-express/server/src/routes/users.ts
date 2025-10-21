@@ -1,5 +1,5 @@
 import express from "express";
-import { getData, insertItem, updateItem, deleteItem } from "../db/index.js";
+import { getData, addItem, updateItem, deleteItem } from "../db/index.js";
 import { log } from "../utils/log.js";
 import { logFn } from "../utils/logFn.js";
 
@@ -21,44 +21,46 @@ const router = express.Router();
 
 /* GET users listing. */
 router.get("/", async function (req, res, next) {
-  // log("green", "USERS before getData")
+  logFn(modName, "/users GET");
   // throw new Error('router.get: Test error handling');
-  const a = (await getData("users", "data")) as object[] | null;
-  log("green", "USERS after getData a:", a);
-  res.send(a ?? []);
+  const r = (await getData("users", "data")) as object[] | null;
+  log("green", "", {r});
+  res.send(r ?? []);
 });
 
 router.get("/:id", async (req, res, next) => {
+  logFn(modName, "/users/:id GET");
   const { id } = req.params;
-  log("green", "USERS id:", id);
-  const a = (await getData("users", "data")) as object[] | null;
-  log("green", "USERS after getData a:", a);
-  if (a) {
-    const b = a.find((user: any) => user.id === Number(id));
-    log("green", "USERS after find b:", b);
-    res.send(b ?? []);
+  log("green", "params:", {id});
+  const r = (await getData("users", "data")) as object[] | null;
+  log("green", "", {r});
+  if (r) {
+    const foundUser = r.find((user: any) => user.id === Number(id));
+    log("green", "", {foundUser});
+    res.send(foundUser ?? []);
   } else {
     res.send([]);
   }
 });
 
 router.post("/", async (req, res) => {
-  logFn(modName, "router.post /");
-  log("green", "router.post / body:", req.body);
+  logFn(modName, "/users POST");
+  log("green", "", {body: req.body});
   const { name, isadmin } = req.body;
   const u = { name, isadmin };
-  log("green", "router.post / u:", { u });
-  await insertItem("users", u);
+  log("green", "", { u });
+  const r = await addItem("users", u);
+  log("green", "", { r });
   res.send({ success: true });
 });
 
 // update
 router.patch("/:id", async (req, res) => {
   try {
-    logFn(modName, "router.patch /:id");
+    logFn(modName, "/users PATCH");
     const { id } = req.params;
-    log("green", "router.patch /:id id:", id);
-    log("green", "router.patch /:id req.body:", req.body);
+    log("green", "params:", {id});
+    log("green", "", {body: req.body});
 
     // Validate id parameter
     if (!id || isNaN(Number(id))) {
@@ -81,27 +83,27 @@ router.patch("/:id", async (req, res) => {
     }
 
     const { name, isadmin, age, default: isDefault } = req.body;
-    const u = { id: Number(id), name, isadmin, age, default: isDefault };
-    log("green", "router.patch /:id update data:", u);
+    const newUser = { id: Number(id), name, isadmin, age, default: isDefault };
+    log("green", "", { newUser });
 
-    await updateItem("users", Number(id), u);
-    log("green", "router.patch /:id - update successful");
+    await updateItem("users", Number(id), newUser);
+    log("green", "/users PATCH - update successful");
     res.send({ success: true });
   } catch (error) {
-    log("red", "router.patch /:id error:", error);
+    log("red", "/users PATCH - error:", error);
     res.status(500).json({
       success: false,
       error: "Internal server error",
-      message: error instanceof Error ? error.message : "Unknown error",
+      message: error instanceof Error ? `Server: ${error.message}` : "Server; Unknown error",
     });
   }
 });
 
 router.delete("/:id", async (req, res) => {
   try {
-    logFn(modName, "router.delete");
+    logFn(modName, "/users DELETE");
     const { id } = req.params;
-    log("green", "", { id });
+    log("green", "params:", { id });
 
     // Validate id parameter
     // if (!id || isNaN(Number(id))) {
@@ -114,10 +116,10 @@ router.delete("/:id", async (req, res) => {
     // }
 
     const result = await deleteItem("users", Number(id));
-    log("green", "router.delete /:id - delete successful:", result);
+    log("green", "/users DELETE - delete successful:", result);
     res.send({ success: true });
   } catch (error) {
-    log("red", "router.delete /:id error:", error);
+    log("red", "/users DELETE - error:", error);
     // res.status(500).json({
     //   success: false,
     //   error: "Internal server error",

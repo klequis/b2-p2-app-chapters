@@ -1,8 +1,10 @@
-const log = console.log
+import { log } from './log';
 
 export const logFn = (modName: string, fnName: string) => {
-  log()
-  log('*********')
-  log(`${modName}-${fnName}`)
-  log('---------')
+  // console.log("");
+  // console.log("---------");
+  log("green", `${modName}-${fnName}`);
+  log("green", `== ${modName}-${fnName} ==========`)
+  // console.log("---------");
+  
 }

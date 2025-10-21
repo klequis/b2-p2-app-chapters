@@ -20,13 +20,7 @@ export type User = z.infer<typeof UserSchema>;
 //   | { success: true; data: T[]; error: null }
 //   | { success: false; data: T[]; error: string | any[] }
 
-//TODO: Response typs
-//* QueryResponse  - client side
-//* ActionResponse - client side
-//* ServerResponse - responses from fetchJson
-
-export type ApiResponse<T> =
-  | { success: boolean; data: T[]; error: string | null }
+export type ApiResponse<T> = { success: boolean; data: T[]; error: string | null }
 
 
 export type QueryResponse = {

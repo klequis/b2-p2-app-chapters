@@ -53,7 +53,7 @@ export async function resetData(
   }
 }
 
-export async function insertItem<T extends { id: number }>(
+export async function addItem<T extends { id: number }>(
   collection: Collection,
   data: Omit<T, "id">
 ): Promise<T> {

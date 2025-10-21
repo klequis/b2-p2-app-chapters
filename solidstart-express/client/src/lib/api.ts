@@ -4,7 +4,14 @@ import { logFn, log } from '~/utils'
 import { db } from './db'
 import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './apiSchemas'
 
-import { wait } from '~/routes/wait'
+const UNKNOWN_ERROR = 'Client api.ts: Unknown error'
+
+const unknownError = (details: string) => {
+  return { success: false, data: [] as User[], error: `UNKNOWN_ERROR: ${modName} | ${details}` }
+}
+
+// import { wait } from '~/routes/wait'
+
 
 const modName = 'client api'
 
@@ -13,26 +20,32 @@ const modName = 'client api'
 //*-------------------------
 
 export const getUsers = query(
+  //* to test catching errors throw from db.ts  
   async (id?: string): Promise<ApiResponse<User>> => {
     'use server'
-    // await wait(2000)
+    logFn(modName, 'getUsers')
+
     try {
-      // logFn(modName, 'getUsers')
-      const res = await db.get(id ? `/users/${id}` : '/users')
+      const path = id ? `/server/users/${id}` : '/server/users'
+      log('blue', '', { id, path })
+
+      const res: Response = await db.get(path)
+      log('blue', '', {
+        ok: res.ok,
+        status: res.status,
+        statusText: res.statusText,
+      })
       
       if (!res.ok) {
         const err = `${res.status}: ${res.statusText}`
         return { success: false, data: [] as User[], error: err }
       }
-      const resData = await res.json()
-      if (id) {
-        const a = resData.find((user: User) => user.id === Number(id))
-        const b = a ? [a] : ([] as User[])
-        return { success: true, data: b, error: null }
-      }
-      return { success: true, data: resData, error: null }
+      const resData: User = await res.json()
+      log('blue', '', { resData })
+      return { success: true, data: [resData], error: null }
     } catch (e) {
-      return { success: false, data: [] as User[], error: 'Unknown error' }
+      log('red', 'getUsers|error:', e)
+      return unknownError('Failed to get users')
     }
   },
   'getUsers'
@@ -64,7 +77,7 @@ export const updateUser = action(
     //TODO: get rid of this step
     const newUserData = { id, name, age, isAdmin, isDefault } as User
     // log('blue', 'updateUser:', { newUserData })
-    const res = await db.update(`/users/${id}`, newUserData)
+    const res = await db.update(`/server/users/${id}`, newUserData)
 
     // log('blue', 'updateUser|res:', res)
   },
@@ -84,7 +97,7 @@ export const deleteUser = action(async (id: number) => {
       errors: 'Validation errors',
     }
   }
-  const res = await db.delete(`/users/${id}`)
+  const res = await db.delete(`/server/users/${id}`)
   // log('blue', 'deleteUser|res:', res)
 }, 'deleteUser')
 
@@ -110,9 +123,9 @@ export const addUser = action(async (formData: FormData) => {
   }
   const validatedUser = validate.data
   log('blue', 'newUserData:', { validatedUser })
-  const res = await db.add(`/users`, validatedUser)
+  const res = await db.add(`/server/users`, validatedUser)
 
-  log('blue', 'addUser', { res })
+  // log('blue', 'addUser', { res })
 }, 'addUser')
 
 //*-------------------------
