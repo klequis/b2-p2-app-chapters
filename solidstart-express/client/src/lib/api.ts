@@ -1,19 +1,16 @@
 import type { User, ApiResponse, ActionResponse } from '~/types'
-import { UserSchema } from '~/types'
 import { action, query, json, redirect } from '@solidjs/router'
-import { arrayInsertObj, logFn } from '~/utils'
-import { log } from '~/utils/log'
-// import { deleteJson, getJson, patchJson, postJson } from './jsonFetch'
+import { logFn, log } from '~/utils'
+import { db } from './db'
+import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './apiSchemas'
 
 import { wait } from '~/routes/wait'
-import { isNumber, isBoolean, toBoolean } from '~/utils/validate'
-// import { db } from '~/lib/db'
-import { db } from './db'
 
 const modName = 'client api'
 
 //*-------------------------
-//* DONE
+//* Users API
+//*-------------------------
 
 export const getUsers = query(
   async (id?: string): Promise<ApiResponse<User>> => {
@@ -21,7 +18,8 @@ export const getUsers = query(
     // await wait(2000)
     try {
       // logFn(modName, 'getUsers')
-      const res = await db('/users', 'get')
+      const res = await db.get(id ? `/users/${id}` : '/users')
+      
       if (!res.ok) {
         const err = `${res.status}: ${res.statusText}`
         return { success: false, data: [] as User[], error: err }
@@ -40,21 +38,16 @@ export const getUsers = query(
   'getUsers'
 )
 
-//*-------------------------
-//* PENDING
-
-//TODO Update
 export const updateUser = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
-    logFn(modName, 'updateUser')
+    // logFn(modName, 'updateUser')
     console.clear()
     const data = formDataToObject(formData)
-    const validate = UserSchema.safeParse(data)
-    log('blue', 'updateUser|validate:', validate)
+    const validate = UpdateUserSchema.safeParse(data)
+    // log('blue', 'updateUser|validate:', validate)
     if (!validate.success) {
       log('red', 'updateUser|validation errors:', validate.error.format())
-      // const fieldErrors = validate.error.flatten().fieldErrors
       return {
         success: false,
         data: [],
@@ -70,64 +63,61 @@ export const updateUser = action(
     const { id, name, age, isAdmin, isDefault } = validate.data
     //TODO: get rid of this step
     const newUserData = { id, name, age, isAdmin, isDefault } as User
-    log('blue', 'updateUser:', { newUserData })
-    const res = await db(`/users/${id}`, 'update', newUserData)
-    
-    log('blue', 'updateUser|res:', res)
+    // log('blue', 'updateUser:', { newUserData })
+    const res = await db.update(`/users/${id}`, newUserData)
+
+    // log('blue', 'updateUser|res:', res)
   },
   'updateUser'
 )
 
-//TODO Delete
-
 export const deleteUser = action(async (id: number) => {
   'use server'
-  logFn(modName, 'deleteUser')
-  // const res = await deleteJson(`http://localhost:4001/users/${id}`)
-  const res = await db(`/users/${id}`, 'delete')
-  log('blue', 'deleteUser|res:', res)
-}, 'deleteUser')
-
-// export const deleteUser = action(async (id: number) => {
-//   'use server'
-//   logFn(modName, 'deleteUser')
-//   const res = await deleteJson(`http://localhost:4001/users/${id}`)
-//   log('blue', 'deleteUser|res:', res)
-// }, 'deleteUser')
-
-
-
-//TODO Add
-export const addUser2 = action(async (formData: FormData) => {
-  'use server'
-  logFn(modName, 'addUser')
-  // const newUserData = _userFromFormData(formData) as User
-  const newUserData = formDataToObject(formData)
-  const v = UserSchema.safeParse(newUserData)
-  console.log('validation v:', v)
-  if (!v.success) {
-    log('red', 'addUser|validation errors:', v.error.format())
-    return
+  // logFn(modName, 'deleteUser')
+  const validate = DeleteUserSchema.safeParse({ id })
+  // log('blue', 'deleteUser|validate:', validate)
+  if (!validate.success) {
+    log('red', 'deleteUser|validation errors:', validate.error.format())
+    return {
+      success: false,
+      data: [],
+      errors: 'Validation errors',
+    }
   }
-  log('blue', 'addUser|newUserData:', { newUserData })
-  // const res = await postJson(`http://localhost:4001/users`, newUserData)
-  // const res = await db('/users', 'add', newUserData)
-  log('blue', 'addUser|postJson res:', res)
-}, 'addUser')
+  const res = await db.delete(`/users/${id}`)
+  // log('blue', 'deleteUser|res:', res)
+}, 'deleteUser')
 
 export const addUser = action(async (formData: FormData) => {
   'use server'
   logFn(modName, 'addUser')
-  const newUserData = _userFromFormData(formData) as User
-  log('blue', 'addUser|newUserData:', { newUserData })
-  const res = await postJson(`http://localhost:4001/users`, newUserData)
-  log('blue', 'addUser|postJson res:', res)
+  const newUserData = formDataToObject(formData)
+  const validate = AddUserSchema.safeParse(newUserData)
+  console.log('validation:', { newUserData, validate })
+  if (!validate.success) {
+    log('red', 'addUser|validation errors:', validate.error.format())
+    return {
+      success: false,
+      data: [],
+      errors: 'Validation errors',
+      // errors: {
+      //   errors: Object.entries(fieldErrors).map(([field, messages]) => ({
+      //     field,
+      //     message: messages ? messages.join(', ') : 'Invalid value',
+      //   })),
+      // },
+    }
+  }
+  const validatedUser = validate.data
+  log('blue', 'newUserData:', { validatedUser })
+  const res = await db.add(`/users`, validatedUser)
+
+  log('blue', 'addUser', { res })
 }, 'addUser')
-
-
 
 //*-------------------------
 //* UTILITY
+//*-------------------------
 
 function formDataToObject(formData: FormData): Record<string, any> {
   const obj: Record<string, any> = {}
@@ -136,85 +126,3 @@ function formDataToObject(formData: FormData): Record<string, any> {
   })
   return obj
 }
-
-/*
-async update(userId, todoId, todo) {
-  const data = await fetchJson(`api/todo/${userId}/${todoId}`, {
-    method: 'PATCH',
-    body: JSON.stringify(todo)
-  })
-  return data
-}
-*/
-
-// const id = (value: string) => Number(value) as number
-// const name = (value: string) => value as string
-// const age = (value: string | number) => {
-//     const num = Number(value)
-//     return Number.isNaN(num) ? value as string : value as number
-//   }
-// const  isadmin = (value: string) => {return (value: unknown) => value as boolean}
-// const  isdefault =  (value: string) => {return (value: unknown) => value as boolean}
-
-const chkId = (v: FormDataEntryValue) =>
-  v ? (Number(v) as number) : Error('ID is required')
-const chkName = (v: FormDataEntryValue) =>
-  v ? (String(v) as string) : Error('Name is required')
-
-// const numFrom
-// const chkAge = (v:FormDataEntryValue) => {
-//   if (v === null) return Error('Age is required')
-//   const a = v !== null ?   : v.toString().trim()
-//   const num = Number(v)
-//   return Number.isNaN(num) ? v as string : v as number
-// }
-
-function _getFormData(formData: FormData) {
-  const x = { id: '1', name: 'five', age: 'undefined' }
-
-  const formObject = Object.fromEntries(formData.entries())
-  log(
-    'blue',
-    'id',
-    isNumber(formObject.id) ? Number(formObject.id) : 'error id is required'
-  )
-}
-
-/*
-async delete(userId, todoId) {
-  const data = await fetchJson(`api/todo/${userId}/${todoId}`, {
-    method: 'DELETE'
-  })
-  return data
-},
-*/
-
-/*
-log('blue', 'addUser:', {newUser, allUsers})
-  const newUsers = arrayInsertObj(newUser, allUsers, newId)
-  log('blue', 'newUsers:', newUsers)
-  await Promise.all([
-    setData('users', 'data', newUsers),
-    setData('users', 'counter', newId),
-  ])
-*/
-// async function _nextID(): Promise<number> {
-//   const a = (await getData('users', 'counter')) as number | null
-//   return a === null ? 0 : a + 1
-// }
-
-function _userFromFormData(formData: FormData): Partial<User> {
-  const hasId = formData.get('id') !== null
-  const id = hasId ? Number(formData.get('id')) : undefined
-
-  const name = formData.get('name') as User['name']
-  const age = formData.get('age') as User['age'] // as number | "not disclosed"
-  const isadmin = formData.get('isadmin') === 'true' ? true : false
-
-  const userData: Partial<User> = hasId
-    ? { id, name, age, isAdmin: isadmin }
-    : { name, age, isAdmin: isadmin }
-  return userData
-}
-
-// Type that maps field names to their types

@@ -1,27 +1,16 @@
 import * as z from "zod";
-// export type User = {
-//   id: number
-//   name: string
-//   age?: number
-//   isadmin: boolean
-//   default?: boolean
-// }
 
+// Database operation types
+export type DbOperation = 'get' | 'add' | 'update' | 'delete';
+
+// Full schema with required ID (for existing users)
 export const UserSchema = z.object({
   id: z.coerce.number().min(1),
   name: z.string().min(1).max(100),
   age: z.coerce.number().min(0).optional(),
-  isAdmin: z.coerce.boolean().default(false),
-  isDefault: z.coerce.boolean().default(false),
+  isAdmin: z.coerce.boolean(), // .default(false),
+  isDefault: z.coerce.boolean() // .default(false),
 });
-
-// export const UserSchema = z.object({
-//   id: z.number().min(1),
-//   name: z.string().min(5).max(100),
-//   age: z.number().min(0).optional(),
-//   isadmin: z.boolean(),
-//   default: z.boolean().optional(),
-// });
 
 export type User = z.infer<typeof UserSchema>;
 
