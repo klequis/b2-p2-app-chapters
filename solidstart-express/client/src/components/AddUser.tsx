@@ -1,5 +1,5 @@
 // import { addUser } from '~/lib/api'
-import { addUser } from "~/lib/api"
+import { addUser } from "~/client-api/query-action"
 
 export function AddUser() {
   return (

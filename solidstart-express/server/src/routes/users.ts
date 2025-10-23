@@ -1,5 +1,5 @@
 import express from "express";
-import { getData, addItem, updateItem, deleteItem } from "../db/index.js";
+import { getItems, addItem, updateItem, deleteItem } from "../db/index.js";
 import { log } from "../utils/log.js";
 import { logFn } from "../utils/logFn.js";
 
@@ -23,7 +23,7 @@ const router = express.Router();
 router.get("/", async function (req, res, next) {
   logFn(modName, "/users GET");
   // throw new Error('router.get: Test error handling');
-  const r = (await getData("users", "data")) as object[] | null;
+  const r = (await getItems("users", "data")) as object[] | null;
   log("green", "", {r});
   res.send(r ?? []);
 });
@@ -32,7 +32,7 @@ router.get("/:id", async (req, res, next) => {
   logFn(modName, "/users/:id GET");
   const { id } = req.params;
   log("green", "params:", {id});
-  const r = (await getData("users", "data")) as object[] | null;
+  const r = (await getItems("users", "data")) as object[] | null;
   log("green", "", {r});
   if (r) {
     const foundUser = r.find((user: any) => user.id === Number(id));

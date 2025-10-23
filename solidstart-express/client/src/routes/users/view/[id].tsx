@@ -1,7 +1,7 @@
 import { createResource, createSignal, Show } from 'solid-js'
 import { createAsync, useParams } from '@solidjs/router'
-import type { User } from '../../types'
-import { getUsers } from '~/lib/api'
+import type { User } from '~/types'
+import { getUsers } from '~/client-api/query-action'
 
 //TODO: Preload
 // export const route = {

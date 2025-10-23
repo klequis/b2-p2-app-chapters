@@ -6,7 +6,7 @@ import {
   useSubmission,
 } from '@solidjs/router'
 import type { User } from '~/types'
-import { getUsers, updateUser } from '~/lib/api'
+import { getUsers, updateUser } from '~/client-api/query-action'
 import { logFn, log } from '~/utils'
 
 //TODO: Preload

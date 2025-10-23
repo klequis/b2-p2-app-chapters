@@ -1,6 +1,6 @@
 import { createAsyncStore, RouteDefinition, Navigate } from '@solidjs/router'
 import { createEffect, For, Match, Show, Switch } from 'solid-js'
-import { getUsers } from '~/lib/api'
+import { getUsers } from '~/client-api/query-action'
 import type { User } from '~/types'
 import { AddUser } from '~/components/AddUser'
 import { log } from '~/utils/log'

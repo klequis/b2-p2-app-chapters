@@ -1,17 +1,14 @@
-import type { User, ApiResponse, ActionResponse } from '~/types'
+import type { User, QueryResponse, ActionResponse } from '~/types'
 import { action, query, json, redirect } from '@solidjs/router'
 import { logFn, log } from '~/utils'
-import { db } from './db'
-import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './apiSchemas'
-
-const UNKNOWN_ERROR = 'Client api.ts: Unknown error'
+//* Note: getItems is plural and the others are singular
+import { getItems, updateItem, addItem, deleteItem } from './expressData'
+import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './schemas'
+// import { wait } from '~/routes/wait'
 
 const unknownError = (details: string) => {
   return { success: false, data: [] as User[], error: `UNKNOWN_ERROR: ${modName} | ${details}` }
 }
-
-// import { wait } from '~/routes/wait'
-
 
 const modName = 'client api'
 
@@ -21,7 +18,7 @@ const modName = 'client api'
 
 export const getUsers = query(
   //* to test catching errors throw from db.ts  
-  async (id?: string): Promise<ApiResponse<User>> => {
+  async (id?: string): Promise<QueryResponse<User>> => {
     'use server'
     logFn(modName, 'getUsers')
 
@@ -29,7 +26,7 @@ export const getUsers = query(
       const path = id ? `/server/users/${id}` : '/server/users'
       log('blue', '', { id, path })
 
-      const res: Response = await db.get(path)
+      const res: Response = await getItems(path)
       log('blue', '', {
         ok: res.ok,
         status: res.status,
@@ -77,14 +74,14 @@ export const updateUser = action(
     //TODO: get rid of this step
     const newUserData = { id, name, age, isAdmin, isDefault } as User
     // log('blue', 'updateUser:', { newUserData })
-    const res = await db.update(`/server/users/${id}`, newUserData)
+    const res = await updateItem(`/server/users/${id}`, newUserData)
 
     // log('blue', 'updateUser|res:', res)
   },
   'updateUser'
 )
 
-export const deleteUser = action(async (id: number) => {
+export const deleteUser = action(async (id: number): Promise<ActionResponse> => {
   'use server'
   // logFn(modName, 'deleteUser')
   const validate = DeleteUserSchema.safeParse({ id })
@@ -97,11 +94,11 @@ export const deleteUser = action(async (id: number) => {
       errors: 'Validation errors',
     }
   }
-  const res = await db.delete(`/server/users/${id}`)
+  const res = await deleteItem(`/server/users/${id}`)
   // log('blue', 'deleteUser|res:', res)
 }, 'deleteUser')
 
-export const addUser = action(async (formData: FormData) => {
+export const addUser = action(async (formData: FormData): Promise<ActionResponse> => {
   'use server'
   logFn(modName, 'addUser')
   const newUserData = formDataToObject(formData)
@@ -123,7 +120,7 @@ export const addUser = action(async (formData: FormData) => {
   }
   const validatedUser = validate.data
   log('blue', 'newUserData:', { validatedUser })
-  const res = await db.add(`/server/users`, validatedUser)
+  const res = await addItem(`/server/users`, validatedUser)
 
   // log('blue', 'addUser', { res })
 }, 'addUser')

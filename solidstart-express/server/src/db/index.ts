@@ -1,4 +1,4 @@
-import { createStorage } from "unstorage";
+import { createStorage, StorageValue } from "unstorage";
 import fsLiteDriver from "unstorage/drivers/fs-lite";
 import { logFn } from "../utils/logFn";
 import { log } from "../utils/log";
@@ -23,7 +23,7 @@ const storage = createStorage({
   }),
 });
 
-export async function getData(collection: string, item: string) {
+export async function getItems(collection: string, item: string): Promise<StorageValue> {
   "use server";
   // log('red', '************ DB before getItem')
   // const r: string | number | boolean | object | null
@@ -58,7 +58,7 @@ export async function addItem<T extends { id: number }>(
   data: Omit<T, "id">
 ): Promise<T> {
   "use server";
-  const a = (await getData(collection, "data")) as object[] | null;
+  const a = (await getItems(collection, "data")) as object[] | null;
   const id = await getNextId(collection, "id");
   const newItem = { id, ...(data as object) } as T;
   const newItems = a ? [...a, newItem] : [newItem];
@@ -71,7 +71,7 @@ export async function deleteItem(
   id: number
 ): Promise<boolean> {
   "use server";
-  const a = (await getData(collection, "data")) as object[] | null;
+  const a = (await getItems(collection, "data")) as object[] | null;
   if (a) {
     const newItems = a.filter((item: any) => item.id !== id);
     await storage.setItem(`${collection}:data`, newItems);
@@ -91,7 +91,7 @@ export async function updateItem<T extends { id: number }>(
 ): Promise<T> {
   "use server";
   // get all items
-  const   allItems = (await getData(collection, "data")) as T[] | null;
+  const   allItems = (await getItems(collection, "data")) as T[] | null;
   if (!allItems) {
     throw new Error(collectionEmpty(collection));
   }

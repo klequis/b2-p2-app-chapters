@@ -1,4 +1,4 @@
-import { deleteUser } from "~/lib/api"
+import { deleteUser } from "~/client-api/query-action"
 import { log } from "~/utils"
 import { createEffect } from "solid-js"
 

@@ -1,8 +1,5 @@
 import * as z from "zod";
 
-// Database operation types
-export type DbOperation = 'get' | 'add' | 'update' | 'delete';
-
 // Full schema with required ID (for existing users)
 export const UserSchema = z.object({
   id: z.coerce.number().min(1),
@@ -14,32 +11,11 @@ export const UserSchema = z.object({
 
 export type User = z.infer<typeof UserSchema>;
 
+export type QueryResponse<T> = { success: boolean; data: T[]; error: string | null }
 
-
-// export type ApiResponse<T> =
-//   | { success: true; data: T[]; error: null }
-//   | { success: false; data: T[]; error: string | any[] }
-
-export type ApiResponse<T> = { success: boolean; data: T[]; error: string | null }
-
-
-export type QueryResponse = {
-  success: boolean //res.ok
-  data: [] //res.json()
-  // res.status, res.statusText
-  error: {status: number, statusText: string} | null
-}
-
-//! Do I need this type
 export type ActionResponse = {
   success: boolean
   data: []
   errors: any
   
 } | void
-
-/*
-errors: {
-    errors: any // [{field: string, message: string}]
-  }
-*/
