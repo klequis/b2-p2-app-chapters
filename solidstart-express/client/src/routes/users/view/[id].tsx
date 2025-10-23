@@ -1,7 +1,8 @@
-import { createResource, createSignal, Show } from 'solid-js'
+import { createEffect, createResource, createSignal, Show } from 'solid-js'
 import { createAsync, useParams } from '@solidjs/router'
 import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
+import { log } from '~/utils'
 
 //TODO: Preload
 // export const route = {
@@ -10,7 +11,7 @@ import { getUsers } from '~/client-api/query-action'
 //   },
 // }
 
-export default function User  () {
+export default function User() {
   const params = useParams()
   // make this an if user || []
   const user = createAsync(() => getUsers(params.id), {
@@ -20,6 +21,13 @@ export default function User  () {
     //TODO: what it would be if you din't set the initial value
     //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as User[], error: null },
+  })
+
+  createEffect(() => {
+    log('blue', 'view/[id].tsx', {
+      dataLen: user().data.length,
+      user: user().data[0],
+    })
   })
 
   return (

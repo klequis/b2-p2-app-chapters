@@ -6,32 +6,14 @@ import {
   Show,
   Switch,
   Suspense,
-  createSignal,
-  onMount,
 } from 'solid-js'
 // import { getUsers } from '~/lib/api'
 import { getUsers } from '~/client-api/query-action'
-import type { User } from '~/types'
 import { AddUser } from '~/components/AddUser'
 import { log, logFn } from '~/utils'
-import Fatal from '~/components/Fatal'
-import { DeleteUser } from '~/components/DeleteUser'
+// import Fatal from '~/components/Fatal'
+import { DisplayUser } from '~/components/DisplayUser'
 
-function DisplayUser(props: { user: User }) {
-  logFn('blue', '<SingleUser />')
-  log('blue', '', { user: props.user })
-  return (
-    <li class="user-li">
-      {props.user.id},<A href={`/users/${props.user.id}`}>{props.user.name}</A>,{' '}
-      {props.user.isAdmin ? 'is admin' : 'not admin'}
-      {/* <A class="btn btn-primary" href={`/users/edit/${props.user.id}`}> */}
-      <A class="btn btn-primary" href={`/users/edit/6`}>
-        Edit
-      </A>
-      <DeleteUser id={props.user.id} />
-    </li>
-  )
-}
 
 export const route = {
   preload() {
@@ -58,7 +40,7 @@ export const route = {
 //! const users: AccessorWithLatest<Error | User[] | undefined>
 
 export default function Users() {
-  logFn('blue', '<Users />')
+  // logFn('blue', '<Users />')
   //* AccessorWithLatest<UserResponse | undefined>
   const users = createAsyncStore(() => getUsers(), {
     //* setting a typed initial value simplifies the syntax
@@ -71,11 +53,11 @@ export default function Users() {
   //* for use debugging useSubmission
   // log('blue', '1. users.data.length:', users()?.data?.length)
 
-onMount(() => {
-  log('blue', '--- <Users /> onMount ---')
-  log('blue', 'users:', users)      // resource
-  log('blue', 'users():', users())  // proxy object
-})
+  // createEffect(() => {
+  //   log('blue', '--- <Users /> createEffect ---')
+  //   log('blue', 'users:', users) // resource
+  //   log('blue', 'users():', users()) // proxy object
+  // })
 
   // createEffect(() => {
   //   log('red', '--- <Users /> createEffect ---')
@@ -100,7 +82,12 @@ onMount(() => {
         >
           <Match when={users().data.length > 0}>
             <ul>
-              <For each={users()?.data}>{(u) => <DisplayUser user={u} />}</For>
+              <For each={users()?.data}>{(u) => { 
+                logFn('blue', '<For users()>')
+                log('blue', 'users().data:', users().data)
+                log('blue', 'u', u)
+                return <DisplayUser user={u} /> 
+                }}</For>
             </ul>
           </Match>
         </Switch>

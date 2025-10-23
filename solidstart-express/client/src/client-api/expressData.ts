@@ -32,7 +32,11 @@ function _fetchOptions(method: string, data?: any) {
  * @return Promise<Response>
  */
 export async function getItems(path: string): Promise<Response> {
-  return await fetch(fullUrl(path), _fetchOptions('GET'))
+  const r = await fetch(fullUrl(path), _fetchOptions('GET'))
+  log('blue', 'db|getItems body', {  body: r.body })
+  
+  // log('blue', 'db|getItems body', {  body: (await r.json()) })
+  return r
 }
 
 /**

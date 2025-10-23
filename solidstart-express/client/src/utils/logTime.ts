@@ -1,4 +1,3 @@
-import { isServer } from 'solid-js/web'
 const log = console.log
 
 export function time() {
@@ -11,7 +10,7 @@ export function time() {
   return formattedTime
 }
 export function logTime(name: string) {
-  const server = isServer ? 'Server' : 'Client'
+  const server = 'expressjs'
   log()
   log(`${name} | ${server} | ${time()} `)
   log()

@@ -1,7 +1,8 @@
 import express from "express";
 import { getItems, addItem, updateItem, deleteItem } from "../db/index.js";
-import { log } from "../utils/log.js";
+import { log } from  "../utils/index.js";
 import { logFn } from "../utils/logFn.js";
+import { isArray } from "../utils/isArray.js";
 
 const modName = "routes/users";
 
@@ -24,28 +25,33 @@ router.get("/", async function (req, res, next) {
   logFn(modName, "/users GET");
   // throw new Error('router.get: Test error handling');
   const r = (await getItems("users", "data")) as object[] | null;
-  log("green", "", {r});
+  log("green", "", { r });
+  isArray("users get '/' | r", r);
   res.send(r ?? []);
 });
 
 router.get("/:id", async (req, res, next) => {
   logFn(modName, "/users/:id GET");
   const { id } = req.params;
-  log("green", "params:", {id});
+  log("green", "params:", { id });
   const r = (await getItems("users", "data")) as object[] | null;
-  log("green", "", {r});
-  if (r) {
-    const foundUser = r.find((user: any) => user.id === Number(id));
-    log("green", "", {foundUser});
-    res.send(foundUser ?? []);
-  } else {
-    res.send([]);
-  }
+  log("green", "", { r });
+  // if (r) {
+  const foundUser = r?.find((user: any) => user.id === Number(id));
+  log("green", "", { foundUser });
+  const r1 = foundUser ? [foundUser] : [];
+  isArray("users get '/:id' | r1", r1);
+  res.send(r1);
+  // } else {
+  // res.send([]);
+  // }
 });
 
+//? Should this return something else?
+//TODO: See what happens if this fails to add the item to the db
 router.post("/", async (req, res) => {
   logFn(modName, "/users POST");
-  log("green", "", {body: req.body});
+  log("green", "", { body: req.body });
   const { name, isadmin } = req.body;
   const u = { name, isadmin };
   log("green", "", { u });
@@ -59,8 +65,8 @@ router.patch("/:id", async (req, res) => {
   try {
     logFn(modName, "/users PATCH");
     const { id } = req.params;
-    log("green", "params:", {id});
-    log("green", "", {body: req.body});
+    log("green", "params:", { id });
+    log("green", "", { body: req.body });
 
     // Validate id parameter
     if (!id || isNaN(Number(id))) {
@@ -94,7 +100,10 @@ router.patch("/:id", async (req, res) => {
     res.status(500).json({
       success: false,
       error: "Internal server error",
-      message: error instanceof Error ? `Server: ${error.message}` : "Server; Unknown error",
+      message:
+        error instanceof Error
+          ? `Server: ${error.message}`
+          : "Server; Unknown error",
     });
   }
 });
