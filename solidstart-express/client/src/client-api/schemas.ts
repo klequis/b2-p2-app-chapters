@@ -13,7 +13,7 @@ export const AddUserSchema = z.object({
 export const UpdateUserSchema = z.object({
   id: z.coerce.number().min(0),
   name: z.string(),
-  age: z.boolean().optional(),
+  age: z.coerce.number().min(0).optional(),
   isAdmin: z.boolean(),
   isDefault: z.boolean()
 });

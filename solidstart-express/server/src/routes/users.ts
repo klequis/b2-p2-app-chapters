@@ -1,16 +1,11 @@
 import express from "express";
 import { getItems, addItem, updateItem, deleteItem } from "../db/index.js";
+import { User } from "../db/types.js";
 import { log } from  "../utils/index.js";
 import { logFn } from "../utils/logFn.js";
 import { isArray } from "../utils/isArray.js";
 
 const modName = "routes/users";
-
-type User = {
-  id: number;
-  name: string;
-  admin: boolean;
-};
 
 const router = express.Router();
 
@@ -24,7 +19,7 @@ const router = express.Router();
 router.get("/", async function (req, res, next) {
   logFn(modName, "/users GET");
   // throw new Error('router.get: Test error handling');
-  const r = (await getItems("users", "data")) as object[] | null;
+  const r = await getItems<User>("users");
   log("green", "", { r });
   isArray("users get '/' | r", r);
   res.send(r ?? []);
@@ -34,10 +29,10 @@ router.get("/:id", async (req, res, next) => {
   logFn(modName, "/users/:id GET");
   const { id } = req.params;
   log("green", "params:", { id });
-  const r = (await getItems("users", "data")) as object[] | null;
+  const r = await getItems<User>("users");
   log("green", "", { r });
   // if (r) {
-  const foundUser = r?.find((user: any) => user.id === Number(id));
+  const foundUser = r?.find((user) => user.id === Number(id));
   log("green", "", { foundUser });
   const r1 = foundUser ? [foundUser] : [];
   isArray("users get '/:id' | r1", r1);
@@ -52,10 +47,10 @@ router.get("/:id", async (req, res, next) => {
 router.post("/", async (req, res) => {
   logFn(modName, "/users POST");
   log("green", "", { body: req.body });
-  const { name, isadmin } = req.body;
-  const u = { name, isadmin };
+  const { name, age, isAdmin, isDefault } = req.body;
+  const u = { name, age, isAdmin: isAdmin ?? false, isDefault: isDefault ?? false };
   log("green", "", { u });
-  const r = await addItem("users", u);
+  const r = await addItem<User>("users", u);
   log("green", "", { r });
   res.send({ success: true });
 });
@@ -88,11 +83,17 @@ router.patch("/:id", async (req, res) => {
       });
     }
 
-    const { name, isadmin, age, default: isDefault } = req.body;
-    const newUser = { id: Number(id), name, isadmin, age, default: isDefault };
+    const { name, isAdmin, age, isDefault } = req.body;
+    const newUser: Partial<User> & { id: number } = { 
+      id: Number(id), 
+      name, 
+      isAdmin, 
+      ...(age !== undefined && { age }), 
+      ...(isDefault !== undefined && { isDefault })
+    };
     log("green", "", { newUser });
 
-    await updateItem("users", Number(id), newUser);
+    await updateItem<User>("users", newUser);
     log("green", "/users PATCH - update successful");
     res.send({ success: true });
   } catch (error) {
@@ -124,7 +125,7 @@ router.delete("/:id", async (req, res) => {
     //   });
     // }
 
-    const result = await deleteItem("users", Number(id));
+    const result = await deleteItem<User>("users", Number(id));
     log("green", "/users DELETE - delete successful:", result);
     res.send({ success: true });
   } catch (error) {

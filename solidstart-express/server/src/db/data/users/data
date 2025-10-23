@@ -1,1 +1,1 @@
-[{"id":4,"name":"7","isadmin":false},{"id":6,"name":"John"},{"id":8,"name":"jim"},{"id":9,"name":"Annie"},{"id":10,"name":"Barb"}]
+[{"id":1,"name":"John Doe","age":25,"isAdmin":false,"isDefault":false},{"id":2,"name":"Jane Smith","age":30,"isAdmin":true,"isDefault":false}]
