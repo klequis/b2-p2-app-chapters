@@ -27,18 +27,6 @@ export interface DbEntity {
  */
 export type Collection = "users";
 
-/**
- * Database error codes for different types of storage failures.
- * Used internally for consistent error handling across database operations.
- */
-export enum DBErrorCode {
-  ITEM_NOT_FOUND = "ITEM_NOT_FOUND", // done
-  COLLECTION_NOT_FOUND = "COLLECTION_NOT_FOUND", // done
-  COLLECTION_EMPTY = "COLLECTION_EMPTY", // done
-  INVALID_DATA = "INVALID_DATA",
-  UNKNOWN_ERROR = "UNKNOWN_ERROR",
-}
-
 const errorLocation = (fnName: string) =>
   `file: server/db/index.ts, function: ${fnName}`;
 
@@ -46,17 +34,17 @@ const dbErrors = {
   itemNotFound: (fnName: string, detail: string) =>
     JSON.stringify({
       errorNo: 1,
-      message: `Storage error: Item not found: ${detail}`,
+      message: `Storage error: Item not found: ${detail}, ${errorLocation(fnName)}`,
     }),
   unknownCollection: (fnName: string, detail: string) =>
     JSON.stringify({
       errorNo: 2,
-      message: `Storage error: Collection not found: ${detail}`,
+      message: `Storage error: Collection not found: ${detail}, ${errorLocation(fnName)}`,
     }),
   emptyCollection: (fnName: string, detail: string) =>
     JSON.stringify({
       errorNo: 3,
-      message: `Storage error: Collection is empty: ${detail}`,
+      message: `Storage error: Collection is empty: ${detail}, ${errorLocation(fnName)}`,
     }),
   invalidData: (fnName: string, detail: string) =>
     JSON.stringify({
@@ -119,12 +107,11 @@ function handleError(e: unknown, functionName: string): never {
  * @param collection - The collection to validate
  * @throws {Error} unknownCollection error if collection doesn't exist
  */
-async function validateCollectionExists(collection: Collection): Promise<void> {
-  // Example validation logic - in real implementation you might check
-  // if the collection exists in storage
+async function collectionExists(collection: Collection): Promise<void> {
+  // Check if the collection data file exists
   const exists = await storage.hasItem(`${collection}:data`);
   if (!exists) {
-    throw new Error(dbErrors.unknownCollection("validateCollectionExists", collection));
+    throw new Error(dbErrors.unknownCollection("collectionExists", collection));
   }
 }
 
@@ -155,6 +142,7 @@ export async function getItems<T extends DbEntity>(
 ): Promise<T[]> {
   "use server";
   try {
+    await collectionExists(collection);
     const r = (await storage.getItem(`${collection}:data`)) as T[] | null;
     return r ?? [];
   } catch (e) {
@@ -162,40 +150,7 @@ export async function getItems<T extends DbEntity>(
   }
 }
 
-/**
- * Resets/replaces all data in a collection with new data.
- * 
- * @template T - The type of entities in the collection (must extend DbEntity)
- * @param collection - The collection to reset ("users")
- * @param data - New data to replace existing collection data (T[] for collections, number for counters)
- * @returns Promise<void>
- * 
- * @example
- * ```typescript
- * interface User extends DbEntity {
- *   name: string;
- *   age?: number;
- *   isAdmin: boolean;
- *   isDefault: boolean;
- * }
- * 
- * // Reset users collection
- * await resetData<User>("users", [{ id: 1, name: "Admin", age: 30, isAdmin: true, isDefault: false }]);
- * ```
- * 
- * @throws {Error} If storage operation fails
- */
-export async function resetData<T extends DbEntity>(
-  collection: Collection,
-  data: T[] | number
-): Promise<void> {
-  "use server";
-  try {
-    await storage.setItem(`${collection}:data`, data || "");
-  } catch (e) {
-    handleError(e, "resetData");
-  }
-}
+
 
 /**
  * Adds a new item to a collection with an auto-generated ID.
@@ -230,7 +185,9 @@ export async function addItem<T extends DbEntity>(
   data: Omit<T, 'id'>
 ): Promise<T> {
   "use server";
+  
   try {
+    await collectionExists(collection);
     const a = await getItems<T>(collection);
     const id = await getNextId(collection, "id");
     const newItem = { id, ...data } as T;
@@ -239,44 +196,6 @@ export async function addItem<T extends DbEntity>(
     return newItem;
   } catch (e) {
     handleError(e, "addItem");
-  }
-}
-
-/**
- * Deletes an item from a collection by its ID.
- * 
- * @template T - The type of entities in the collection (must extend DbEntity)
- * @param collection - The collection to delete from ("users")
- * @param id - The ID of the item to delete
- * @returns Promise<boolean> - Always returns true if operation completes
- * 
- * @example
- * ```typescript
- * interface User extends DbEntity {
- *   name: string;
- *   age?: number;
- *   isAdmin: boolean;
- *   isDefault: boolean;
- * }
- * 
- * const deleted = await deleteItem<User>("users", 5);
- * // Returns: true (whether item existed or not)
- * ```
- * 
- * @throws {Error} Collection empty error if collection doesn't exist or is empty
- */
-export async function deleteItem<T extends DbEntity>(
-  collection: Collection,
-  id: number
-): Promise<boolean> {
-  "use server";
-  try {
-    const a = await getItems<T>(collection);
-    const newItems = a.filter((item) => item.id !== id);
-    await storage.setItem(`${collection}:data`, newItems);
-    return true;
-  } catch (e) {
-    handleError(e, "deleteItem");
   }
 }
 
@@ -317,6 +236,7 @@ export async function updateItem<T extends DbEntity>(
 ): Promise<T> {
   "use server";
   try {
+    await collectionExists(collection);
     const { id } = data;
     // get all items
     const allItems = await getItems<T>(collection);
@@ -334,7 +254,47 @@ export async function updateItem<T extends DbEntity>(
     await storage.setItem(`${collection}:data`, allItems);
     return updatedItem;
   } catch (e) {
+    
     handleError(e, "updateItem");
+  }
+}
+
+/**
+ * Deletes an item from a collection by its ID.
+ * 
+ * @template T - The type of entities in the collection (must extend DbEntity)
+ * @param collection - The collection to delete from ("users")
+ * @param id - The ID of the item to delete
+ * @returns Promise<boolean> - Always returns true if operation completes
+ * 
+ * @example
+ * ```typescript
+ * interface User extends DbEntity {
+ *   name: string;
+ *   age?: number;
+ *   isAdmin: boolean;
+ *   isDefault: boolean;
+ * }
+ * 
+ * const deleted = await deleteItem<User>("users", 5);
+ * // Returns: true (whether item existed or not)
+ * ```
+ * 
+ * @throws {Error} Collection empty error if collection doesn't exist or is empty
+ */
+export async function deleteItem<T extends DbEntity>(
+  collection: Collection,
+  id: number
+): Promise<boolean> {
+  "use server";
+  try {
+    await collectionExists(collection);
+    const a = await getItems<T>(collection);
+    const newItems = a.filter((item) => item.id !== id);
+    await storage.setItem(`${collection}:data`, newItems);
+    return true;
+  } catch (e) {
+    handleError(e, "deleteItem");
   }
 }
 
@@ -365,5 +325,57 @@ export async function getNextId(collection: Collection, item: string): Promise<n
     return newId;
   } catch (e) {
     handleError(e, "getNextId");
+  }
+}
+
+
+/**
+ * Resets/replaces all data in a collection with new data.
+ * 
+ * @template T - The type of entities in the collection (must extend DbEntity)
+ * @param collection - The collection to reset ("users")
+ * @param data - New data to replace existing collection data (T[] for collections, number for counters)
+ * @returns Promise<void>
+ * 
+ * @example
+ * ```typescript
+ * interface User extends DbEntity {
+ *   name: string;
+ *   age?: number;
+ *   isAdmin: boolean;
+ *   isDefault: boolean;
+ * }
+ * 
+ * // Reset users collection
+ * await resetData<User>("users", [{ id: 1, name: "Admin", age: 30, isAdmin: true, isDefault: false }]);
+ * ```
+ * 
+ * @throws {Error} If storage operation fails
+ */
+export async function resetData<T extends DbEntity>(
+  collection: Collection,
+  data: T[] | number
+): Promise<void> {
+  "use server";
+  try {
+    await storage.setItem(`${collection}:data`, data || "");
+  } catch (e) {
+    handleError(e, "resetData");
+  }
+}
+
+/**
+ * Resets the ID counter for a collection to 0.
+ * Useful for testing to ensure predictable ID generation.
+ * 
+ * @param collection - The collection to reset the ID counter for
+ * @returns Promise<void>
+ */
+export async function resetIdCounter(collection: Collection): Promise<void> {
+  "use server";
+  try {
+    await storage.setItem(`${collection}:id`, 0);
+  } catch (e) {
+    handleError(e, "resetIdCounter");
   }
 }

@@ -9,11 +9,6 @@ const modName = "routes/users";
 
 const router = express.Router();
 
-/**
- * getData returns: string | number | boolean | object | null
- * So [] and null are valid returns
- * string | number | boolen would not be valid here
- */
 
 /* GET users listing. */
 router.get("/", async function (req, res, next) {
