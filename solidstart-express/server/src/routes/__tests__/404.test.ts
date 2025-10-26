@@ -8,18 +8,17 @@ describe('404 Error Handling', () => {
       .expect(404);
 
     expect(response.body).toEqual({
-      success: false,
-      error: 'Route not found',
-      message: "The requested route '/server/nonexistent' does not exist on this server",
-      statusCode: 404,
-      availableRoutes: [
-        "GET /server/users",
-        "GET /server/users/:id", 
-        "POST /server/users",
-        "PATCH /server/users/:id",
-        "DELETE /server/users/:id",
-        "GET /server/home"
-      ]
+      error: {
+        error: "The requested route '/server/nonexistent' does not exist on this server",
+        errorDetail: [
+          "GET /server/users",
+          "GET /server/users/:id", 
+          "POST /server/users",
+          "PATCH /server/users/:id",
+          "DELETE /server/users/:id",
+          "GET /server/home"
+        ]
+      }
     });
   });
 
@@ -67,18 +66,17 @@ describe('404 Error Handling', () => {
       .expect(404);
 
     expect(response.body).toEqual({
-      success: false,
-      error: 'Route not found',
-      message: "The requested route '/api/users' does not exist on this server",
-      statusCode: 404,
-      availableRoutes: [
-        "GET /server/users",
-        "GET /server/users/:id", 
-        "POST /server/users",
-        "PATCH /server/users/:id",
-        "DELETE /server/users/:id",
-        "GET /server/home"
-      ]
+      error: {
+        error: "The requested route '/api/users' does not exist on this server",
+        errorDetail: [
+          "GET /server/users",
+          "GET /server/users/:id", 
+          "POST /server/users",
+          "PATCH /server/users/:id",
+          "DELETE /server/users/:id",
+          "GET /server/home"
+        ]
+      }
     });
   });
 
@@ -88,8 +86,8 @@ describe('404 Error Handling', () => {
       .expect(404)
       .expect('Content-Type', /application\/json/);
 
-    expect(response.body).toHaveProperty('success', false);
-    expect(response.body).toHaveProperty('error', 'Route not found');
-    expect(response.body).toHaveProperty('statusCode', 404);
+    expect(response.body).toHaveProperty('error');
+    expect(response.body.error).toHaveProperty('error');
+    expect(response.body.error).toHaveProperty('errorDetail');
   });
 });

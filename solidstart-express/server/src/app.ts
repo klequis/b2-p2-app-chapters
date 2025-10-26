@@ -20,18 +20,17 @@ app.use('/server/users/edit/:id', usersRouter);
 // 404 handler for non-existent routes
 app.use((req, res, next) => {
   res.status(404).json({
-    success: false,
-    error: 'Route not found',
-    message: `The requested route '${req.originalUrl}' does not exist on this server`,
-    statusCode: 404,
-    availableRoutes: [
-      "GET /server/users",
-      "GET /server/users/:id", 
-      "POST /server/users",
-      "PATCH /server/users/:id",
-      "DELETE /server/users/:id",
-      "GET /server/home"
-    ]
+    error: {
+      error: `The requested route '${req.originalUrl}' does not exist on this server`,
+      errorDetail: `The available routes are:\n${[
+        "GET /server/users",
+        "GET /server/users/:id", 
+        "POST /server/users",
+        "PATCH /server/users/:id",
+        "DELETE /server/users/:id",
+        "GET /server/home"
+      ].join('\n')}`
+    }
   });
 });
 
@@ -46,9 +45,11 @@ app.use((err: Error, req: express.Request, res: express.Response, next: express.
   });
 });
 
-
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+// Start server only if not in test environment
+if (process.env.NODE_ENV !== 'test' && !process.env.JEST_WORKER_ID) {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
 
 export default app;

@@ -1,5 +1,5 @@
 import { A, createAsyncStore, RouteDefinition } from '@solidjs/router'
-import { createEffect, For, Match, Show, Switch, Suspense } from 'solid-js'
+import { createEffect, For, Match, Switch, Suspense } from 'solid-js'
 // import { getUsers } from '~/lib/api'
 import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
@@ -85,46 +85,3 @@ export default function Users() {
     </>
   )
 }
-
-//* 2025-10-26 - version
-/*
-  return (
-    <>
-      <h1>Users</h1>
-      <p>Show's fallback does not display.</p>
-      <p>If you put Suspense inside of Show its fallback will not display.</p>
-
-      <Suspense
-        fallback={
-          <h2 style={{ color: 'green' }}>Suspense: Loading users...</h2>
-        }
-      >
-        <Switch
-          fallback={<h2 style={{ color: 'red' }}>Switch: No users found</h2>}
-        >
-          <Match when={users().data.length > 0}>
-            <ul>
-              <For each={users()?.data}>{(u) => { 
-                logFn('blue', '<For users()>')
-                log('blue', 'users().data:', users().data)
-                log('blue', 'u', u)
-                return <DisplayUser user={u} /> 
-                }}</For>
-            </ul>
-          </Match>
-        </Switch>
-      </Suspense>
-    </>
-  )
-*/
-
-/*
-{/* <Show when={users().error}>
-        {/* <div class="error">
-          <h2>Error loading users</h2>
-          <p>{(users() as Error).message}</p>
-        </div>
-        {/* <Fatal error={users() as Error} />
-        
-      /* </Show>
-*/
