@@ -7,14 +7,6 @@ import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './schemas'
 import { isArray } from '~/utils/isArray'
 import { wait } from '~/routes/wait'
 
-const unknownError = (details: string) => {
-  return {
-    success: false,
-    data: [] as User[],
-    error: `UNKNOWN_ERROR: ${modName} | ${details}`,
-  }
-}
-
 const modName = 'client api'
 
 //*-------------------------
@@ -29,7 +21,8 @@ export const getUsers = query(
     logFn(modName, 'getUsers')
 
     try {
-      const path = id ? `/server/users/${id}` : '/server/users'
+      // throw new Error(`Test error from ${modName} | getUsers`)
+      const path = id ? `/server/users/${id}` : '/server/user'
       log('blue', '', { id, path })
       //
 
@@ -157,4 +150,12 @@ function formDataToObject(formData: FormData): Record<string, any> {
     obj[key] = value
   })
   return obj
+}
+
+function unknownError(details: string) {
+  return {
+    success: false,
+    data: [] as User[],
+    error: `UNKNOWN_ERROR: ${modName} | ${details}`,
+  }
 }

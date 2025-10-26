@@ -5,7 +5,7 @@ const BASE_URL = 'http://localhost:4001'
 const fullUrl = (path: string) => `${BASE_URL}${path}`
 
 // Database operation types
-export type DbOperation = 'get' | 'add' | 'update' | 'delete';
+export type DbOperation = 'get' | 'add' | 'update' | 'delete'
 
 // export default {
 //   get: (path: string) => _get(path),
@@ -27,15 +27,23 @@ function _fetchOptions(method: string, data?: any) {
 //TODO  - path will be /item/ or /item/id
 //TODO  - need to implement route for /item/id in server
 
+async function logResponse(response: Response) {
+  log('blue', 'db|response', {
+    url: response.url,
+    status: response.status,
+    statusText: response.statusText,
+    ok: response.ok,
+    body: await response.clone().json(),
+  })
+}
+
 /**
  * @path ex: /users/ or /users/id
  * @return Promise<Response>
  */
 export async function getItems(path: string): Promise<Response> {
   const r = await fetch(fullUrl(path), _fetchOptions('GET'))
-  log('blue', 'db|getItems body', {  body: r.body })
-  
-  // log('blue', 'db|getItems body', {  body: (await r.json()) })
+  logResponse(r)
   return r
 }
 
@@ -79,7 +87,6 @@ export async function deleteItem(path: string) {
   const res = await fetch(fullUrl(path), _fetchOptions('DELETE'))
   return res
 }
-
 
 //TODO: Maybe don't validate the path here. Let Express return the error message?
 // Path validation function

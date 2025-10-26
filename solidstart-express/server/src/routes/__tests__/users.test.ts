@@ -432,6 +432,7 @@ describe('Users Router', () => {
           'GET /users/:id',
           'POST /users',
           'PATCH /users/:id',
+          'DELETE /users/:id',
         ],
       });
     });
@@ -450,6 +451,7 @@ describe('Users Router', () => {
           'GET /users/:id',
           'POST /users',
           'PATCH /users/:id',
+          'DELETE /users/:id',
         ],
       });
     });

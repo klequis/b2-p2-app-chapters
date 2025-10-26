@@ -1,12 +1,6 @@
 import { throwActon } from "~/client-api/handle-error";
+import { Alert } from "~/components/Alert";
 
-function Alert() {
-  return (
-    <div class="alert alert-info" role="alert">
-      This is an info alert—check it out!
-    </div>
-  )
-}
 
 //* Result
 //* Action fails silently terminal and browser

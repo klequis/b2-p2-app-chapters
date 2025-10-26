@@ -69,16 +69,16 @@ describe('Database Module', () => {
       });
 
       it('should throw unknownCollection error when collection does not exist', async () => {
-        // Test: Should throw when trying to access non-existent collection
-        await expect(getItems<TestUser>("users")).rejects.toThrow(
+        // Test: Should throw when trying to access non-existent collection (not in allowed list)
+        await expect(getItems<TestUser>("nonexistent" as Collection)).rejects.toThrow(
           expect.objectContaining({
-            message: expect.stringContaining('Storage error: Collection not found: users')
+            message: expect.stringContaining('Storage error: Collection not found: nonexistent')
           })
         );
       });
 
       it('should throw error with correct error number (2) for unknown collection', async () => {
-        await expect(getItems<TestUser>("users")).rejects.toThrow(
+        await expect(getItems<TestUser>("nonexistent" as Collection)).rejects.toThrow(
           expect.objectContaining({
             message: expect.stringContaining('"errorNo":2')
           })
@@ -89,10 +89,16 @@ describe('Database Module', () => {
     describe('getItems collection validation', () => {
       
       it('should validate collection exists before retrieving items', async () => {
-        // Test: getItems should fail when collection doesn't exist
-        await expect(getItems<TestUser>("users")).rejects.toThrow(
-          'Storage error: Collection not found: users'
+        // Test: getItems should fail when collection type doesn't exist in allowed list
+        await expect(getItems<TestUser>("nonexistent" as Collection)).rejects.toThrow(
+          'Storage error: Collection not found: nonexistent'
         );
+      });
+
+      it('should return empty array when valid collection has no data', async () => {
+        // Test: Should return empty array when collection is valid but has no data file
+        const result = await getItems<TestUser>("users");
+        expect(result).toEqual([]);
       });
 
       it('should return items when collection exists', async () => {
@@ -114,9 +120,9 @@ describe('Database Module', () => {
       it('should validate collection exists before adding item', async () => {
         const newUser = { name: 'New User', isAdmin: false, isDefault: false };
         
-        // Test: addItem should fail when collection doesn't exist
-        await expect(addItem<TestUser>("users", newUser)).rejects.toThrow(
-          'Storage error: Collection not found: users'
+        // Test: addItem should fail when collection type doesn't exist in allowed list
+        await expect(addItem<TestUser>("nonexistent" as Collection, newUser)).rejects.toThrow(
+          'Storage error: Collection not found: nonexistent'
         );
       });
 
@@ -143,9 +149,9 @@ describe('Database Module', () => {
       it('should validate collection exists before updating item', async () => {
         const updateData = { id: 1, name: 'Updated User' };
         
-        // Test: updateItem should fail when collection doesn't exist
-        await expect(updateItem<TestUser>("users", updateData)).rejects.toThrow(
-          'Storage error: Collection not found: users'
+        // Test: updateItem should fail when collection type doesn't exist in allowed list
+        await expect(updateItem<TestUser>("nonexistent" as Collection, updateData)).rejects.toThrow(
+          'Storage error: Collection not found: nonexistent'
         );
       });
 
@@ -172,9 +178,9 @@ describe('Database Module', () => {
     describe('deleteItem collection validation', () => {
       
       it('should validate collection exists before deleting item', async () => {
-        // Test: deleteItem should fail when collection doesn't exist
-        await expect(deleteItem<TestUser>("users", 1)).rejects.toThrow(
-          'Storage error: Collection not found: users'
+        // Test: deleteItem should fail when collection type doesn't exist in allowed list
+        await expect(deleteItem<TestUser>("nonexistent" as Collection, 1)).rejects.toThrow(
+          'Storage error: Collection not found: nonexistent'
         );
       });
 
@@ -200,7 +206,7 @@ describe('Database Module', () => {
     
     it('should preserve specific database errors through handleError', async () => {
       // Test that unknownCollection errors are preserved (not wrapped as unknown errors)
-      await expect(getItems<TestUser>("users")).rejects.toThrow(
+      await expect(getItems<TestUser>("nonexistent" as Collection)).rejects.toThrow(
         expect.objectContaining({
           message: expect.stringMatching(/Storage error: Collection not found/)
         })
@@ -208,7 +214,7 @@ describe('Database Module', () => {
     });
 
     it('should include correct function name in error location', async () => {
-      await expect(getItems<TestUser>("users")).rejects.toThrow(
+      await expect(getItems<TestUser>("nonexistent" as Collection)).rejects.toThrow(
         expect.objectContaining({
           message: expect.stringContaining('collectionExists')
         })
@@ -216,7 +222,7 @@ describe('Database Module', () => {
     });
 
     it('should include correct file location in error', async () => {
-      await expect(getItems<TestUser>("users")).rejects.toThrow(
+      await expect(getItems<TestUser>("nonexistent" as Collection)).rejects.toThrow(
         expect.objectContaining({
           message: expect.stringContaining('file: server/db/index.ts')
         })

@@ -27,6 +27,8 @@ export interface DbEntity {
  */
 export type Collection = "users";
 
+
+
 const errorLocation = (fnName: string) =>
   `file: server/db/index.ts, function: ${fnName}`;
 
@@ -104,14 +106,13 @@ function handleError(e: unknown, functionName: string): never {
  * This is an example of how specific validation could throw specific errors
  * that would be preserved by the handleError function.
  * 
- * @param collection - The collection to validate
+ * @param collectionName - The collection to validate
  * @throws {Error} unknownCollection error if collection doesn't exist
  */
-async function collectionExists(collection: Collection): Promise<void> {
-  // Check if the collection data file exists
-  const exists = await storage.hasItem(`${collection}:data`);
-  if (!exists) {
-    throw new Error(dbErrors.unknownCollection("collectionExists", collection));
+function collectionExists(collectionName: string) {
+  const collections = ["users"]
+  if (!collections.includes(collectionName)) {
+    throw new Error(dbErrors.unknownCollection("collectionExists", collectionName));
   }
 }
 
@@ -142,7 +143,9 @@ export async function getItems<T extends DbEntity>(
 ): Promise<T[]> {
   "use server";
   try {
-    await collectionExists(collection);
+    //* If a data file doesn't exist it isn't an error
+    //* 
+    collectionExists(collection);
     const r = (await storage.getItem(`${collection}:data`)) as T[] | null;
     return r ?? [];
   } catch (e) {
@@ -187,7 +190,7 @@ export async function addItem<T extends DbEntity>(
   "use server";
   
   try {
-    await collectionExists(collection);
+    collectionExists(collection);
     const a = await getItems<T>(collection);
     const id = await getNextId(collection, "id");
     const newItem = { id, ...data } as T;
@@ -236,7 +239,7 @@ export async function updateItem<T extends DbEntity>(
 ): Promise<T> {
   "use server";
   try {
-    await collectionExists(collection);
+    collectionExists(collection);
     const { id } = data;
     // get all items
     const allItems = await getItems<T>(collection);
@@ -288,7 +291,7 @@ export async function deleteItem<T extends DbEntity>(
 ): Promise<boolean> {
   "use server";
   try {
-    await collectionExists(collection);
+    collectionExists(collection);
     const a = await getItems<T>(collection);
     const newItems = a.filter((item) => item.id !== id);
     await storage.setItem(`${collection}:data`, newItems);

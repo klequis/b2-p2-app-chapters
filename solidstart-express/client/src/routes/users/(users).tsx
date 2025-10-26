@@ -1,19 +1,12 @@
 import { A, createAsyncStore, RouteDefinition } from '@solidjs/router'
-import {
-  createEffect,
-  For,
-  Match,
-  Show,
-  Switch,
-  Suspense,
-} from 'solid-js'
+import { createEffect, For, Match, Show, Switch, Suspense } from 'solid-js'
 // import { getUsers } from '~/lib/api'
+import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
-import { AddUser } from '~/components/AddUser'
 import { log, logFn } from '~/utils'
 // import Fatal from '~/components/Fatal'
 import { DisplayUser } from '~/components/DisplayUser'
-
+import { Alert } from '~/components/Alert'
 
 export const route = {
   preload() {
@@ -40,7 +33,6 @@ export const route = {
 //! const users: AccessorWithLatest<Error | User[] | undefined>
 
 export default function Users() {
-  
   const users = createAsyncStore(() => getUsers(), {
     //* setting a typed initial value simplifies the syntax
     //* in the JSX in the rturn statement.
@@ -68,6 +60,37 @@ export default function Users() {
   return (
     <>
       <h1>Users</h1>
+      <Switch
+        fallback={
+          <Alert>
+            <h2>Switch fallback</h2>
+          </Alert>
+        }
+      >
+        <Match when={!users().success}>
+          <Alert>
+            <h2>`users.success === false`</h2>
+            <p>{users().error}</p>
+          </Alert>
+        </Match>
+        <Match when={users().data.length === 0}>
+          <Alert>
+            <h2>No users found</h2>
+          </Alert>
+        </Match>
+        <Match when={users().data.length > 0}>
+          <For each={users().data}>{(u: User) => <DisplayUser user={u} />}</For>
+        </Match>
+      </Switch>
+    </>
+  )
+}
+
+//* 2025-10-26 - version
+/*
+  return (
+    <>
+      <h1>Users</h1>
       <p>Show's fallback does not display.</p>
       <p>If you put Suspense inside of Show its fallback will not display.</p>
 
@@ -91,10 +114,9 @@ export default function Users() {
           </Match>
         </Switch>
       </Suspense>
-      <AddUser />
     </>
   )
-}
+*/
 
 /*
 {/* <Show when={users().error}>

@@ -1,18 +1,12 @@
 import { A } from '@solidjs/router'
 export function Nav() {
   return (
-    <>
-      <div>
-        <ul>
-          <li>
-            <A href="/">Home</A>
-          </li>
-        </ul>
-      </div>
-
-      {/* <A href="/users">Users</A>
-      <A href="/about">About</A> */}
-      <div>
+    <nav>
+      <A href="/">Home</A>
+      <A href="/users">Users</A>
+      <A href="/users/add">Add User</A>
+      <A href="/about">About</A>
+      {/* <div>
         <ul>
           <li>
             <A href="/errors/action-throw">Action Throw</A>
@@ -30,8 +24,8 @@ export function Nav() {
             </A>
           </li>
         </ul>
-      </div>
-      <div>
+      </div> */}
+      {/* <div>
         <ul>
           <li>
             <A href="/errors/query-throw">Query Throw</A>
@@ -47,7 +41,7 @@ export function Nav() {
             </A>
           </li>
         </ul>
-      </div>
-    </>
+      </div> */}
+    </nav>
   )
 }

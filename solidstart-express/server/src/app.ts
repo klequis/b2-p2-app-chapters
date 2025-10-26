@@ -17,6 +17,35 @@ app.use('/server/users', usersRouter);
 app.use('/server/users/:id', usersRouter);
 app.use('/server/users/edit/:id', usersRouter);
 
+// 404 handler for non-existent routes
+app.use((req, res, next) => {
+  res.status(404).json({
+    success: false,
+    error: 'Route not found',
+    message: `The requested route '${req.originalUrl}' does not exist on this server`,
+    statusCode: 404,
+    availableRoutes: [
+      "GET /server/users",
+      "GET /server/users/:id", 
+      "POST /server/users",
+      "PATCH /server/users/:id",
+      "DELETE /server/users/:id",
+      "GET /server/home"
+    ]
+  });
+});
+
+// Error handling middleware
+app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  console.error('Server error:', err);
+  res.status(500).json({
+    success: false,
+    error: 'Internal server error',
+    message: err.message || 'An unexpected error occurred',
+    statusCode: 500
+  });
+});
+
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

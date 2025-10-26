@@ -15,7 +15,7 @@ router.get("/", async function (req, res, next) {
   logFn(modName, "/users GET");
   // throw new Error('router.get: Test error handling');
   const r = await getItems<User>("users");
-  log("green", "", { r });
+  log("green", "/users GET", { r });
   isArray("users get '/' | r", r);
   res.send(r ?? []);
 });
@@ -140,6 +140,7 @@ router.delete("/:id", async (req, res) => {
 
 // Catch-all route for unmatched paths
 router.use((req, res) => {
+
   logFn(modName, "catch-all route");
   log("red", "Unmatched route:", {
     method: req.method,
@@ -158,6 +159,7 @@ router.use((req, res) => {
       "GET /users/:id",
       "POST /users",
       "PATCH /users/:id",
+      "DELETE /users/:id",
     ],
   });
 });
