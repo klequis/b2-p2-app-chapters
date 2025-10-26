@@ -1,0 +1,23 @@
+import { throwActonTryCatchReturn } from '~/client-api/handle-error'
+import { Alert } from "~/components/Alert";
+
+//* Result
+//* Error in terminal
+//* No response in browser
+
+export default function ActionTryThrowCatchReturn() {
+  return (
+    <>
+      <h1>action&gt;try&gt;throw&gt;catch&gt;return</h1>
+      <form class="bg-red" action={throwActonTryCatchReturn} method={'post'}>
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required />
+
+        <label for="isadmin">Is admin</label>
+        <input type="checkbox" name="isadmin" id="isadmin" value="true" />
+
+        <button type="submit">Add User (Try-Catch-Return)</button>
+      </form>
+    </>
+  )
+}

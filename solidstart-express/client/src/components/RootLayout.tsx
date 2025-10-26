@@ -8,9 +8,9 @@ export function RootLayout(props: RouteSectionProps) {
       <div class="filename-lg">root-layout.jsx</div>
       <Nav />
       <Suspense>
-        <ErrorBoundary fallback={<div>ErrorBoundary in RootLayout</div>}>
+        {/* <ErrorBoundary fallback={<div>ErrorBoundary in RootLayout</div>}> */}
           {props.children}
-        </ErrorBoundary>
+        {/* </ErrorBoundary> */}
       </Suspense>
     </main>
   )

@@ -5,7 +5,7 @@ import { logFn, log } from '~/utils'
 import { getItems, updateItem, addItem, deleteItem } from './expressData'
 import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './schemas'
 import { isArray } from '~/utils/isArray'
-// import { wait } from '~/routes/wait'
+import { wait } from '~/routes/wait'
 
 const unknownError = (details: string) => {
   return {
@@ -61,6 +61,38 @@ export const getUsers = query(
   'getUsers'
 )
 
+
+export const addUser = action(
+  async (formData: FormData): Promise<ActionResponse> => {
+    await wait(2000);
+    'use server'
+    logFn(modName, 'addUser')
+    const newUserData = formDataToObject(formData)
+    const validate = AddUserSchema.safeParse(newUserData)
+    console.log('validation:', { newUserData, validate })
+    if (!validate.success) {
+      log('red', 'addUser|validation errors:', validate.error.format())
+      return {
+        success: false,
+        data: [],
+        errors: 'Validation errors',
+        // errors: {
+        //   errors: Object.entries(fieldErrors).map(([field, messages]) => ({
+        //     field,
+        //     message: messages ? messages.join(', ') : 'Invalid value',
+        //   })),
+        // },
+      }
+    }
+    const validatedUser = validate.data
+    log('blue', 'newUserData:', { validatedUser })
+    const res = await addItem(`/server/users`, validatedUser)
+
+    // log('blue', 'addUser', { res })
+  },
+  'addUser'
+)
+
 export const updateUser = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
@@ -114,35 +146,6 @@ export const deleteUser = action(
   'deleteUser'
 )
 
-export const addUser = action(
-  async (formData: FormData): Promise<ActionResponse> => {
-    'use server'
-    logFn(modName, 'addUser')
-    const newUserData = formDataToObject(formData)
-    const validate = AddUserSchema.safeParse(newUserData)
-    console.log('validation:', { newUserData, validate })
-    if (!validate.success) {
-      log('red', 'addUser|validation errors:', validate.error.format())
-      return {
-        success: false,
-        data: [],
-        errors: 'Validation errors',
-        // errors: {
-        //   errors: Object.entries(fieldErrors).map(([field, messages]) => ({
-        //     field,
-        //     message: messages ? messages.join(', ') : 'Invalid value',
-        //   })),
-        // },
-      }
-    }
-    const validatedUser = validate.data
-    log('blue', 'newUserData:', { validatedUser })
-    const res = await addItem(`/server/users`, validatedUser)
-
-    // log('blue', 'addUser', { res })
-  },
-  'addUser'
-)
 
 //*-------------------------
 //* UTILITY

@@ -40,8 +40,7 @@ export const route = {
 //! const users: AccessorWithLatest<Error | User[] | undefined>
 
 export default function Users() {
-  // logFn('blue', '<Users />')
-  //* AccessorWithLatest<UserResponse | undefined>
+  
   const users = createAsyncStore(() => getUsers(), {
     //* setting a typed initial value simplifies the syntax
     //* in the JSX in the rturn statement.
