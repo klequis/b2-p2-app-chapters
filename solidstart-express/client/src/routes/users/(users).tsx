@@ -1,4 +1,4 @@
-import { A, createAsyncStore, RouteDefinition } from '@solidjs/router'
+import { A, createAsyncStore, useNavigate, RouteDefinition } from '@solidjs/router'
 import { createEffect, For, Match, Switch, Suspense } from 'solid-js'
 // import { getUsers } from '~/lib/api'
 import type { User } from '~/types'
@@ -41,6 +41,7 @@ export default function Users() {
     //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as User[], error: null },
   })
+  const navigate = useNavigate()
   //* for use debugging useSubmission
   // log('blue', '1. users.data.length:', users()?.data?.length)
 
@@ -74,6 +75,7 @@ export default function Users() {
           </Match>
         </Switch>
       </Suspense>
+      <button onClick={() => navigate('/users/add')}>Add User</button>
     </>
   )
 }

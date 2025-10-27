@@ -32,7 +32,7 @@ export const getUsers = query(
         return {
           success: false,
           data: [] as User[],
-          error: jsonErr
+          error: jsonErr,
         }
       }
       const jsonData: User[] = await res.json()
@@ -48,8 +48,9 @@ export const getUsers = query(
 
 export const addUser = action(
   async (formData: FormData): Promise<ActionResponse> => {
+    'use server'
+
     await wait(2000)
-    ;('use server')
     logFn(modName, 'addUser')
     const newUserData = formDataToObject(formData)
     const validate = AddUserSchema.safeParse(newUserData)
@@ -71,7 +72,7 @@ export const addUser = action(
     const validatedUser = validate.data
     log('blue', 'newUserData:', { validatedUser })
     const res = await addItem(`/server/users`, validatedUser)
-
+    throw redirect('/users')
     // log('blue', 'addUser', { res })
   },
   'addUser'
