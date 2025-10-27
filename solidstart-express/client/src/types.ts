@@ -22,3 +22,12 @@ export type ActionResponse = {
   data: []
   errors: any
 } | void
+
+export const CarsSchema = z.object({
+  id: z.coerce.number().min(1),
+  make: z.string().min(1).max(100),
+  model: z.string().min(1).max(100),
+  year: z.coerce.number().min(1886),
+})
+
+export type Car = z.infer<typeof CarsSchema>

@@ -1,13 +1,47 @@
-import type { User, QueryResponse, ActionResponse } from '~/types'
 import { action, query, json, redirect } from '@solidjs/router'
-import { logFn, log, logResponse } from '~/utils'
+import type { User, Car, QueryResponse, ActionResponse } from '~/types'
 //* Note: getItems is plural and the others are singular
 import { getItems, updateItem, addItem, deleteItem } from './expressData'
 import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './schemas'
 import { isArray } from '~/utils/isArray'
 import { wait } from '~/routes/wait'
+import { logFn, log, logResponse } from '~/utils'
 
 const modName = 'client api'
+
+//*-------------------------
+//* Cars API
+//*-------------------------
+export const getCars = query(
+  //* to test catching errors throw from db.ts
+  async (id?: string): Promise<QueryResponse<Car>> => {
+    'use server'
+
+    try {
+      // throw new Error(`Test error from ${modName} | getUsers`)
+      // await wait(1000)
+      const path = id ? `/server/cars/${id}` : '/server/cars'
+
+      const res: Response = await getItems(path)
+      // const x = res.ok ? await res.json() as Car[] :
+      if (!res.ok) {
+        const jsonErr = await res.json()
+        return {
+          success: false,
+          data: [] as Car[],
+          error: jsonErr,
+        }
+      }
+      const jsonData: Car[] = await res.json()
+      isArray('jsonData', jsonData)
+      return { success: true, data: jsonData, error: null }
+    } catch (e) {
+      log('red', 'getUsers|error:', e)
+      return unknownError('Failed to get cars')
+    }
+  },
+  'getCars'
+)
 
 //*-------------------------
 //* Users API
@@ -17,8 +51,6 @@ export const getUsers = query(
   //* to test catching errors throw from db.ts
   async (id?: string): Promise<QueryResponse<User>> => {
     'use server'
-
-    logFn(modName, 'getUsers')
 
     try {
       // throw new Error(`Test error from ${modName} | getUsers`)
@@ -57,6 +89,11 @@ export const addUser = action(
     console.log('validation:', { newUserData, validate })
     if (!validate.success) {
       log('red', 'addUser|validation errors:', validate.error.format())
+      //? Does this cause `getUsers` to revalidate?
+      //? Should it?
+      //? If it does and shouldn't, would returning `json(false, {revalidate: "none"})` fix it?
+      //? Great questions but ... it will also return <CustomResponse<ActionResponse>>
+      //?   which is a moutful.
       return {
         success: false,
         data: [],
@@ -143,10 +180,10 @@ function formDataToObject(formData: FormData): Record<string, any> {
   return obj
 }
 
-function unknownError(details: string): QueryResponse<User> {
+function unknownError<T>(details: string): QueryResponse<T> {
   return {
     success: false,
-    data: [] as User[],
+    data: [] as T[],
     error: { message: `UNKNOWN_ERROR: ${modName} | ${details}` },
   }
 }
