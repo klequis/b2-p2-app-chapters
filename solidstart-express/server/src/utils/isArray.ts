@@ -1,8 +1,9 @@
-import { log } from './log'
+import { log } from "./log";
 
-export function isArray(name: string, value: any) {
-  const result = Array.isArray(value)
-  result 
-    ? log('yellow', `${name}:isArray`, { value, result })
-    : log('red', `${name}:isArray`, { value, result })
+export function isArray(name: string, value: any):void {
+  const result = Array.isArray(value);
+  if (!result) {
+    log("red", `${name}:isArray`, { value, result });
+    throw new Error(`${name} is not an array`);
+  }
 }

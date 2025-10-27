@@ -1,4 +1,4 @@
-import { logFn, log } from '~/utils'
+import { logFn, log, logResponse } from '~/utils'
 
 const BASE_URL = 'http://localhost:4001'
 
@@ -27,15 +27,8 @@ function _fetchOptions(method: string, data?: any) {
 //TODO  - path will be /item/ or /item/id
 //TODO  - need to implement route for /item/id in server
 
-async function logResponse(response: Response) {
-  log('blue', 'db|response', {
-    url: response.url,
-    status: response.status,
-    statusText: response.statusText,
-    ok: response.ok,
-    body: await response.clone().json(),
-  })
-}
+
+
 
 /**
  * @path ex: /users/ or /users/id
@@ -43,7 +36,6 @@ async function logResponse(response: Response) {
  */
 export async function getItems(path: string): Promise<Response> {
   const r = await fetch(fullUrl(path), _fetchOptions('GET'))
-  logResponse(r)
   return r
 }
 

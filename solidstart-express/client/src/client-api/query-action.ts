@@ -1,6 +1,6 @@
 import type { User, QueryResponse, ActionResponse } from '~/types'
 import { action, query, json, redirect } from '@solidjs/router'
-import { logFn, log } from '~/utils'
+import { logFn, log, logResponse } from '~/utils'
 //* Note: getItems is plural and the others are singular
 import { getItems, updateItem, addItem, deleteItem } from './expressData'
 import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './schemas'
@@ -22,29 +22,21 @@ export const getUsers = query(
 
     try {
       // throw new Error(`Test error from ${modName} | getUsers`)
-      const path = id ? `/server/users/${id}` : '/server/user'
-      log('blue', '', { id, path })
-      //
+      await wait(1000)
+      const path = id ? `/server/users/${id}` : '/server/users'
 
       const res: Response = await getItems(path)
-      log('blue', 'getUsers:res', {
-        ok: res.ok,
-        status: res.status,
-        statusText: res.statusText,
-      })
-      //
 
       if (!res.ok) {
-        const err = `${res.status}: ${res.statusText}`
-        return { success: false, data: [] as User[], error: err }
+        const jsonErr = await res.json()
+        return {
+          success: false,
+          data: [] as User[],
+          error: jsonErr
+        }
       }
-
       const jsonData: User[] = await res.json()
-      log('blue', '***********getUsers', { jsonData })
-      isArray('jsonData',jsonData)
-      
-      //
-
+      isArray('jsonData', jsonData)
       return { success: true, data: jsonData, error: null }
     } catch (e) {
       log('red', 'getUsers|error:', e)
@@ -54,11 +46,10 @@ export const getUsers = query(
   'getUsers'
 )
 
-
 export const addUser = action(
   async (formData: FormData): Promise<ActionResponse> => {
-    await wait(2000);
-    'use server'
+    await wait(2000)
+    ;('use server')
     logFn(modName, 'addUser')
     const newUserData = formDataToObject(formData)
     const validate = AddUserSchema.safeParse(newUserData)
@@ -139,7 +130,6 @@ export const deleteUser = action(
   'deleteUser'
 )
 
-
 //*-------------------------
 //* UTILITY
 //*-------------------------
@@ -152,10 +142,10 @@ function formDataToObject(formData: FormData): Record<string, any> {
   return obj
 }
 
-function unknownError(details: string) {
+function unknownError(details: string): QueryResponse<User> {
   return {
     success: false,
     data: [] as User[],
-    error: `UNKNOWN_ERROR: ${modName} | ${details}`,
+    error: { message: `UNKNOWN_ERROR: ${modName} | ${details}` },
   }
 }

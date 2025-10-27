@@ -1,8 +1,11 @@
 import type { ParentProps } from 'solid-js'
 
-export function Alert(props: ParentProps) {
+type Mode = 'primary' | "success" | "warning" | "danger" | "info"
+
+export function Alert(props: ParentProps & { mode?: Mode }) {
+  const mode = props.mode || 'primary'
   return (
-    <div class="alert alert-info" role="alert">
+    <div class={`alert alert-${mode}`} role="alert">
       {props.children}
     </div>
   )

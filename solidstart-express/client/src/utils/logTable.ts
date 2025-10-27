@@ -4,7 +4,7 @@ import type { User } from '../types'
 // const sub: SubmissionStub | Submission<[formData: FormData], User[] | Error>
 // type userSub = SubmissionStub | Submission<[formData: FormData], User[] | Error>
 type UserSub = Submission<[formData: FormData], User[] | Error>
-export function consoleOutput(sub: UserSub) {
+export function logTable(sub: UserSub) {
   const resultInputs = [
     ['result', sub.result],
     ['typeof', typeof sub.result],

@@ -44,44 +44,36 @@ export default function Users() {
   //* for use debugging useSubmission
   // log('blue', '1. users.data.length:', users()?.data?.length)
 
-  // createEffect(() => {
-  //   log('blue', '--- <Users /> createEffect ---')
-  //   log('blue', 'users:', users) // resource
-  //   log('blue', 'users():', users()) // proxy object
-  // })
-
-  // createEffect(() => {
-  //   log('red', '--- <Users /> createEffect ---')
-  //   log('blue', 'users:', users)      // resource
-  //   log('blue', 'users():', users())  // proxy object
-
-  // })
-
   return (
     <>
       <h1>Users</h1>
-      <Switch
-        fallback={
-          <Alert>
-            <h2>Switch fallback</h2>
-          </Alert>
-        }
-      >
-        <Match when={!users().success}>
-          <Alert>
-            <h2>`users.success === false`</h2>
-            <p>{users().error}</p>
-          </Alert>
-        </Match>
-        <Match when={users().data.length === 0}>
-          <Alert>
-            <h2>No users found</h2>
-          </Alert>
-        </Match>
-        <Match when={users().data.length > 0}>
-          <For each={users().data}>{(u: User) => <DisplayUser user={u} />}</For>
-        </Match>
-      </Switch>
+      <Suspense fallback={<Alert>Loading users...</Alert>}>
+        <Switch
+          fallback={
+            <Alert mode="danger">
+              <h2>Switch fallback: Case not covered by switch</h2>
+            </Alert>
+          }
+        >
+          <Match when={!users().success}>
+            <Alert mode="danger">
+              <h2>`users.success === false`</h2>
+              <p>{users().error?.message}</p>
+              <p>Tip: {users().error?.tip}</p>
+            </Alert>
+          </Match>
+          <Match when={users().data.length === 0}>
+            <Alert mode="info">
+              <h2>No users found</h2>
+            </Alert>
+          </Match>
+          <Match when={users().data.length > 0}>
+            <For each={users().data}>
+              {(u: User) => <DisplayUser user={u} />}
+            </For>
+          </Match>
+        </Switch>
+      </Suspense>
     </>
   )
 }
