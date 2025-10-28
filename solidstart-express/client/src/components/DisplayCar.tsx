@@ -1,6 +1,6 @@
 import type { Car } from '~/types'
 import { A } from '@solidjs/router'
-import { DeleteCar } from './DeleteCar'
+// import { DeleteCar } from './DeleteCar'
 // import { logFn, log } from '~/utils'
 
 
@@ -15,11 +15,10 @@ export function DisplayCar(props: { car: Car }) {
       {props.car.id},
       <A href={`/cars/view/${props.car.id}`}>{props.car.make} {props.car.model}</A>,{' '}
       {props.car.year}, {props.car.miles.toLocaleString()} miles
-      {/* <A class="btn btn-primary" href={`/cars/edit/${props.car.id}`}> */}
-      <A class="btn btn-primary" href={`/cars/edit/${props.car.id}`}>
+      {/* <A class="btn btn-primary" href={`/cars/edit/${props.car.id}`}>
         Edit
       </A>
-      <DeleteCar id={props.car.id} />
+      <DeleteCar id={props.car.id} /> */}
     </li>
   )
 }

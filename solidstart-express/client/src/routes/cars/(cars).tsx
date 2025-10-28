@@ -1,4 +1,9 @@
-import { A, createAsyncStore, useNavigate, RouteDefinition } from '@solidjs/router'
+import {
+  A,
+  createAsyncStore,
+  useNavigate,
+  RouteDefinition,
+} from '@solidjs/router'
 import { createEffect, For, Match, Switch, Suspense } from 'solid-js'
 import type { Car } from '~/types'
 import { getCars } from '~/client-api/query-action'
@@ -13,31 +18,8 @@ export const route = {
   },
 } satisfies RouteDefinition
 
-//? Sorting
-//? -------
-//* sorted cars. could make function
-//* each={cars()?.sort((a,b) => a.id - b.id)}
-//* OR use !
-//* each={cars()!.sort((a,b) => a.id - b.id)}
-
-//? Use of "!" non-null assertion operator
-//? --------------------------------------
-// const contactsLength = () => contacts()?.length || 0;
-// https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-
-//* `cars()?.length! > 0` the `!` is well protected
-//*  by <Show when={cars()}> and we can safely use
-//*  the non-null assertion operator `!` to tell TypeScript
-//*  that `cars()?.length` will not be null or undefined.
-
-//! const cars: AccessorWithLatest<Error | Car[] | undefined>
-
 export default function Cars() {
   const cars = createAsyncStore(() => getCars(), {
-    //* setting a typed initial value simplifies the syntax
-    //* in the JSX in the rturn statement.
-    //TODO: If you have time, explain
-    //TODO: what it would be if you din't set the initial value
-    //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as Car[], error: null },
   })
   const navigate = useNavigate()
@@ -68,13 +50,10 @@ export default function Cars() {
             </Alert>
           </Match>
           <Match when={cars().data.length > 0}>
-            <For each={cars().data}>
-              {(c: Car) => <DisplayCar car={c} />}
-            </For>
+            <For each={cars().data}>{(c: Car) => <DisplayCar car={c} />}</For>
           </Match>
         </Switch>
       </Suspense>
-      <button onClick={() => navigate('/cars/add')}>Add Car</button>
     </>
   )
 }
