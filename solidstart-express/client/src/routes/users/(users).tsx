@@ -14,6 +14,7 @@ export const route = {
   },
 } satisfies RouteDefinition
 
+/*
 //? Sorting
 //? -------
 //* sorted users. could make function
@@ -30,7 +31,8 @@ export const route = {
 //*  the non-null assertion operator `!` to tell TypeScript
 //*  that `users()?.length` will not be null or undefined.
 
-//! const users: AccessorWithLatest<Error | User[] | undefined>
+//! const users: AccessorWithLatest<Error | User[] | undefined> 
+*/
 
 export default function Users() {
   const users = createAsyncStore(() => getUsers(), {
@@ -42,8 +44,6 @@ export default function Users() {
     initialValue: { success: true, data: [] as User[], error: null },
   })
   const navigate = useNavigate()
-  //* for use debugging useSubmission
-  // log('blue', '1. users.data.length:', users()?.data?.length)
 
   return (
     <>

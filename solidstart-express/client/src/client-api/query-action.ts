@@ -116,7 +116,7 @@ export const getUsers = query(
     'use server'
 
     try {
-      throw new Error(`Test error from ${modName} | getUsers`)
+      // throw new Error(`Test error from ${modName} | getUsers`)
       await wait(1000)
       const path = id ? `/server/users/${id}` : '/server/users'
 
