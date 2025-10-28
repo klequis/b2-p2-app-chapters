@@ -25,7 +25,7 @@ export interface DbEntity {
  * Supported collection types in the database.
  * Add new collections here as your application grows.
  */
-export type Collection = "users";
+export type Collection = "users" | "cars";
 
 
 
@@ -110,7 +110,7 @@ function handleError(e: unknown, functionName: string): never {
  * @throws {Error} unknownCollection error if collection doesn't exist
  */
 function collectionExists(collectionName: string) {
-  const collections = ["users"]
+  const collections = ["users", "cars"]
   if (!collections.includes(collectionName)) {
     throw new Error(dbErrors.unknownCollection("collectionExists", collectionName));
   }

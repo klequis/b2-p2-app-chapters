@@ -51,6 +51,8 @@ describe('Database Module', () => {
     // Remove all collection files to ensure clean state
     await testStorage.removeItem("users:data");
     await testStorage.removeItem("users:id");
+    await testStorage.removeItem("cars:data");
+    await testStorage.removeItem("cars:id");
   });
 
   describe('Collection Validation', () => {
@@ -236,6 +238,7 @@ describe('Database Module', () => {
       // Ensure collection exists for CRUD tests
       await resetData<TestUser>("users", []);
       await resetIdCounter("users");
+      await resetIdCounter("cars");
     });
 
     describe('getItems', () => {

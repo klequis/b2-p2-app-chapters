@@ -11,6 +11,16 @@ export interface User extends DbEntity {
 }
 
 /**
+ * Car entity type for the cars collection
+ */
+export interface Car extends DbEntity {
+  make: string;
+  model: string;
+  year: number;
+  miles: number;
+}
+
+/**
  * You can add more entity types here as your application grows:
  * 
  * export interface Post extends DbEntity {

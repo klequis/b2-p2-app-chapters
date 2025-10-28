@@ -8,17 +8,8 @@ describe('404 Error Handling', () => {
       .expect(404);
 
     expect(response.body).toEqual({
-      error: {
-        error: "The requested route '/server/nonexistent' does not exist on this server",
-        errorDetail: [
-          "GET /server/users",
-          "GET /server/users/:id", 
-          "POST /server/users",
-          "PATCH /server/users/:id",
-          "DELETE /server/users/:id",
-          "GET /server/home"
-        ]
-      }
+      message: "The requested route '/server/nonexistent' does not exist on this server",
+      tip: "The available routes are:GET /server/users, GET /server/users/:id, POST /server/users, PATCH /server/users/:id, DELETE /server/users/:id, GET /server/cars, GET /server/cars/:id, POST /server/cars, PATCH /server/cars/:id, DELETE /server/cars/:id, GET /server/home"
     });
   });
 
@@ -66,17 +57,8 @@ describe('404 Error Handling', () => {
       .expect(404);
 
     expect(response.body).toEqual({
-      error: {
-        error: "The requested route '/api/users' does not exist on this server",
-        errorDetail: [
-          "GET /server/users",
-          "GET /server/users/:id", 
-          "POST /server/users",
-          "PATCH /server/users/:id",
-          "DELETE /server/users/:id",
-          "GET /server/home"
-        ]
-      }
+      message: "The requested route '/api/users' does not exist on this server",
+      tip: "The available routes are:GET /server/users, GET /server/users/:id, POST /server/users, PATCH /server/users/:id, DELETE /server/users/:id, GET /server/cars, GET /server/cars/:id, POST /server/cars, PATCH /server/cars/:id, DELETE /server/cars/:id, GET /server/home"
     });
   });
 
@@ -86,8 +68,7 @@ describe('404 Error Handling', () => {
       .expect(404)
       .expect('Content-Type', /application\/json/);
 
-    expect(response.body).toHaveProperty('error');
-    expect(response.body.error).toHaveProperty('error');
-    expect(response.body.error).toHaveProperty('errorDetail');
+    expect(response.body).toHaveProperty('message');
+    expect(response.body).toHaveProperty('tip');
   });
 });

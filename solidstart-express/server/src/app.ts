@@ -3,6 +3,7 @@ import morgan from "morgan";
 import cors from "cors";
 import indexRouter from "./routes/home.js";
 import usersRouter from "./routes/users.js";
+import carsRouter from "./routes/cars.js";
 const PORT = 4001;
 
 const app = express();
@@ -16,6 +17,9 @@ app.use("/server/", indexRouter);
 app.use("/server/users", usersRouter);
 app.use("/server/users/:id", usersRouter);
 app.use("/server/users/edit/:id", usersRouter);
+app.use("/server/cars", carsRouter);
+app.use("/server/cars/:id", carsRouter);
+app.use("/server/cars/edit/:id", carsRouter);
 
 // 404 handler for non-existent routes
 app.use((req, res, next) => {
@@ -27,6 +31,11 @@ app.use((req, res, next) => {
       "POST /server/users",
       "PATCH /server/users/:id",
       "DELETE /server/users/:id",
+      "GET /server/cars",
+      "GET /server/cars/:id",
+      "POST /server/cars",
+      "PATCH /server/cars/:id",
+      "DELETE /server/cars/:id",
       "GET /server/home",
     ].join(", ")}`,
   });
