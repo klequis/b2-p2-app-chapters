@@ -37,7 +37,21 @@ export default function EditUser(props: RouteSectionProps) {
   createEffect(() => {
     log('blue', 'createEffect', { user: user() })
   })
+  /*
+- Type '{ message: string; tip?: string | undefined; } | null'
+-  is not assignable to type 'string | Element'.
 
+
+- Type '{ message: string; tip?: string | undefined; }' 
+- is not assignable to type 'string | Element'.ts(2322)
+const user: () => QueryResponse<{
+    id: number;
+    name: string;
+    isAdmin: boolean;
+    isDefault: boolean;
+    age?: number | undefined;
+}>
+*/
   // const sub = useSubmission(updateUser)
   return (
     <>
@@ -49,7 +63,8 @@ export default function EditUser(props: RouteSectionProps) {
       <Show when={user()}>
         <Switch>
           <Match when={user().error}>
-            <p style="color: red;">Error: {user().error}</p>
+            {/* <ActionAlert error={user().error} /> */}
+            crap
           </Match>
           <Match when={user().data.length > 0}>
             <p>User: {JSON.stringify(user().data[0])}</p>

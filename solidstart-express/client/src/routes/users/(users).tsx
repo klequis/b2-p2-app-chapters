@@ -60,7 +60,7 @@ export default function Users() {
             <Alert mode="danger">
               <h2>`users.success === false`</h2>
               <p>{users().error?.message}</p>
-              <p>Tip: {users().error?.tip}</p>
+              {users().error?.tip && <p>Tip: {users().error?.tip}</p>}
             </Alert>
           </Match>
           <Match when={users().data.length === 0}>
