@@ -6,6 +6,9 @@ export function Nav() {
       <A href="/users">Users</A>
       <A href="/users/add">Add User</A>
       <A href="/about">About</A>
+      <A href="/cars">Cars</A>
+      <A href="/cars/add">Add Car</A>
+      <A href="/about">About</A>
       {/* <div>
         <ul>
           <li>

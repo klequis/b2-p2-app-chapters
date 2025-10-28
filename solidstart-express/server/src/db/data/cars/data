@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "make": "Ford",
+    "model": "Mustang GT",
+    "year": 2023,
+    "miles": 12500
+  },
+  {
+    "id": 2,
+    "make": "Aston Martin",
+    "model": "Vantage",
+    "year": 2021,
+    "miles": 8750
+  },
+  {
+    "id": 3,
+    "make": "BMW",
+    "model": "M3 Competition",
+    "year": 2022,
+    "miles": 15200
+  },
+  {
+    "id": 4,
+    "make": "Renault",
+    "model": "Mégane RS",
+    "year": 2020,
+    "miles": 22000
+  },
+  {
+    "id": 5,
+    "make": "Hyundai",
+    "model": "Kona Electric",
+    "year": 2021,
+    "miles": 18400
+  },
+  {
+    "id": 6,
+    "make": "Toyota",
+    "model": "GR Supra",
+    "year": 2022,
+    "miles": 9850
+  }
+]

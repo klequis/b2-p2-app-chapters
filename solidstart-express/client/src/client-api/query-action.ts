@@ -2,7 +2,7 @@ import { action, query, json, redirect } from '@solidjs/router'
 import type { User, Car, QueryResponse, ActionResponse } from '~/types'
 //* Note: getItems is plural and the others are singular
 import { getItems, updateItem, addItem, deleteItem } from './expressData'
-import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from './schemas'
+import { AddUserSchema, UpdateUserSchema, DeleteUserSchema, AddCarSchema, UpdateCarSchema, DeleteCarSchema } from './schemas'
 import { isArray } from '~/utils/isArray'
 import { wait } from '~/routes/wait'
 import { logFn, log, logResponse } from '~/utils'
@@ -36,11 +36,74 @@ export const getCars = query(
       isArray('jsonData', jsonData)
       return { success: true, data: jsonData, error: null }
     } catch (e) {
-      log('red', 'getUsers|error:', e)
+      log('red', 'getCars|error:', e)
       return unknownError('Failed to get cars')
     }
   },
   'getCars'
+)
+
+export const addCar = action(
+  async (formData: FormData): Promise<ActionResponse> => {
+    'use server'
+
+    await wait(2000)
+    logFn(modName, 'addCar')
+    const newCarData = formDataToObject(formData)
+    const validate = AddCarSchema.safeParse(newCarData)
+    console.log('validation:', { newCarData, validate })
+    if (!validate.success) {
+      log('red', 'addCar|validation errors:', validate.error.format())
+      return {
+        success: false,
+        data: [],
+        errors: 'Validation errors',
+      }
+    }
+    const validatedCar = validate.data
+    log('blue', 'newCarData:', { validatedCar })
+    const res = await addItem(`/server/cars`, validatedCar)
+    throw redirect('/cars')
+  },
+  'addCar'
+)
+
+export const updateCar = action(
+  async (formData: FormData): Promise<ActionResponse> => {
+    'use server'
+    console.clear()
+    const data = formDataToObject(formData)
+    const validate = UpdateCarSchema.safeParse(data)
+    if (!validate.success) {
+      log('red', 'updateCar|validation errors:', validate.error.format())
+      return {
+        success: false,
+        data: [],
+        errors: 'Validation errors',
+      }
+    }
+    const { id, make, model, year, miles } = validate.data
+    const newCarData = { id, make, model, year, miles } as Car
+    const res = await updateItem(`/server/cars/${id}`, newCarData)
+  },
+  'updateCar'
+)
+
+export const deleteCar = action(
+  async (id: number): Promise<ActionResponse> => {
+    'use server'
+    const validate = DeleteCarSchema.safeParse({ id })
+    if (!validate.success) {
+      log('red', 'deleteCar|validation errors:', validate.error.format())
+      return {
+        success: false,
+        data: [],
+        errors: 'Validation errors',
+      }
+    }
+    const res = await deleteItem(`/server/cars/${id}`)
+  },
+  'deleteCar'
 )
 
 //*-------------------------
