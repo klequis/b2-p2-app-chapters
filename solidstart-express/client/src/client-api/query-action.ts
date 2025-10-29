@@ -2,7 +2,14 @@ import { action, query, json, redirect } from '@solidjs/router'
 import type { User, Car, QueryResponse, ActionResponse } from '~/types'
 //* Note: getItems is plural and the others are singular
 import { getItems, updateItem, addItem, deleteItem } from './expressData'
-import { AddUserSchema, UpdateUserSchema, DeleteUserSchema, AddCarSchema, UpdateCarSchema, DeleteCarSchema } from './schemas'
+import {
+  AddUserSchema,
+  UpdateUserSchema,
+  DeleteUserSchema,
+  AddCarSchema,
+  UpdateCarSchema,
+  DeleteCarSchema,
+} from './schemas'
 import { isArray } from '~/utils/isArray'
 import { wait } from '~/routes/wait'
 import { logFn, log, logResponse } from '~/utils'
@@ -89,22 +96,19 @@ export const updateCar = action(
   'updateCar'
 )
 
-export const deleteCar = action(
-  async (id: number): Promise<ActionResponse> => {
-    'use server'
-    const validate = DeleteCarSchema.safeParse({ id })
-    if (!validate.success) {
-      log('red', 'deleteCar|validation errors:', validate.error.format())
-      return {
-        success: false,
-        data: [],
-        errors: 'Validation errors',
-      }
+export const deleteCar = action(async (id: number): Promise<ActionResponse> => {
+  'use server'
+  const validate = DeleteCarSchema.safeParse({ id })
+  if (!validate.success) {
+    log('red', 'deleteCar|validation errors:', validate.error.format())
+    return {
+      success: false,
+      data: [],
+      errors: 'Validation errors',
     }
-    const res = await deleteItem(`/server/cars/${id}`)
-  },
-  'deleteCar'
-)
+  }
+  const res = await deleteItem(`/server/cars/${id}`)
+}, 'deleteCar')
 
 //*-------------------------
 //* Users API
@@ -172,7 +176,16 @@ export const addUser = action(
     const validatedUser = validate.data
     log('blue', 'newUserData:', { validatedUser })
     const res = await addItem(`/server/users`, validatedUser)
-    throw redirect('/users')
+    if (!res.ok) {
+      const jsonErr = await res.json()
+      log('red', 'addUser|server error:', jsonErr)
+      return {
+        success: false,
+        data: [],
+        errors: jsonErr,
+      }
+    }
+    // throw redirect('/users')
     // log('blue', 'addUser', { res })
   },
   'addUser'
@@ -183,8 +196,8 @@ export const updateUser = action(
     'use server'
     // logFn(modName, 'updateUser')
     console.clear()
-    const data = formDataToObject(formData)
-    const validate = UpdateUserSchema.safeParse(data)
+    const updateData = formDataToObject(formData)
+    const validate = UpdateUserSchema.safeParse(updateData)
     // log('blue', 'updateUser|validate:', validate)
     if (!validate.success) {
       log('red', 'updateUser|validation errors:', validate.error.format())
@@ -204,8 +217,17 @@ export const updateUser = action(
     //TODO: get rid of this step
     const newUserData = { id, name, age, isAdmin, isDefault } as User
     // log('blue', 'updateUser:', { newUserData })
-    const res = await updateItem(`/server/users/${id}`, newUserData)
-
+    const res = await updateItem(`/server/users/${id}`, updateData)
+    if (!res.ok) {
+      const jsonErr = await res.json()
+      log('red', 'addUser|server error:', jsonErr)
+      return {
+        success: false,
+        data: [],
+        errors: jsonErr,
+      }
+    }
+    
     // log('blue', 'updateUser|res:', res)
   },
   'updateUser'

@@ -4,11 +4,11 @@ import { DeleteUser } from '~/components/DeleteUser'
 // import { logFn, log } from '~/utils'
 
 export function DisplayUser(props: { user: User }) {
-  console.group('<DisplayUser>')
+  // console.group('<DisplayUser>')
   // log('blue', '', { user: props.user })
   // log('blue', 'props.user.id:', props.user)
   // log('blue', 'props.user.id:', props.user.id)
-  console.groupEnd()
+  // console.groupEnd()
   return (
     <li class="user-li">
       {props.user.id},

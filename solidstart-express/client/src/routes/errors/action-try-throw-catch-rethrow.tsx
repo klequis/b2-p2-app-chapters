@@ -1,6 +1,6 @@
 import { createEffect, Show, Suspense } from 'solid-js'
 import { useSubmission } from '@solidjs/router'
-import { throwActonTryCatchRethrow } from '~/client-api/handle-error'
+import { actionTryThrowCatchRethrow } from '~/client-api/handle-error'
 
 import { logSubmission } from '~/utils/logSubmission'
 import { Alert } from '~/components/Alert'
@@ -9,7 +9,7 @@ import { Alert } from '~/components/Alert'
 //* Error in terminal
 //* No response in browser
 export default function ActionTryThrowCatchRethrow() {
-  const sub = useSubmission(throwActonTryCatchRethrow)
+  const sub = useSubmission(actionTryThrowCatchRethrow)
   createEffect(() => {
     logSubmission('<ActionTryThrowCatchRethrow>', sub)
   })
@@ -35,7 +35,7 @@ export default function ActionTryThrowCatchRethrow() {
       <Show when={sub.input?.[0].get('name')}>
         {(name) => <div>Optimistic: {name() as string}</div>}
       </Show>
-      <form class="bg-red" action={throwActonTryCatchRethrow} method={'post'}>
+      <form class="bg-red" action={actionTryThrowCatchRethrow} method={'post'}>
         <label for="name">Name:</label>
         <input type="text" name="name" id="name" required />
 

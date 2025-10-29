@@ -2,7 +2,7 @@ import { useSubmission } from '@solidjs/router'
 import { addUser } from '~/client-api/query-action'
 import { Alert } from '~/components/Alert'
 import { createEffect } from 'solid-js'
-import { log } from '~/utils'
+// import { log } from '~/utils'
 import { logSubmission } from '~/utils/logSubmission'
 
 /*
@@ -16,16 +16,29 @@ import { logSubmission } from '~/utils/logSubmission'
     - retry: () => void;
 */
 
+const log = console.log
+
 export default function AddUser() {
   const sub = useSubmission(addUser)
-  
+
   createEffect(() => {
-    // console.group('<AddUser>')
-    // log('blue', 'sub:', sub)
-    // console.table({ sub, input: sub.input, result: sub.result, error: sub.error, pending: sub.pending, url: sub.url })
-    // console.groupEnd()
     logSubmission('AddUser sub', sub)
-  })
+    // log("sub.pending", sub.pending);
+    // log("sub.result", sub.result); //* string || undefined
+    // log("sub.input", sub.input?.[0].get("name"));
+    // log("sub.error", sub.error?.message)
+  });
+  
+  // createEffect(() => {
+  //   log('blue', 'AddUser|sub:', 'CREATE EFFECT')  
+  //   log('blue', 'sub:', sub.input)
+  //   log('blue', 'sub.pending:', sub.pending)
+  //   // console.group('<AddUser>')
+  //   // log('blue', 'sub:', sub)
+  //   // console.table({ sub, input: sub.input, result: sub.result, error: sub.error, pending: sub.pending, url: sub.url })
+  //   // console.groupEnd()
+  //   // logSubmission('AddUser sub', sub)
+  // })
 
   return (
     <>

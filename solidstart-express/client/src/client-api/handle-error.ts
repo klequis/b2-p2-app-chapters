@@ -71,7 +71,7 @@ export const throwActon = action(
   'throwActon'
 )
 
-export const throwActonTryCatchRethrow = action(
+export const actionTryThrowCatchRethrow = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
     const fnName = 'throwActonTryCatchRethrow'
@@ -80,10 +80,17 @@ export const throwActonTryCatchRethrow = action(
       logFn(modName, fnName)
       log('blue', `throwing error from ${fnName}`)
       //! throw
-      // throw new Error(`Test error thrown from ${fnName}`)
+      throw new Error(`SORUSE Test error thrown from ${fnName}`)
     } catch (e) {
       // log('red', 'addUser|error:', e)
-      throw new Error(`Test error thrown from ${fnName}`)
+      if (e instanceof Error) {
+        throw new Error(`error: ${fnName}: ${e.message}`)
+      } else {
+        throw new Error(`Test error thrown from ${fnName}`)
+        // throw new Error(`Unknown error thrown from ${fnName}`)
+      }
+      //
+      
     }
   },
   'throwActonTryCatchRethrow'
