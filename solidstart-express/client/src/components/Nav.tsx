@@ -9,6 +9,9 @@ export function Nav() {
       <A href="/cars">Cars</A>
       <A href="/cars/add">Add Car</A>
       <A href="/about">About</A>
+      <A href="/errors/action-try-throw-catch-rethrow">
+        Action Try Throw Catch Rethrow
+      </A>
       {/* <div>
         <ul>
           <li>

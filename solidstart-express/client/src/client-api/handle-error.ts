@@ -75,12 +75,14 @@ export const throwActonTryCatchRethrow = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
     const fnName = 'throwActonTryCatchRethrow'
+
     try {
       logFn(modName, fnName)
       log('blue', `throwing error from ${fnName}`)
-      throw new Error(`Test error thrown from ${fnName}`)
+      //! throw
+      // throw new Error(`Test error thrown from ${fnName}`)
     } catch (e) {
-      log('red', 'addUser|error:', e)
+      // log('red', 'addUser|error:', e)
       throw new Error(`Test error thrown from ${fnName}`)
     }
   },
@@ -94,9 +96,7 @@ export const throwActonTryCatchReturn = action(
     try {
       logFn(modName, fnName)
       log('blue', `throwing error from ${fnName}`)
-      throw new Error(
-        `Test error thrown from ${fnName}`
-      )
+      throw new Error(`Test error thrown from ${fnName}`)
     } catch (e) {
       return {
         success: false,

@@ -1,9 +1,31 @@
 import { useSubmission } from '@solidjs/router'
 import { addUser } from '~/client-api/query-action'
 import { Alert } from '~/components/Alert'
+import { createEffect } from 'solid-js'
+import { log } from '~/utils'
+import { logSubmission } from '~/utils/logSubmission'
+
+/*
+  //* userSubmission props
+    - readonly input: undefined;
+    - readonly result: undefined;
+    - readonly error: undefined;
+    - readonly pending: undefined;
+    - readonly url: undefined;
+    - clear: () => void;
+    - retry: () => void;
+*/
 
 export default function AddUser() {
   const sub = useSubmission(addUser)
+  
+  createEffect(() => {
+    // console.group('<AddUser>')
+    // log('blue', 'sub:', sub)
+    // console.table({ sub, input: sub.input, result: sub.result, error: sub.error, pending: sub.pending, url: sub.url })
+    // console.groupEnd()
+    logSubmission('AddUser sub', sub)
+  })
 
   return (
     <>
