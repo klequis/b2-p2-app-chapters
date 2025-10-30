@@ -1,12 +1,18 @@
-import { A, createAsyncStore, useNavigate, RouteDefinition } from '@solidjs/router'
-import { createEffect, For, Match, Switch, Suspense } from 'solid-js'
-// import { getUsers } from '~/lib/api'
+import {
+  A,
+  createAsyncStore,
+  useNavigate,
+  RouteDefinition,
+  useSubmission,
+} from '@solidjs/router'
+import { createEffect, For, Show, Match, Switch, Suspense } from 'solid-js'
 import type { User } from '~/types'
-import { getUsers } from '~/client-api/query-action'
+import { getUsers, deleteUser } from '~/client-api/query-action'
 import { log, logFn } from '~/utils'
 // import Fatal from '~/components/Fatal'
 import { DisplayUser } from '~/components/DisplayUser'
 import { Alert } from '~/components/Alert'
+import { logSubmission } from '~/utils/logSubmission'
 
 export const route = {
   preload() {
@@ -34,6 +40,15 @@ export const route = {
 //! const users: AccessorWithLatest<Error | User[] | undefined> 
 */
 
+const getUserById = (users: User[], id: number): User | undefined => {
+  return users.find((u) => u.id === id)
+}
+
+const getUserNameById = (users: User[], id: number): string => {
+  const user = getUserById(users, id)
+  return user ? user.name : 'Unknown User'
+}
+
 export default function Users() {
   const users = createAsyncStore(() => getUsers(), {
     //* setting a typed initial value simplifies the syntax
@@ -44,10 +59,21 @@ export default function Users() {
     initialValue: { success: true, data: [] as User[], error: null },
   })
   const navigate = useNavigate()
+  const sub = useSubmission(deleteUser)
+
+  createEffect(() => {
+    console.log('sub', sub.input?.[0])
+  })
 
   return (
     <>
       <h1>Users</h1>
+      <Show when={sub.pending}>
+        <Alert mode="danger">
+          <p>Deleting user {sub.input?.[0].toString()}</p>
+          <p>{getUserNameById(users().data, sub.input?.[0] as number)}</p>
+        </Alert>
+      </Show>
       <Suspense fallback={<Alert>Loading users...</Alert>}>
         <Switch
           fallback={

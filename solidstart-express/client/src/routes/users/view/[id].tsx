@@ -1,15 +1,14 @@
 import { createEffect, createResource, createSignal, Show } from 'solid-js'
-import { createAsync, useParams } from '@solidjs/router'
+import { createAsync, RouteDefinition, useParams } from '@solidjs/router'
 import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
 import { log } from '~/utils'
 
-//TODO: Preload
-// export const route = {
-//   preload(props: { id: string }) {
-//     return getUsers(props.id)
-//   },
-// }
+export const route = {
+  preload({ params }) {
+    return getUsers(params.id)
+  },
+} satisfies RouteDefinition
 
 export default function User() {
   const params = useParams()

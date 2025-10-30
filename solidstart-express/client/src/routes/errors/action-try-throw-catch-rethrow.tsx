@@ -2,7 +2,7 @@ import { createEffect, Show, Suspense } from 'solid-js'
 import { useSubmission } from '@solidjs/router'
 import { actionTryThrowCatchRethrow } from '~/client-api/handle-error'
 
-import { logSubmission } from '~/utils/logSubmission'
+// import { logSubmission } from '~/utils/logSubmission'
 import { Alert } from '~/components/Alert'
 
 //* Result
@@ -11,7 +11,7 @@ import { Alert } from '~/components/Alert'
 export default function ActionTryThrowCatchRethrow() {
   const sub = useSubmission(actionTryThrowCatchRethrow)
   createEffect(() => {
-    logSubmission('<ActionTryThrowCatchRethrow>', sub)
+    console.log('sub', sub.input?.[0])
   })
 
   return (

@@ -426,8 +426,11 @@ describe('query-action.ts', () => {
 
         const mockResponse = { ok: true } as Response
         mockAddItem.mockResolvedValue(mockResponse)
+        mockRedirect.mockImplementation(() => {
+          throw new Error('redirect') // Simulate redirect throw
+        })
 
-        const result = await addUser(formData)
+        await expect(addUser(formData)).rejects.toThrow('redirect')
 
         expect(AddUserSchema.safeParse).toHaveBeenCalledWith({
           name: 'Bob Johnson',
@@ -512,8 +515,11 @@ describe('query-action.ts', () => {
 
         const mockResponse = { ok: true } as Response
         mockUpdateItem.mockResolvedValue(mockResponse)
+        mockRedirect.mockImplementation(() => {
+          throw new Error('redirect') // Simulate redirect throw
+        })
 
-        const result = await updateUser(formData)
+        await expect(updateUser(formData)).rejects.toThrow('redirect')
 
         expect(UpdateUserSchema.safeParse).toHaveBeenCalledWith({
           id: '1',
@@ -642,8 +648,11 @@ describe('query-action.ts', () => {
 
         const mockResponse = { ok: true } as Response
         mockAddItem.mockResolvedValue(mockResponse)
+        mockRedirect.mockImplementation(() => {
+          throw new Error('redirect') // Simulate redirect throw
+        })
 
-        await addUser(formData)
+        await expect(addUser(formData)).rejects.toThrow('redirect')
 
         expect(AddUserSchema.safeParse).toHaveBeenCalledWith({
           name: 'Test',

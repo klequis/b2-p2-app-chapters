@@ -1,6 +1,7 @@
 import { createEffect, Match, Show, Suspense, Switch } from 'solid-js'
 import {
   createAsync,
+  RouteDefinition,
   RouteSectionProps,
   useParams,
   useSubmission,
@@ -10,12 +11,11 @@ import { getUsers, updateUser } from '~/client-api/query-action'
 import { logFn, log } from '~/utils'
 import { Alert } from '~/components/Alert'
 
-//TODO: Preload
-// export const route = {
-//   preload(props: { id: string }) {
-//     return getUsers(props.id)
-//   },
-// }
+export const route = {
+  preload({ params }) {
+    return getUsers(params.id)
+  },
+} satisfies RouteDefinition
 
 /**
  * @path /users/edit/:id
@@ -91,11 +91,7 @@ const user: () => QueryResponse<{
                 <label class="form-label" for="age">
                   Age:
                 </label>
-                <input
-                  type="hidden"
-                  name="id"
-                  value={user().data[0].id}
-                />
+                <input type="hidden" name="id" value={user().data[0].id} />
                 <input
                   class="form-control-sm"
                   type="text"
