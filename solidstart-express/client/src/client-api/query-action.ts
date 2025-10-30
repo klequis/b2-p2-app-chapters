@@ -185,7 +185,7 @@ export const addUser = action(
         errors: jsonErr,
       }
     }
-    // throw redirect('/users')
+    throw redirect('/users')
     // log('blue', 'addUser', { res })
   },
   'addUser'
@@ -228,6 +228,7 @@ export const updateUser = action(
         errors: jsonErr,
       }
     }
+    throw redirect('/users')
 
     // log('blue', 'updateUser|res:', res)
   },
@@ -238,6 +239,7 @@ export const deleteUser = action(
   async (id: number): Promise<ActionResponse> => {
     'use server'
     // logFn(modName, 'deleteUser')
+    await wait(3000)
     const validate = DeleteUserSchema.safeParse({ id })
     // log('blue', 'deleteUser|validate:', validate)
     if (!validate.success) {
