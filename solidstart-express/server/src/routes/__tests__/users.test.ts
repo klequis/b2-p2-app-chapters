@@ -110,6 +110,19 @@ describe('Users Router', () => {
       expect(mockGetItems).toHaveBeenCalledWith('users');
     });
 
+    it('should handle invalid ID parameter', async () => {
+      const response = await request(app)
+        .get('/users/invalid')
+        .expect(400);
+
+      expect(response.body).toMatchObject({
+        success: false,
+        error: 'Invalid ID parameter',
+        message: 'ID must be a valid positive number',
+      });
+      expect(mockGetItems).not.toHaveBeenCalled();
+    });
+
     it('should return empty array when user does not exist', async () => {
       mockGetItems.mockResolvedValue(mockUsers);
 
@@ -156,33 +169,32 @@ describe('Users Router', () => {
 
   describe('POST /users', () => {
     it('should create a new user successfully', async () => {
-      const newUser = { name: 'Bob Johnson', isAdmin: true, isDefault: false }; // Database uses isAdmin
+      const newUser = { name: 'Bob Johnson', isAdmin: true, isDefault: false };
       const createdUser = { id: 3, name: 'Bob Johnson', isAdmin: true, isDefault: false };
       
       mockAddItem.mockResolvedValue(createdUser);
 
       const response = await request(app)
         .post('/users')
-        .send({ name: 'Bob Johnson', isAdmin: true }) // HTTP request uses isAdmin
-        .expect(200);
+        .send({ name: 'Bob Johnson', isAdmin: true })
+        .expect(201);
 
-      expect(response.body).toEqual({ success: true });
+      expect(response.body).toEqual({ success: true, data: createdUser });
       expect(mockAddItem).toHaveBeenCalledWith('users', newUser);
     });
 
     it('should handle missing name field', async () => {
-      const newUser = { name: undefined, isAdmin: true, isDefault: false }; // Database uses isAdmin
-      const createdUser = { id: 3, name: undefined, isAdmin: true, isDefault: false };
-      
-      mockAddItem.mockResolvedValue(createdUser);
-
       const response = await request(app)
         .post('/users')
-        .send({ isAdmin: true }) // HTTP request uses isAdmin
-        .expect(200);
+        .send({ isAdmin: true })
+        .expect(400);
 
-      expect(response.body).toEqual({ success: true });
-      expect(mockAddItem).toHaveBeenCalledWith('users', newUser);
+      expect(response.body).toMatchObject({
+        success: false,
+        error: 'Validation failed',
+        message: 'Invalid user data provided',
+      });
+      expect(mockAddItem).not.toHaveBeenCalled();
     });
 
     it('should handle missing isAdmin field', async () => {
@@ -194,9 +206,9 @@ describe('Users Router', () => {
       const response = await request(app)
         .post('/users')
         .send({ name: 'Bob Johnson' })
-        .expect(200);
+        .expect(201);
 
-      expect(response.body).toEqual({ success: true });
+      expect(response.body).toEqual({ success: true, data: createdUser });
       expect(mockAddItem).toHaveBeenCalledWith('users', newUser);
     });
 
@@ -214,25 +226,24 @@ describe('Users Router', () => {
     });
 
     it('should handle empty request body', async () => {
-      const newUser = { isAdmin: false, isDefault: false };
-      const createdUser = { id: 3, isAdmin: false, isDefault: false };
-      
-      mockAddItem.mockResolvedValue(createdUser);
-
       const response = await request(app)
         .post('/users')
         .send({})
-        .expect(200);
+        .expect(400);
 
-      expect(response.body).toEqual({ success: true });
-      expect(mockAddItem).toHaveBeenCalledWith('users', newUser);
+      expect(response.body).toMatchObject({
+        success: false,
+        error: 'Validation failed',
+        message: 'Invalid user data provided',
+      });
+      expect(mockAddItem).not.toHaveBeenCalled();
     });
   });
 
   describe('PATCH /users/:id', () => {
     it('should update user successfully', async () => {
       const updateData = { name: 'Updated Name', isAdmin: true, age: 30 };
-      const expectedUserData = { id: 1, name: 'Updated Name', isAdmin: true, age: 30 };
+      const expectedUserData = { id: 1, name: 'Updated Name', isAdmin: true, age: 30, isDefault: false };
       
       mockUpdateItem.mockResolvedValue(expectedUserData);
 
@@ -253,10 +264,10 @@ describe('Users Router', () => {
         .send(updateData)
         .expect(400);
 
-      expect(response.body).toEqual({
+      expect(response.body).toMatchObject({
         success: false,
-        error: 'Invalid ID parameter',
-        message: 'ID must be a valid number',
+        error: 'Validation failed',
+        message: 'Invalid user data provided',
       });
       expect(mockUpdateItem).not.toHaveBeenCalled();
     });
@@ -273,17 +284,17 @@ describe('Users Router', () => {
     });
 
     it('should handle empty request body', async () => {
+      const expectedUserData = { id: 1, isAdmin: false, isDefault: false };
+      
+      mockUpdateItem.mockResolvedValue(expectedUserData);
+
       const response = await request(app)
         .patch('/users/1')
         .send({})
-        .expect(400);
+        .expect(200);
 
-      expect(response.body).toEqual({
-        success: false,
-        error: 'Empty request body',
-        message: 'Request body is required for update',
-      });
-      expect(mockUpdateItem).not.toHaveBeenCalled();
+      expect(response.body).toEqual({ success: true });
+      expect(mockUpdateItem).toHaveBeenCalledWith('users', expectedUserData);
     });
 
     it('should handle database errors during update', async () => {
@@ -357,6 +368,19 @@ describe('Users Router', () => {
 
       expect(response.body).toEqual({ success: true });
       expect(mockDeleteItem).toHaveBeenCalledWith('users', 1);
+    });
+
+    it('should handle invalid ID parameter', async () => {
+      const response = await request(app)
+        .delete('/users/invalid')
+        .expect(400);
+
+      expect(response.body).toMatchObject({
+        success: false,
+        error: 'Invalid ID parameter',
+        message: 'ID must be a valid positive number',
+      });
+      expect(mockDeleteItem).not.toHaveBeenCalled();
     });
 
     it('should handle database errors during deletion', async () => {

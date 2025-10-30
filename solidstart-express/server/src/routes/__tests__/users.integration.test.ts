@@ -199,8 +199,8 @@ describe('Users Router Integration Tests', () => {
         .post('/users')
         .send(largeUser);
 
-      // Should either succeed or fail gracefully based on size limits
-      expect([200, 413]).toContain(response.status);
+      // Should either get validation error or succeed gracefully based on size limits
+      expect([400, 413]).toContain(response.status);
     });
   });
 

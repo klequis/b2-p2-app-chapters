@@ -204,10 +204,10 @@ describe('Cars Router Integration Tests', () => {
 
     it('should handle large request bodies', async () => {
       const largeCar = {
-        make: 'Make with very long name '.repeat(100),
-        model: 'Model with very long name '.repeat(100),
+        make: 'Car with long make '.repeat(100),
+        model: 'Very long model '.repeat(100),
         year: 2023,
-        miles: 50000,
+        miles: 10000,
         description: 'Very long description '.repeat(500)
       };
 
@@ -215,8 +215,8 @@ describe('Cars Router Integration Tests', () => {
         .post('/cars')
         .send(largeCar);
 
-      // Should either succeed or fail gracefully based on size limits
-      expect([200, 413]).toContain(response.status);
+      // Should either get validation error or succeed gracefully based on size limits
+      expect([400, 413]).toContain(response.status);
     });
   });
 
@@ -250,8 +250,8 @@ describe('Cars Router Integration Tests', () => {
           miles: 0 
         });
 
-      expect(response.status).toBe(200);
-      expect(response.body).toEqual({ success: true });
+      expect(response.status).toBe(201);
+      expect(response.body).toMatchObject({ success: true });
     });
 
     it('should handle cars without miles field (defaults to 0)', async () => {
@@ -263,8 +263,8 @@ describe('Cars Router Integration Tests', () => {
           year: 2024
         });
 
-      expect(response.status).toBe(200);
-      expect(response.body).toEqual({ success: true });
+      expect(response.status).toBe(201);
+      expect(response.body).toMatchObject({ success: true });
     });
 
     it('should handle various year formats', async () => {
@@ -280,7 +280,7 @@ describe('Cars Router Integration Tests', () => {
             miles: 10000 
           });
 
-        expect(response.status).toBe(200);
+        expect(response.status).toBe(201);
       }
     });
   });

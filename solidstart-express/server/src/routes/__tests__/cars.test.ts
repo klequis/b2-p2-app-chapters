@@ -110,6 +110,19 @@ describe('Cars Router', () => {
       expect(mockGetItems).toHaveBeenCalledWith('cars');
     });
 
+    it('should handle invalid ID parameter', async () => {
+      const response = await request(app)
+        .get('/cars/invalid')
+        .expect(400);
+
+      expect(response.body).toMatchObject({
+        success: false,
+        error: 'Invalid ID parameter',
+        message: 'ID must be a valid positive number',
+      });
+      expect(mockGetItems).not.toHaveBeenCalled();
+    });
+
     it('should return empty array when car does not exist', async () => {
       mockGetItems.mockResolvedValue(mockCars);
 
@@ -164,9 +177,9 @@ describe('Cars Router', () => {
       const response = await request(app)
         .post('/cars')
         .send(newCar)
-        .expect(200);
+        .expect(201);
 
-      expect(response.body).toEqual({ success: true });
+      expect(response.body).toEqual({ success: true, data: createdCar });
       expect(mockAddItem).toHaveBeenCalledWith('cars', newCar);
     });
 
@@ -180,25 +193,24 @@ describe('Cars Router', () => {
       const response = await request(app)
         .post('/cars')
         .send(inputCar)
-        .expect(200);
+        .expect(201);
 
-      expect(response.body).toEqual({ success: true });
+      expect(response.body).toEqual({ success: true, data: createdCar });
       expect(mockAddItem).toHaveBeenCalledWith('cars', expectedCar);
     });
 
     it('should handle missing required fields', async () => {
-      const newCar = { make: undefined, model: undefined, year: 0, miles: 0 };
-      const createdCar = { id: 3, make: undefined, model: undefined, year: 0, miles: 0 };
-      
-      mockAddItem.mockResolvedValue(createdCar);
-
       const response = await request(app)
         .post('/cars')
         .send({})
-        .expect(200);
+        .expect(400);
 
-      expect(response.body).toEqual({ success: true });
-      expect(mockAddItem).toHaveBeenCalledWith('cars', newCar);
+      expect(response.body).toMatchObject({
+        success: false,
+        error: 'Validation failed',
+        message: 'Invalid car data provided',
+      });
+      expect(mockAddItem).not.toHaveBeenCalled();
     });
 
     it('should handle database errors during creation', async () => {
@@ -211,7 +223,7 @@ describe('Cars Router', () => {
         .send(newCar)
         .expect(500);
 
-      expect(mockAddItem).toHaveBeenCalledWith('cars', { make: 'Tesla', model: 'Model 3', year: 2023, miles: 5000 });
+      expect(mockAddItem).toHaveBeenCalledWith('cars', newCar);
     });
   });
 
@@ -239,10 +251,10 @@ describe('Cars Router', () => {
         .send(updateData)
         .expect(400);
 
-      expect(response.body).toEqual({
+      expect(response.body).toMatchObject({
         success: false,
-        error: 'Invalid ID parameter',
-        message: 'ID must be a valid number',
+        error: 'Validation failed',
+        message: 'Invalid car data provided',
       });
       expect(mockUpdateItem).not.toHaveBeenCalled();
     });
@@ -259,17 +271,17 @@ describe('Cars Router', () => {
     });
 
     it('should handle empty request body', async () => {
+      const expectedCarData = { id: 1 };
+      
+      mockUpdateItem.mockResolvedValue(expectedCarData);
+
       const response = await request(app)
         .patch('/cars/1')
         .send({})
-        .expect(400);
+        .expect(200);
 
-      expect(response.body).toEqual({
-        success: false,
-        error: 'Empty request body',
-        message: 'Request body is required for update',
-      });
-      expect(mockUpdateItem).not.toHaveBeenCalled();
+      expect(response.body).toEqual({ success: true });
+      expect(mockUpdateItem).toHaveBeenCalledWith('cars', expectedCarData);
     });
 
     it('should handle database errors during update', async () => {
@@ -343,6 +355,19 @@ describe('Cars Router', () => {
 
       expect(response.body).toEqual({ success: true });
       expect(mockDeleteItem).toHaveBeenCalledWith('cars', 1);
+    });
+
+    it('should handle invalid ID parameter', async () => {
+      const response = await request(app)
+        .delete('/cars/invalid')
+        .expect(400);
+
+      expect(response.body).toMatchObject({
+        success: false,
+        error: 'Invalid ID parameter',
+        message: 'ID must be a valid positive number',
+      });
+      expect(mockDeleteItem).not.toHaveBeenCalled();
     });
 
     it('should handle database errors during deletion', async () => {

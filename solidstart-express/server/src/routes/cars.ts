@@ -1,6 +1,7 @@
 import express from "express";
 import { getItems, addItem, updateItem, deleteItem } from "../db/index.js";
 import { Car } from "../db/types.js";
+import { AddCarSchema, UpdateCarSchema, DeleteCarSchema } from "../schemas.js";
 import { log } from  "../utils/index.js";
 import { logFn } from "../utils/logFn.js";
 import { isArray } from "../utils/isArray.js";
@@ -21,33 +22,73 @@ router.get("/", async function (req, res, next) {
 });
 
 router.get("/:id", async (req, res, next) => {
-  logFn(modName, "/cars/:id GET");
-  const { id } = req.params;
-  log("green", "params:", { id });
-  const r = await getItems<Car>("cars");
-  log("green", "", { r });
-  // if (r) {
-  const foundCar = r?.find((car) => car.id === Number(id));
-  log("green", "", { foundCar });
-  const r1 = foundCar ? [foundCar] : [];
-  isArray("cars get '/:id' | r1", r1);
-  res.send(r1);
-  // } else {
-  // res.send([]);
-  // }
+  try {
+    logFn(modName, "/cars/:id GET");
+    const { id } = req.params;
+    
+    // Validate id parameter
+    const idValidation = DeleteCarSchema.safeParse({ id: Number(id) });
+    if (!idValidation.success) {
+      log("red", "Invalid id parameter:", idValidation.error.format());
+      return res.status(400).json({
+        success: false,
+        error: "Invalid ID parameter",
+        message: "ID must be a valid positive number",
+        details: idValidation.error.format()
+      });
+    }
+    
+    log("green", "params:", { id });
+    const r = await getItems<Car>("cars");
+    log("green", "", { r });
+    const foundCar = r?.find((car) => car.id === Number(id));
+    log("green", "", { foundCar });
+    const r1 = foundCar ? [foundCar] : [];
+    isArray("cars get '/:id' | r1", r1);
+    res.send(r1);
+  } catch (error) {
+    log("red", "/cars/:id GET - error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
 });
 
 //? Should this return something else?
 //TODO: See what happens if this fails to add the item to the db
 router.post("/", async (req, res) => {
-  logFn(modName, "/cars POST");
-  log("green", "", { body: req.body });
-  const { make, model, year, miles } = req.body;
-  const c = { make, model, year: year ? Number(year) : 0, miles: miles ?? 0 };
-  log("green", "", { c });
-  const r = await addItem<Car>("cars", c);
-  log("green", "", { r });
-  res.send({ success: true });
+  try {
+    logFn(modName, "/cars POST");
+    log("green", "Request body:", { body: req.body });
+    
+    // Validate request body
+    const validation = AddCarSchema.safeParse(req.body);
+    if (!validation.success) {
+      log("red", "Validation failed:", validation.error.format());
+      return res.status(400).json({
+        success: false,
+        error: "Validation failed",
+        message: "Invalid car data provided",
+        details: validation.error.format()
+      });
+    }
+    
+    const validatedCar = validation.data;
+    log("green", "Validated car data:", { validatedCar });
+    
+    const r = await addItem<Car>("cars", validatedCar);
+    log("green", "Add car result:", { r });
+    res.status(201).json({ success: true, data: r });
+  } catch (error) {
+    log("red", "/cars POST - error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
 });
 
 // update
@@ -56,41 +97,29 @@ router.patch("/:id", async (req, res) => {
     logFn(modName, "/cars PATCH");
     const { id } = req.params;
     log("green", "params:", { id });
-    log("green", "", { body: req.body });
+    log("green", "Request body:", { body: req.body });
 
-    // Validate id parameter
-    if (!id || isNaN(Number(id))) {
-      log("red", "Invalid id parameter:", id);
+    // Combine id from params with body data for validation
+    const updateData = { id: Number(id), ...req.body };
+    
+    // Validate the complete update data
+    const validation = UpdateCarSchema.safeParse(updateData);
+    if (!validation.success) {
+      log("red", "Validation failed:", validation.error.format());
       return res.status(400).json({
         success: false,
-        error: "Invalid ID parameter",
-        message: "ID must be a valid number",
+        error: "Validation failed",
+        message: "Invalid car data provided",
+        details: validation.error.format()
       });
     }
 
-    // Validate request body
-    if (!req.body || Object.keys(req.body).length === 0) {
-      log("red", "Empty request body");
-      return res.status(400).json({
-        success: false,
-        error: "Empty request body",
-        message: "Request body is required for update",
-      });
-    }
+    const validatedData = validation.data;
+    log("green", "Validated update data:", { validatedData });
 
-    const { make, model, year, miles } = req.body;
-    const newCar: Partial<Car> & { id: number } = { 
-      id: Number(id), 
-      make, 
-      model, 
-      ...(year !== undefined && { year: Number(year) }),
-      ...(miles !== undefined && { miles })
-    };
-    log("green", "", { newCar });
-
-    await updateItem<Car>("cars", newCar);
+    await updateItem<Car>("cars", validatedData);
     log("green", "/cars PATCH - update successful");
-    res.send({ success: true });
+    res.json({ success: true });
   } catch (error) {
     log("red", "/cars PATCH - error:", error);
     res.status(500).json({
@@ -111,25 +140,23 @@ router.delete("/:id", async (req, res) => {
     log("green", "params:", { id });
 
     // Validate id parameter
-    // if (!id || isNaN(Number(id))) {
-    //   log("red", "Invalid id parameter:", id);
-    //   return res.status(400).json({
-    //     success: false,
-    //     error: "Invalid ID parameter",
-    //     message: "ID must be a valid number"
-    //   });
-    // }
+    const validation = DeleteCarSchema.safeParse({ id: Number(id) });
+    if (!validation.success) {
+      log("red", "Invalid id parameter:", validation.error.format());
+      return res.status(400).json({
+        success: false,
+        error: "Invalid ID parameter",
+        message: "ID must be a valid positive number",
+        details: validation.error.format()
+      });
+    }
 
-    const result = await deleteItem<Car>("cars", Number(id));
+    const { id: validatedId } = validation.data;
+    const result = await deleteItem<Car>("cars", validatedId);
     log("green", "/cars DELETE - delete successful:", result);
-    res.send({ success: true });
+    res.json({ success: true });
   } catch (error) {
     log("red", "/cars DELETE - error:", error);
-    // res.status(500).json({
-    //   success: false,
-    //   error: "Internal server error",
-    //   message: error instanceof Error ? error.message : "Unknown error"
-    // });
     res.status(500).json({
       success: false,
       error: "Internal server error",

@@ -1,6 +1,7 @@
 import express from "express";
 import { getItems, addItem, updateItem, deleteItem } from "../db/index.js";
 import { User } from "../db/types.js";
+import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from "../schemas.js";
 import { log } from  "../utils/index.js";
 import { logFn } from "../utils/logFn.js";
 import { isArray } from "../utils/isArray.js";
@@ -21,33 +22,73 @@ router.get("/", async function (req, res, next) {
 });
 
 router.get("/:id", async (req, res, next) => {
-  logFn(modName, "/users/:id GET");
-  const { id } = req.params;
-  log("green", "params:", { id });
-  const r = await getItems<User>("users");
-  log("green", "", { r });
-  // if (r) {
-  const foundUser = r?.find((user) => user.id === Number(id));
-  log("green", "", { foundUser });
-  const r1 = foundUser ? [foundUser] : [];
-  isArray("users get '/:id' | r1", r1);
-  res.send(r1);
-  // } else {
-  // res.send([]);
-  // }
+  try {
+    logFn(modName, "/users/:id GET");
+    const { id } = req.params;
+    
+    // Validate id parameter
+    const idValidation = DeleteUserSchema.safeParse({ id: Number(id) });
+    if (!idValidation.success) {
+      log("red", "Invalid id parameter:", idValidation.error.format());
+      return res.status(400).json({
+        success: false,
+        error: "Invalid ID parameter",
+        message: "ID must be a valid positive number",
+        details: idValidation.error.format()
+      });
+    }
+    
+    log("green", "params:", { id });
+    const r = await getItems<User>("users");
+    log("green", "", { r });
+    const foundUser = r?.find((user) => user.id === Number(id));
+    log("green", "", { foundUser });
+    const r1 = foundUser ? [foundUser] : [];
+    isArray("users get '/:id' | r1", r1);
+    res.send(r1);
+  } catch (error) {
+    log("red", "/users/:id GET - error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
 });
 
 //? Should this return something else?
 //TODO: See what happens if this fails to add the item to the db
 router.post("/", async (req, res) => {
-  logFn(modName, "/users POST");
-  log("green", "", { body: req.body });
-  const { name, age, isAdmin, isDefault } = req.body;
-  const u = { name, age, isAdmin: isAdmin ?? false, isDefault: isDefault ?? false };
-  log("green", "", { u });
-  const r = await addItem<User>("users", u);
-  log("green", "", { r });
-  res.send({ success: true });
+  try {
+    logFn(modName, "/users POST");
+    log("green", "Request body:", { body: req.body });
+    
+    // Validate request body
+    const validation = AddUserSchema.safeParse(req.body);
+    if (!validation.success) {
+      log("red", "Validation failed:", validation.error.format());
+      return res.status(400).json({
+        success: false,
+        error: "Validation failed",
+        message: "Invalid user data provided",
+        details: validation.error.format()
+      });
+    }
+    
+    const validatedUser = validation.data;
+    log("green", "Validated user data:", { validatedUser });
+    
+    const r = await addItem<User>("users", validatedUser);
+    log("green", "Add user result:", { r });
+    res.status(201).json({ success: true, data: r });
+  } catch (error) {
+    log("red", "/users POST - error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
 });
 
 // update
@@ -56,41 +97,29 @@ router.patch("/:id", async (req, res) => {
     logFn(modName, "/users PATCH");
     const { id } = req.params;
     log("green", "params:", { id });
-    log("green", "", { body: req.body });
+    log("green", "Request body:", { body: req.body });
 
-    // Validate id parameter
-    if (!id || isNaN(Number(id))) {
-      log("red", "Invalid id parameter:", id);
+    // Combine id from params with body data for validation
+    const updateData = { id: Number(id), ...req.body };
+    
+    // Validate the complete update data
+    const validation = UpdateUserSchema.safeParse(updateData);
+    if (!validation.success) {
+      log("red", "Validation failed:", validation.error.format());
       return res.status(400).json({
         success: false,
-        error: "Invalid ID parameter",
-        message: "ID must be a valid number",
+        error: "Validation failed",
+        message: "Invalid user data provided",
+        details: validation.error.format()
       });
     }
 
-    // Validate request body
-    if (!req.body || Object.keys(req.body).length === 0) {
-      log("red", "Empty request body");
-      return res.status(400).json({
-        success: false,
-        error: "Empty request body",
-        message: "Request body is required for update",
-      });
-    }
+    const validatedData = validation.data;
+    log("green", "Validated update data:", { validatedData });
 
-    const { name, isAdmin, age, isDefault } = req.body;
-    const newUser: Partial<User> & { id: number } = { 
-      id: Number(id), 
-      name, 
-      isAdmin, 
-      ...(age !== undefined && { age }), 
-      ...(isDefault !== undefined && { isDefault })
-    };
-    log("green", "", { newUser });
-
-    await updateItem<User>("users", newUser);
+    await updateItem<User>("users", validatedData);
     log("green", "/users PATCH - update successful");
-    res.send({ success: true });
+    res.json({ success: true });
   } catch (error) {
     log("red", "/users PATCH - error:", error);
     res.status(500).json({
@@ -111,25 +140,23 @@ router.delete("/:id", async (req, res) => {
     log("green", "params:", { id });
 
     // Validate id parameter
-    // if (!id || isNaN(Number(id))) {
-    //   log("red", "Invalid id parameter:", id);
-    //   return res.status(400).json({
-    //     success: false,
-    //     error: "Invalid ID parameter",
-    //     message: "ID must be a valid number"
-    //   });
-    // }
+    const validation = DeleteUserSchema.safeParse({ id: Number(id) });
+    if (!validation.success) {
+      log("red", "Invalid id parameter:", validation.error.format());
+      return res.status(400).json({
+        success: false,
+        error: "Invalid ID parameter",
+        message: "ID must be a valid positive number",
+        details: validation.error.format()
+      });
+    }
 
-    const result = await deleteItem<User>("users", Number(id));
+    const { id: validatedId } = validation.data;
+    const result = await deleteItem<User>("users", validatedId);
     log("green", "/users DELETE - delete successful:", result);
-    res.send({ success: true });
+    res.json({ success: true });
   } catch (error) {
     log("red", "/users DELETE - error:", error);
-    // res.status(500).json({
-    //   success: false,
-    //   error: "Internal server error",
-    //   message: error instanceof Error ? error.message : "Unknown error"
-    // });
     res.status(500).json({
       success: false,
       error: "Internal server error",

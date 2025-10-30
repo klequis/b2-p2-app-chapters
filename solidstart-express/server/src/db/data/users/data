@@ -1,16 +1,1 @@
-[
-  {
-    "id": 5,
-    "name": "Harry",
-    "isAdmin": true,
-    "isDefault": false,
-    "age": "33"
-  },
-  {
-    "id": 6,
-    "name": "Addie",
-    "isAdmin": false,
-    "isDefault": false,
-    "age": "22"
-  }
-]
+[{"id":6,"name":"Addie","isAdmin":false,"isDefault":false,"age":"22"},{"id":35,"name":"Mable","isAdmin":false,"isDefault":false}]
