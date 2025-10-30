@@ -1,12 +1,14 @@
 import * as z from 'zod'
 
+// https://zod.dev/api?id=prefaults
+
 // Full schema with required ID (for existing users)
 export const UserSchema = z.object({
   id: z.coerce.number().min(1),
   name: z.string().min(1).max(100),
   age: z.coerce.number().min(0).optional(),
-  isAdmin: z.coerce.boolean(), // .default(false),
-  isDefault: z.coerce.boolean(), // .default(false),
+  isAdmin: z.coerce.boolean(),
+  isDefault: z.coerce.boolean(),
 })
 
 export type User = z.infer<typeof UserSchema>

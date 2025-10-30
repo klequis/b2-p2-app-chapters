@@ -5,8 +5,9 @@ import * as z from "zod";
 export const AddUserSchema = z.object({
   name: z.string().min(1).max(100),
   age: z.coerce.number().min(0).optional(),
-  isAdmin: z.coerce.boolean().default(false),
-  isDefault: z.coerce.boolean().default(false),
+  // Transform undefined to false, otherwise must be true or false
+  isAdmin: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
+  isDefault: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
 });
 
 // Update schema with optional ID (for partial updates)
@@ -14,8 +15,9 @@ export const UpdateUserSchema = z.object({
   id: z.coerce.number().min(0),
   name: z.string(),
   age: z.coerce.number().min(0).optional(),
-  isAdmin: z.boolean(),
-  isDefault: z.boolean()
+  // Transform undefined to false, otherwise must be true or false
+  isAdmin: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
+  isDefault: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v)
 });
 
 export const DeleteUserSchema = z.object({

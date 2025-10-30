@@ -8,6 +8,7 @@ import {
 import type { User } from '~/types'
 import { getUsers, updateUser } from '~/client-api/query-action'
 import { logFn, log } from '~/utils'
+import { Alert } from '~/components/Alert'
 
 //TODO: Preload
 // export const route = {
@@ -55,19 +56,69 @@ const user: () => QueryResponse<{
   // const sub = useSubmission(updateUser)
   return (
     <>
-      <h2>Alternative Structure</h2>
-      <h2>Edit User - Work in Progress</h2>
+      <h2>Edit User</h2>
       <Show when={!user()}>
         <p>You should never see this because a default value was set</p>
       </Show>
+      {/* !user() will always be false */}
+      {/* users().length will initially be zero */}
+
       <Show when={user()}>
         <Switch>
           <Match when={user().error}>
-            {/* <ActionAlert error={user().error} /> */}
-            crap
+            <Alert mode="danger">
+              <h2>Error updating user</h2>
+              <p>{user().error?.message}</p>
+            </Alert>
           </Match>
           <Match when={user().data.length > 0}>
             <p>User: {JSON.stringify(user().data[0])}</p>
+            <form action={updateUser} method={'post'}>
+              <div class="mb-3">
+                <label class="form-label" for="name">
+                  Name:
+                </label>
+                <input
+                  class="form-control-sm"
+                  type="text"
+                  name="name"
+                  id="name"
+                  value={user().data[0].name}
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="age">
+                  Age:
+                </label>
+                <input
+                  type="hidden"
+                  name="id"
+                  value={user().data[0].id}
+                />
+                <input
+                  class="form-control-sm"
+                  type="text"
+                  name="age"
+                  id="age"
+                  value={user().data[0].age ?? ''}
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-check-label" for="isadmin">
+                  Is admin
+                </label>
+                <input
+                  class="form-check-input-sm"
+                  type="checkbox"
+                  name="isadmin"
+                  id="isadmin"
+                  checked={user().data[0].isAdmin}
+                />
+              </div>
+              <button type="submit">Update User</button>
+            </form>
           </Match>
         </Switch>
       </Show>

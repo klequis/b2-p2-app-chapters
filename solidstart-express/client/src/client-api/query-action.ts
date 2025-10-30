@@ -198,7 +198,7 @@ export const updateUser = action(
     console.clear()
     const updateData = formDataToObject(formData)
     const validate = UpdateUserSchema.safeParse(updateData)
-    // log('blue', 'updateUser|validate:', validate)
+    log('blue', 'updateUser|validate:', validate)
     if (!validate.success) {
       log('red', 'updateUser|validation errors:', validate.error.format())
       return {
@@ -214,6 +214,7 @@ export const updateUser = action(
       }
     }
     const { id, name, age, isAdmin, isDefault } = validate.data
+    log('red', 'HERE')
     //TODO: get rid of this step
     const newUserData = { id, name, age, isAdmin, isDefault } as User
     // log('blue', 'updateUser:', { newUserData })
@@ -227,7 +228,7 @@ export const updateUser = action(
         errors: jsonErr,
       }
     }
-    
+
     // log('blue', 'updateUser|res:', res)
   },
   'updateUser'

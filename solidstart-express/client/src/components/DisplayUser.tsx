@@ -14,7 +14,7 @@ export function DisplayUser(props: { user: User }) {
       {props.user.id},
 
       <A href={`/users/view/${props.user.id}`}>{props.user.name}</A>,{' '}
-
+      {props.user.age},{' '}
       {props.user.isAdmin ? 'is admin' : 'not admin'}
       
       <A class="btn btn-primary" href={`/users/edit/${props.user.id}`}>
