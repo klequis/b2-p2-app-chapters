@@ -1,6 +1,6 @@
 import { log } from './log'
 
-export function isArray(name: string, value: any):void {
+export function assertIsArray(name: string, value: any):void {
   const result = Array.isArray(value)
   if (!result) {
     log('red', `${name}:isArray`, { value, result })

@@ -10,7 +10,7 @@ import {
   UpdateCarSchema,
   DeleteCarSchema,
 } from './schemas'
-import { isArray } from '~/utils/isArray'
+import { assertIsArray } from '~/utils/isArray'
 import { wait } from '~/routes/wait'
 import { logFn, log, logResponse } from '~/utils'
 
@@ -40,7 +40,7 @@ export const getCars = query(
         }
       }
       const jsonData: Car[] = await res.json()
-      isArray('jsonData', jsonData)
+      assertIsArray('jsonData', jsonData)
       return { success: true, data: jsonData, error: null }
     } catch (e) {
       log('red', 'getCars|error:', e)
@@ -135,7 +135,7 @@ export const getUsers = query(
         }
       }
       const jsonData: User[] = await res.json()
-      isArray('jsonData', jsonData)
+      assertIsArray('jsonData', jsonData)
       return { success: true, data: jsonData, error: null }
     } catch (e) {
       log('red', 'getUsers|error:', e)
