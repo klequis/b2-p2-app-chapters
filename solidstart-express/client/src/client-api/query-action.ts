@@ -192,6 +192,50 @@ export const addUser = action(
   'addUser'
 )
 
+export const addUserNoRedirect = action(
+  async (formData: FormData): Promise<ActionResponse> => {
+    'use server'
+
+    await wait(2000)
+    logFn(modName, 'addUserNoRedirect')
+    const newUserData = formDataToObject(formData)
+    log('blue', 'addUserNoRedirect|formDataToObject:', newUserData)
+    const validate = AddUserSchema.safeParse(newUserData)
+    console.log('validation:', { newUserData, validate })
+    if (!validate.success) {
+      log('red', 'addUserNoRedirect|validation errors:', validate.error.format())
+      return {
+        success: false,
+        data: [],
+        errors: 'Validation errors',
+      }
+    }
+    const validatedUser = validate.data
+    log('blue', 'newUserData:', { validatedUser })
+    const res = await addItem(`/server/users`, validatedUser)
+    if (!res.ok) {
+      const jsonErr = await res.json()
+      log('red', 'addUserNoRedirect|server error:', jsonErr)
+      return {
+        success: false,
+        data: [],
+        errors: jsonErr,
+      }
+    }
+    
+    // Get the created user data from the response
+    const createdUser = await res.json()
+    log('blue', 'addUserNoRedirect|success:', { createdUser })
+    
+    return {
+      success: true,
+      data: createdUser,
+      errors: null,
+    }
+  },
+  'addUserNoRedirect'
+)
+
 export const updateUser = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
