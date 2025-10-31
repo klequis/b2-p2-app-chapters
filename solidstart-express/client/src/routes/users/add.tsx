@@ -4,6 +4,8 @@ import { Alert } from '~/components/Alert'
 import { createEffect } from 'solid-js'
 // import { log } from '~/utils'
 import { logSubmission } from '~/utils/logSubmission'
+import { logSubmissionProxy } from '~/utils/logSubmissionProxy'
+import { logSubmissionInput } from '~/utils/logSubmissionInput'
 
 /*
   //* userSubmission props
@@ -22,14 +24,32 @@ export default function AddUser() {
   const sub = useSubmission(addUser)
 
   createEffect(() => {
-
+    log("NEW")
     // logSubmission('AddUser sub', sub)
+    log('sub', sub)
+    
+    // Use the utility function to log comprehensive proxy analysis
+    logSubmissionProxy(sub, 'AddUser Sub Proxy')
+    
+    // When pending is true, analyze the input array in detail
+    if (sub.pending === true && sub.input) {
+      log('\n🔍 PENDING SUBMISSION - ANALYZING INPUT ARRAY')
+      logSubmissionInput(sub.input, 'AddUser Pending Input')
+    }
+    
     // log("sub.pending", sub.pending);
     // log("sub.result", sub.result); //* string || undefined
-    log('sub.input', sub.input) //* FormData || undefined
-    log('sub.input.length', sub.input?.length)
-    log('sub.input?.entries():', sub.input?.[0].entries()) // URLSearchParms Iterator {}
-    log('sub.input?.entries().toArray():', sub.input?.[0].entries().toArray()) // URLSearchParms Iterator {}
+    // log('sub.input', sub.input) //* FormData || undefined
+    // log('sub.input.length', sub.input?.length)
+    // log('sub.input?.entries():', sub.input?.[0].entries()) // URLSearchParms Iterator {}
+    // log('prototype', sub.input?.[0] !== undefined && Object.getPrototypeOf(sub.input?.[0]))
+    // log(sub.input?.[0].forEach((value, key) => console.log({ key, value })))
+    // log(sub.input?.[0].get("name"))
+    // log(sub.input?.[0].getAll("name"))
+
+
+    //
+    // log('sub.input?.entries().toArray():', sub.input?.[0].entries().toArray()) // URLSearchParms Iterator {}
     // log("sub.input", sub.input?.[0].get("name"));
     // log("sub.error", sub.error?.message)
   })
