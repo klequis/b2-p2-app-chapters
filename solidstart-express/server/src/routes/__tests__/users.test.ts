@@ -46,8 +46,8 @@ describe('Users Router', () => {
   describe('GET /users', () => {
     it('should return all users when users exist', async () => {
       const mockUsers = [
-        { id: 1, name: 'John Doe', age: 25, isadmin: false, isDefault: false },
-        { id: 2, name: 'Jane Smith', age: 30, isadmin: true, isDefault: false },
+        { id: 1, name: 'John Doe', age: 25, isadmin: false, isdefault: false },
+        { id: 2, name: 'Jane Smith', age: 30, isadmin: true, isdefault: false },
       ];
       
       mockGetItems.mockResolvedValue(mockUsers);
@@ -95,8 +95,8 @@ describe('Users Router', () => {
 
   describe('GET /users/:id', () => {
     const mockUsers = [
-      { id: 1, name: 'John Doe', age: 25, isadmin: false, isDefault: false },
-      { id: 2, name: 'Jane Smith', age: 30, isadmin: true, isDefault: false },
+      { id: 1, name: 'John Doe', age: 25, isadmin: false, isdefault: false },
+      { id: 2, name: 'Jane Smith', age: 30, isadmin: true, isdefault: false },
     ];
 
     it('should return specific user when user exists', async () => {
@@ -106,7 +106,7 @@ describe('Users Router', () => {
         .get('/users/1')
         .expect(200);
 
-      expect(response.body).toEqual([{ id: 1, name: 'John Doe', age: 25, isadmin: false, isDefault: false }]);
+      expect(response.body).toEqual([{ id: 1, name: 'John Doe', age: 25, isadmin: false, isdefault: false }]);
       expect(mockGetItems).toHaveBeenCalledWith('users');
     });
 
@@ -163,14 +163,14 @@ describe('Users Router', () => {
         .get('/users/2')
         .expect(200);
 
-      expect(response.body).toEqual([{ id: 2, name: 'Jane Smith', age: 30, isadmin: true, isDefault: false }]);
+      expect(response.body).toEqual([{ id: 2, name: 'Jane Smith', age: 30, isadmin: true, isdefault: false }]);
     });
   });
 
   describe('POST /users', () => {
     it('should create a new user successfully', async () => {
-      const newUser = { name: 'Bob Johnson', isadmin: true, isDefault: false };
-      const createdUser = { id: 3, name: 'Bob Johnson', isadmin: true, isDefault: false };
+      const newUser = { name: 'Bob Johnson', isadmin: true, isdefault: false };
+      const createdUser = { id: 3, name: 'Bob Johnson', isadmin: true, isdefault: false };
       
       mockAddItem.mockResolvedValue(createdUser);
 
@@ -198,8 +198,8 @@ describe('Users Router', () => {
     });
 
     it('should handle missing isadmin field', async () => {
-      const newUser = { name: 'Bob Johnson', isadmin: false, isDefault: false };
-      const createdUser = { id: 3, name: 'Bob Johnson', isadmin: false, isDefault: false };
+      const newUser = { name: 'Bob Johnson', isadmin: false, isdefault: false };
+      const createdUser = { id: 3, name: 'Bob Johnson', isadmin: false, isdefault: false };
       
       mockAddItem.mockResolvedValue(createdUser);
 
@@ -213,7 +213,7 @@ describe('Users Router', () => {
     });
 
     it('should handle database errors during creation', async () => {
-      const newUser = { name: 'Bob Johnson', isadmin: false, isDefault: false };
+      const newUser = { name: 'Bob Johnson', isadmin: false, isdefault: false };
       
       mockAddItem.mockRejectedValue(new Error('Database error'));
 
@@ -243,7 +243,7 @@ describe('Users Router', () => {
   describe('PATCH /users/:id', () => {
     it('should update user successfully', async () => {
       const updateData = { name: 'Updated Name', isadmin: true, age: 30 };
-      const expectedUserData = { id: 1, name: 'Updated Name', isadmin: true, age: 30, isDefault: false };
+      const expectedUserData = { id: 1, name: 'Updated Name', isadmin: true, age: 30, isdefault: false };
       
       mockUpdateItem.mockResolvedValue(expectedUserData);
 
@@ -284,7 +284,7 @@ describe('Users Router', () => {
     });
 
     it('should handle empty request body', async () => {
-      const expectedUserData = { id: 1, isadmin: false, isDefault: false };
+      const expectedUserData = { id: 1, isadmin: false, isdefault: false };
       
       mockUpdateItem.mockResolvedValue(expectedUserData);
 
@@ -336,14 +336,14 @@ describe('Users Router', () => {
         name: 'Full Update', 
         isadmin: false, 
         age: 25, 
-        isDefault: true 
+        isdefault: true 
       };
       const expectedUserData = { 
         id: 5, 
         name: 'Full Update', 
         isadmin: false, 
         age: 25, 
-        isDefault: true 
+        isdefault: true 
       };
       
       mockUpdateItem.mockResolvedValue(expectedUserData);

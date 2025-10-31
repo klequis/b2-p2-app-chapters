@@ -45,7 +45,7 @@ export default function User() {
             <strong>Admin:</strong> {user().data[0].isadmin ? 'Yes' : 'No'}
           </p>
           <p>
-            <strong>Default:</strong> {user().data[0].isDefault ? 'Yes' : 'No'}
+            <strong>Default:</strong> {user().data[0].isdefault ? 'Yes' : 'No'}
           </p>
         </div>
       </Show>

@@ -6,7 +6,7 @@ export const UserSchema = z.object({
   name: z.string().min(1).max(100),
   age: z.coerce.number().min(0).optional(),
   isadmin: z.coerce.boolean(), // .default(false),
-  isDefault: z.coerce.boolean(), // .default(false),
+  isdefault: z.coerce.boolean(), // .default(false),
 })
 
 export type User = z.infer<typeof UserSchema>

@@ -16,7 +16,7 @@ describe('schemas.ts', () => {
           name: 'John Doe',
           age: 25,
           isadmin: 'on',
-          isDefault: false,
+          isdefault: false,
         }
 
         const result = AddUserSchema.safeParse(validUser)
@@ -26,7 +26,7 @@ describe('schemas.ts', () => {
             name: 'John Doe',
             age: 25,
             isadmin: true, // "on" transforms to true
-            isDefault: false,
+            isdefault: false,
           })
         }
       })
@@ -41,7 +41,7 @@ describe('schemas.ts', () => {
         if (result.success) {
           expect(result.data.name).toBe('Jane Doe')
           expect(result.data.isadmin).toBe(false)
-          expect(result.data.isDefault).toBe(false)
+          expect(result.data.isdefault).toBe(false)
           expect(result.data.age).toBeUndefined()
         }
       })
@@ -50,14 +50,14 @@ describe('schemas.ts', () => {
         const userData = {
           name: 'Test User',
           isadmin: undefined,
-          isDefault: undefined,
+          isdefault: undefined,
         }
 
         const result = AddUserSchema.safeParse(userData)
         expect(result.success).toBe(true)
         if (result.success) {
           expect(result.data.isadmin).toBe(false)
-          expect(result.data.isDefault).toBe(false)
+          expect(result.data.isdefault).toBe(false)
         }
       })
 
@@ -102,7 +102,7 @@ describe('schemas.ts', () => {
           name: 'Updated Name',
           age: 30,
           isadmin: true,
-          isDefault: false,
+          isdefault: false,
         }
 
         const result = UpdateUserSchema.safeParse(updateData)
@@ -124,7 +124,7 @@ describe('schemas.ts', () => {
           expect(result.data.id).toBe(1)
           expect(result.data.name).toBe('Just Name Update')
           expect(result.data.isadmin).toBe(false) // Should default to false
-          expect(result.data.isDefault).toBe(false) // Should default to false
+          expect(result.data.isdefault).toBe(false) // Should default to false
         }
       })
 

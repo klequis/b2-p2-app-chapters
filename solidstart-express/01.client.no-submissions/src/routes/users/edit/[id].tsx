@@ -48,7 +48,7 @@ const user: () => QueryResponse<{
     id: number;
     name: string;
     isadmin: boolean;
-    isDefault: boolean;
+    isdefault: boolean;
     age?: number | undefined;
 }>
 */

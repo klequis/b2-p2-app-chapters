@@ -7,7 +7,7 @@ export interface User extends DbEntity {
   name: string;
   age?: number;
   isadmin: boolean;
-  isDefault: boolean;
+  isdefault: boolean;
 }
 
 /**

@@ -6,7 +6,7 @@ export const AddUserSchema = z.object({
   age: z.coerce.number().min(0).optional(),
   // Transform undefined to false, otherwise must be true or false
   isadmin: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
-  isDefault: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
+  isdefault: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
 });
 
 export const UpdateUserSchema = z.object({
@@ -15,7 +15,7 @@ export const UpdateUserSchema = z.object({
   age: z.coerce.number().min(0).optional(),
   // Transform undefined to false, otherwise must be true or false
   isadmin: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
-  isDefault: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v)
+  isdefault: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v)
 });
 
 export const DeleteUserSchema = z.object({

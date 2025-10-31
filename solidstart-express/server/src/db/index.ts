@@ -129,11 +129,11 @@ function collectionExists(collectionName: string) {
  *   name: string;
  *   age?: number;
  *   isadmin: boolean;
- *   isDefault: boolean;
+ *   isdefault: boolean;
  * }
  * 
  * const users = await getItems<User>("users");
- * // Returns: [{ id: 1, name: "John", age: 25, isadmin: false, isDefault: false }, { id: 2, name: "Jane", age: 30, isadmin: true, isDefault: false }] or []
+ * // Returns: [{ id: 1, name: "John", age: 25, isadmin: false, isdefault: false }, { id: 2, name: "Jane", age: 30, isadmin: true, isdefault: false }] or []
  * ```
  * 
  * @throws {Error} Unknown error if storage operation fails
@@ -169,16 +169,16 @@ export async function getItems<T extends DbEntity>(
  *   name: string;
  *   age?: number;
  *   isadmin: boolean;
- *   isDefault: boolean;
+ *   isdefault: boolean;
  * }
  * 
  * const newUser = await addItem<User>("users", { 
  *   name: "John Doe", 
  *   age: 25,
  *   isadmin: false,
- *   isDefault: false
+ *   isdefault: false
  * });
- * // Returns: { id: 3, name: "John Doe", age: 25, isadmin: false, isDefault: false }
+ * // Returns: { id: 3, name: "John Doe", age: 25, isadmin: false, isdefault: false }
  * ```
  * 
  * @throws {Error} Unknown error if storage operation fails
@@ -216,7 +216,7 @@ export async function addItem<T extends DbEntity>(
  *   name: string;
  *   age?: number;
  *   isadmin: boolean;
- *   isDefault: boolean;
+ *   isdefault: boolean;
  * }
  * 
  * const updatedUser = await updateItem<User>("users", { 
@@ -224,9 +224,9 @@ export async function addItem<T extends DbEntity>(
  *   name: "Jane Smith", 
  *   age: 28,
  *   isadmin: true,
- *   isDefault: false
+ *   isdefault: false
  * });
- * // Returns: { id: 2, name: "Jane Smith", age: 28, isadmin: true, isDefault: false, ...otherFields }
+ * // Returns: { id: 2, name: "Jane Smith", age: 28, isadmin: true, isdefault: false, ...otherFields }
  * ```
  * 
  * @throws {Error} Collection empty error if collection doesn't exist
@@ -276,7 +276,7 @@ export async function updateItem<T extends DbEntity>(
  *   name: string;
  *   age?: number;
  *   isadmin: boolean;
- *   isDefault: boolean;
+ *   isdefault: boolean;
  * }
  * 
  * const deleted = await deleteItem<User>("users", 5);
@@ -346,11 +346,11 @@ export async function getNextId(collection: Collection, item: string): Promise<n
  *   name: string;
  *   age?: number;
  *   isadmin: boolean;
- *   isDefault: boolean;
+ *   isdefault: boolean;
  * }
  * 
  * // Reset users collection
- * await resetData<User>("users", [{ id: 1, name: "Admin", age: 30, isadmin: true, isDefault: false }]);
+ * await resetData<User>("users", [{ id: 1, name: "Admin", age: 30, isadmin: true, isdefault: false }]);
  * ```
  * 
  * @throws {Error} If storage operation fails
