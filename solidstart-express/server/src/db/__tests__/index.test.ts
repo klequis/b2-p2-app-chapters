@@ -29,7 +29,7 @@ function getTestStorage() {
 interface TestUser extends DbEntity {
   name: string;
   age?: number;
-  isAdmin: boolean;
+  isadmin: boolean;
   isDefault: boolean;
 }
 
@@ -62,7 +62,7 @@ describe('Database Module', () => {
       it('should not throw error when collection exists (has data)', async () => {
         // Setup: Create some test data so collection exists
         const testUsers: TestUser[] = [
-          { id: 1, name: 'Test User', isAdmin: false, isDefault: false }
+          { id: 1, name: 'Test User', isadmin: false, isDefault: false }
         ];
         await resetData<TestUser>("users", testUsers);
 
@@ -106,8 +106,8 @@ describe('Database Module', () => {
       it('should return items when collection exists', async () => {
         // Setup: Create collection with data
         const testUsers: TestUser[] = [
-          { id: 1, name: 'John', isAdmin: false, isDefault: false },
-          { id: 2, name: 'Jane', isAdmin: true, isDefault: false }
+          { id: 1, name: 'John', isadmin: false, isDefault: false },
+          { id: 2, name: 'Jane', isadmin: true, isDefault: false }
         ];
         await resetData<TestUser>("users", testUsers);
 
@@ -120,7 +120,7 @@ describe('Database Module', () => {
     describe('addItem collection validation', () => {
       
       it('should validate collection exists before adding item', async () => {
-        const newUser = { name: 'New User', isAdmin: false, isDefault: false };
+        const newUser = { name: 'New User', isadmin: false, isDefault: false };
         
         // Test: addItem should fail when collection type doesn't exist in allowed list
         await expect(addItem<TestUser>("nonexistent" as Collection, newUser)).rejects.toThrow(
@@ -133,14 +133,14 @@ describe('Database Module', () => {
         await resetData<TestUser>("users", []);
         await resetIdCounter("users");
         
-        const newUser = { name: 'New User', isAdmin: false, isDefault: false };
+        const newUser = { name: 'New User', isadmin: false, isDefault: false };
         
         // Test: Should successfully add item
         const result = await addItem<TestUser>("users", newUser);
         expect(result).toMatchObject({
           id: expect.any(Number),
           name: 'New User',
-          isAdmin: false,
+          isadmin: false,
           isDefault: false
         });
       });
@@ -160,7 +160,7 @@ describe('Database Module', () => {
       it('should update item when collection exists', async () => {
         // Setup: Create collection with data
         const testUsers: TestUser[] = [
-          { id: 1, name: 'Original User', isAdmin: false, isDefault: false }
+          { id: 1, name: 'Original User', isadmin: false, isDefault: false }
         ];
         await resetData<TestUser>("users", testUsers);
 
@@ -171,7 +171,7 @@ describe('Database Module', () => {
         expect(result).toMatchObject({
           id: 1,
           name: 'Updated User',
-          isAdmin: false,
+          isadmin: false,
           isDefault: false
         });
       });
@@ -189,7 +189,7 @@ describe('Database Module', () => {
       it('should delete item when collection exists', async () => {
         // Setup: Create collection with data
         const testUsers: TestUser[] = [
-          { id: 1, name: 'User to Delete', isAdmin: false, isDefault: false }
+          { id: 1, name: 'User to Delete', isadmin: false, isDefault: false }
         ];
         await resetData<TestUser>("users", testUsers);
 
@@ -250,8 +250,8 @@ describe('Database Module', () => {
 
       it('should return all items from collection', async () => {
         const testUsers: TestUser[] = [
-          { id: 1, name: 'User 1', isAdmin: false, isDefault: false },
-          { id: 2, name: 'User 2', isAdmin: true, isDefault: false }
+          { id: 1, name: 'User 1', isadmin: false, isDefault: false },
+          { id: 2, name: 'User 2', isadmin: true, isDefault: false }
         ];
         await resetData<TestUser>("users", testUsers);
 
@@ -263,22 +263,22 @@ describe('Database Module', () => {
     describe('addItem', () => {
       
       it('should add item with auto-generated ID', async () => {
-        const newUser = { name: 'Test User', isAdmin: false, isDefault: false };
+        const newUser = { name: 'Test User', isadmin: false, isDefault: false };
         
         const result = await addItem<TestUser>("users", newUser);
         
         expect(result).toMatchObject({
           id: expect.any(Number),
           name: 'Test User',
-          isAdmin: false,
+          isadmin: false,
           isDefault: false
         });
         expect(result.id).toBeGreaterThan(0);
       });
 
       it('should increment ID for multiple items', async () => {
-        const user1 = { name: 'User 1', isAdmin: false, isDefault: false };
-        const user2 = { name: 'User 2', isAdmin: true, isDefault: false };
+        const user1 = { name: 'User 1', isadmin: false, isDefault: false };
+        const user2 = { name: 'User 2', isadmin: true, isDefault: false };
 
         const result1 = await addItem<TestUser>("users", user1);
         const result2 = await addItem<TestUser>("users", user2);
@@ -293,7 +293,7 @@ describe('Database Module', () => {
         // Setup: Add an item first
         const user = await addItem<TestUser>("users", { 
           name: 'Original', 
-          isAdmin: false, 
+          isadmin: false, 
           isDefault: false 
         });
 
@@ -305,7 +305,7 @@ describe('Database Module', () => {
           id: user.id,
           name: 'Updated',
           age: 25,
-          isAdmin: false,
+          isadmin: false,
           isDefault: false
         });
       });
@@ -326,7 +326,7 @@ describe('Database Module', () => {
       it('should throw itemNotFound error when item does not exist in populated collection', async () => {
         // Setup: Create collection with some data so it's not empty
         const testUsers: TestUser[] = [
-          { id: 1, name: 'Existing User', isAdmin: false, isDefault: false }
+          { id: 1, name: 'Existing User', isadmin: false, isDefault: false }
         ];
         await resetData<TestUser>("users", testUsers);
         
@@ -346,7 +346,7 @@ describe('Database Module', () => {
         // Setup: Add an item first
         const user = await addItem<TestUser>("users", { 
           name: 'To Delete', 
-          isAdmin: false, 
+          isadmin: false, 
           isDefault: false 
         });
 
@@ -390,12 +390,12 @@ describe('Database Module', () => {
       // Setup: Add some data
       await resetData<TestUser>("users", []); // Create collection first
       await resetIdCounter("users");
-      await addItem<TestUser>("users", { name: 'User 1', isAdmin: false, isDefault: false });
-      await addItem<TestUser>("users", { name: 'User 2', isAdmin: true, isDefault: false });
+      await addItem<TestUser>("users", { name: 'User 1', isadmin: false, isDefault: false });
+      await addItem<TestUser>("users", { name: 'User 2', isadmin: true, isDefault: false });
 
       // Test: Reset to new data
       const newData: TestUser[] = [
-        { id: 10, name: 'Reset User', isAdmin: false, isDefault: true }
+        { id: 10, name: 'Reset User', isadmin: false, isDefault: true }
       ];
       await resetData<TestUser>("users", newData);
 
@@ -408,7 +408,7 @@ describe('Database Module', () => {
       // Setup: Add some data
       await resetData<TestUser>("users", []); // Create collection first
       await resetIdCounter("users");
-      await addItem<TestUser>("users", { name: 'User', isAdmin: false, isDefault: false });
+      await addItem<TestUser>("users", { name: 'User', isadmin: false, isDefault: false });
 
       // Test: Reset to empty
       await resetData<TestUser>("users", []);

@@ -170,9 +170,9 @@ export async function resetData(
  * ```typescript
  * const newUser = await addItem("users", { 
  *   name: "John Doe", 
- *   isAdmin: false 
+ *   isadmin: false 
  * });
- * // Returns: { id: 3, name: "John Doe", isAdmin: false }
+ * // Returns: { id: 3, name: "John Doe", isadmin: false }
  * ```
  * 
  * @throws {Error} Unknown error if storage operation fails
@@ -237,9 +237,9 @@ export async function deleteItem(
  * const updatedUser = await updateItem("users", { 
  *   id: 2,
  *   name: "Jane Smith", 
- *   isAdmin: true 
+ *   isadmin: true 
  * });
- * // Returns: { id: 2, name: "Jane Smith", isAdmin: true, ...otherFields }
+ * // Returns: { id: 2, name: "Jane Smith", isadmin: true, ...otherFields }
  * ```
  * 
  * @throws {Error} Collection empty error if collection doesn't exist

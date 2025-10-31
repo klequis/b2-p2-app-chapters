@@ -128,12 +128,12 @@ function collectionExists(collectionName: string) {
  * interface User extends DbEntity {
  *   name: string;
  *   age?: number;
- *   isAdmin: boolean;
+ *   isadmin: boolean;
  *   isDefault: boolean;
  * }
  * 
  * const users = await getItems<User>("users");
- * // Returns: [{ id: 1, name: "John", age: 25, isAdmin: false, isDefault: false }, { id: 2, name: "Jane", age: 30, isAdmin: true, isDefault: false }] or []
+ * // Returns: [{ id: 1, name: "John", age: 25, isadmin: false, isDefault: false }, { id: 2, name: "Jane", age: 30, isadmin: true, isDefault: false }] or []
  * ```
  * 
  * @throws {Error} Unknown error if storage operation fails
@@ -168,17 +168,17 @@ export async function getItems<T extends DbEntity>(
  * interface User extends DbEntity {
  *   name: string;
  *   age?: number;
- *   isAdmin: boolean;
+ *   isadmin: boolean;
  *   isDefault: boolean;
  * }
  * 
  * const newUser = await addItem<User>("users", { 
  *   name: "John Doe", 
  *   age: 25,
- *   isAdmin: false,
+ *   isadmin: false,
  *   isDefault: false
  * });
- * // Returns: { id: 3, name: "John Doe", age: 25, isAdmin: false, isDefault: false }
+ * // Returns: { id: 3, name: "John Doe", age: 25, isadmin: false, isDefault: false }
  * ```
  * 
  * @throws {Error} Unknown error if storage operation fails
@@ -215,7 +215,7 @@ export async function addItem<T extends DbEntity>(
  * interface User extends DbEntity {
  *   name: string;
  *   age?: number;
- *   isAdmin: boolean;
+ *   isadmin: boolean;
  *   isDefault: boolean;
  * }
  * 
@@ -223,10 +223,10 @@ export async function addItem<T extends DbEntity>(
  *   id: 2,
  *   name: "Jane Smith", 
  *   age: 28,
- *   isAdmin: true,
+ *   isadmin: true,
  *   isDefault: false
  * });
- * // Returns: { id: 2, name: "Jane Smith", age: 28, isAdmin: true, isDefault: false, ...otherFields }
+ * // Returns: { id: 2, name: "Jane Smith", age: 28, isadmin: true, isDefault: false, ...otherFields }
  * ```
  * 
  * @throws {Error} Collection empty error if collection doesn't exist
@@ -275,7 +275,7 @@ export async function updateItem<T extends DbEntity>(
  * interface User extends DbEntity {
  *   name: string;
  *   age?: number;
- *   isAdmin: boolean;
+ *   isadmin: boolean;
  *   isDefault: boolean;
  * }
  * 
@@ -345,12 +345,12 @@ export async function getNextId(collection: Collection, item: string): Promise<n
  * interface User extends DbEntity {
  *   name: string;
  *   age?: number;
- *   isAdmin: boolean;
+ *   isadmin: boolean;
  *   isDefault: boolean;
  * }
  * 
  * // Reset users collection
- * await resetData<User>("users", [{ id: 1, name: "Admin", age: 30, isAdmin: true, isDefault: false }]);
+ * await resetData<User>("users", [{ id: 1, name: "Admin", age: 30, isadmin: true, isDefault: false }]);
  * ```
  * 
  * @throws {Error} If storage operation fails

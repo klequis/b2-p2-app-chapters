@@ -200,9 +200,9 @@ export const updateUser = action(
         // },
       }
     }
-    const { id, name, age, isAdmin, isDefault } = validate.data
+    const { id, name, age, isadmin, isDefault } = validate.data
     //TODO: get rid of this step
-    const newUserData = { id, name, age, isAdmin, isDefault } as User
+    const newUserData = { id, name, age, isadmin, isDefault } as User
     // log('blue', 'updateUser:', { newUserData })
     const res = await updateItem(`/server/users/${id}`, newUserData)
 

@@ -47,7 +47,7 @@ export default function EditUser(props: RouteSectionProps) {
 const user: () => QueryResponse<{
     id: number;
     name: string;
-    isAdmin: boolean;
+    isadmin: boolean;
     isDefault: boolean;
     age?: number | undefined;
 }>
@@ -152,7 +152,7 @@ return (
                 name="isadmin"
                 type="checkbox"
                 class="form-check-input"
-                checked={user().data[0].isAdmin}
+                checked={user().data[0].isadmin}
                 // disabled
               />
             </div>

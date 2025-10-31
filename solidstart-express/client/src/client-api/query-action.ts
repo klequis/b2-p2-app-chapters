@@ -152,6 +152,7 @@ export const addUser = action(
     await wait(2000)
     logFn(modName, 'addUser')
     const newUserData = formDataToObject(formData)
+    log('blue', 'addUser|formDataToObject:', newUserData)
     const validate = AddUserSchema.safeParse(newUserData)
     console.log('validation:', { newUserData, validate })
     if (!validate.success) {
@@ -213,10 +214,10 @@ export const updateUser = action(
         // },
       }
     }
-    const { id, name, age, isAdmin, isDefault } = validate.data
+    const { id, name, age, isadmin, isDefault } = validate.data
     log('red', 'HERE')
     //TODO: get rid of this step
-    const newUserData = { id, name, age, isAdmin, isDefault } as User
+    const newUserData = { id, name, age, isadmin, isDefault } as User
     // log('blue', 'updateUser:', { newUserData })
     const res = await updateItem(`/server/users/${id}`, updateData)
     if (!res.ok) {

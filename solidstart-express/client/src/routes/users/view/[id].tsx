@@ -1,3 +1,4 @@
+//* users/view/[id].tsx
 import { createEffect, createResource, createSignal, Show } from 'solid-js'
 import { createAsync, RouteDefinition, useParams } from '@solidjs/router'
 import type { User } from '~/types'
@@ -41,7 +42,10 @@ export default function User() {
             <strong>Name:</strong> {user().data[0].name}
           </p>
           <p>
-            <strong>Admin:</strong> {user().data[0].isAdmin ? 'Yes' : 'No'}
+            <strong>Age:</strong> {user().data[0].age}
+          </p>
+          <p>
+            <strong>Admin:</strong> {user().data[0].isadmin ? 'Yes' : 'No'}
           </p>
           <p>
             <strong>Default:</strong> {user().data[0].isDefault ? 'Yes' : 'No'}

@@ -27,7 +27,7 @@ describe('Users Router Integration Tests', () => {
       // Create a user
       const createResponse = await request(app)
         .post('/users')
-        .send({ name: 'Test User', isAdmin: false })
+        .send({ name: 'Test User', isadmin: false })
         .expect(200);
 
       expect(createResponse.body).toEqual({ success: true });
@@ -41,7 +41,7 @@ describe('Users Router Integration Tests', () => {
       expect(getAllResponse.body[0]).toMatchObject({
         id: expect.any(Number),
         name: 'Test User',
-        isAdmin: false
+        isadmin: false
       });
 
       const userId = getAllResponse.body[0].id;
@@ -55,7 +55,7 @@ describe('Users Router Integration Tests', () => {
       expect(getUserResponse.body[0]).toMatchObject({
         id: userId,
         name: 'Test User',
-        isAdmin: false
+        isadmin: false
       });
 
       // Update user
@@ -63,7 +63,7 @@ describe('Users Router Integration Tests', () => {
         .patch(`/users/${userId}`)
         .send({ 
           name: 'Updated User', 
-          isAdmin: true, 
+          isadmin: true, 
           age: 30 
         })
         .expect(200);
@@ -78,7 +78,7 @@ describe('Users Router Integration Tests', () => {
       expect(getUpdatedResponse.body[0]).toMatchObject({
         id: userId,
         name: 'Updated User',
-        isAdmin: true,
+        isadmin: true,
         age: 30
       });
 
@@ -100,9 +100,9 @@ describe('Users Router Integration Tests', () => {
     it('should handle multiple users correctly', async () => {
       // Create multiple users
       const users = [
-        { name: 'User 1', isAdmin: false },
-        { name: 'User 2', isAdmin: true },
-        { name: 'User 3', isAdmin: false }
+        { name: 'User 1', isadmin: false },
+        { name: 'User 2', isadmin: true },
+        { name: 'User 3', isadmin: false }
       ];
 
       const createdUserIds: number[] = [];
@@ -146,7 +146,7 @@ describe('Users Router Integration Tests', () => {
       const promises = Array.from({ length: 10 }, (_, i) =>
         request(app)
           .post('/users')
-          .send({ name: `Concurrent User ${i}`, isAdmin: i % 2 === 0 })
+          .send({ name: `Concurrent User ${i}`, isadmin: i % 2 === 0 })
       );
 
       const responses = await Promise.all(promises);
@@ -173,7 +173,7 @@ describe('Users Router Integration Tests', () => {
       const response = await request(app)
         .post('/users')
         .set('Content-Type', 'application/json')
-        .send(JSON.stringify({ name: 'JSON User', isAdmin: true }));
+        .send(JSON.stringify({ name: 'JSON User', isadmin: true }));
 
       // Should not get a 400 error for JSON parsing
       expect(response.status).not.toBe(400);
@@ -191,7 +191,7 @@ describe('Users Router Integration Tests', () => {
     it('should handle large request bodies', async () => {
       const largeUser = {
         name: 'User with long name '.repeat(100),
-        isAdmin: false,
+        isadmin: false,
         description: 'Very long description '.repeat(500)
       };
 

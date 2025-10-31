@@ -327,8 +327,8 @@ describe('query-action.ts', () => {
     describe('getUsers', () => {
       it('should return successful response for all users', async () => {
         const mockUsers: User[] = [
-          { id: 1, name: 'John Doe', age: 25, isAdmin: false, isDefault: false },
-          { id: 2, name: 'Jane Smith', age: 30, isAdmin: true, isDefault: false },
+          { id: 1, name: 'John Doe', age: 25, isadmin: false, isDefault: false },
+          { id: 2, name: 'Jane Smith', age: 30, isadmin: true, isDefault: false },
         ]
 
         const mockResponse = {
@@ -352,7 +352,7 @@ describe('query-action.ts', () => {
 
       it('should return successful response for single user by id', async () => {
         const mockUser: User[] = [
-          { id: 1, name: 'John Doe', age: 25, isAdmin: false, isDefault: false },
+          { id: 1, name: 'John Doe', age: 25, isadmin: false, isDefault: false },
         ]
 
         const mockResponse = {
@@ -409,13 +409,13 @@ describe('query-action.ts', () => {
         const formData = new FormData()
         formData.append('name', 'Bob Johnson')
         formData.append('age', '35')
-        formData.append('isAdmin', 'true')
+        formData.append('isadmin', 'true')
         formData.append('isDefault', 'false')
 
         const validatedUser = {
           name: 'Bob Johnson',
           age: 35,
-          isAdmin: true,
+          isadmin: true,
           isDefault: false,
         }
 
@@ -435,7 +435,7 @@ describe('query-action.ts', () => {
         expect(AddUserSchema.safeParse).toHaveBeenCalledWith({
           name: 'Bob Johnson',
           age: '35',
-          isAdmin: 'true',
+          isadmin: 'true',
           isDefault: 'false',
         })
         expect(mockAddItem).toHaveBeenCalledWith('/server/users', validatedUser)
@@ -467,7 +467,7 @@ describe('query-action.ts', () => {
         const formData = new FormData()
         formData.append('name', 'Test User')
 
-        const validatedUser = { name: 'Test User', isAdmin: false, isDefault: false }
+        const validatedUser = { name: 'Test User', isadmin: false, isDefault: false }
 
         vi.mocked(AddUserSchema.safeParse).mockReturnValue({
           success: true,
@@ -497,14 +497,14 @@ describe('query-action.ts', () => {
         formData.append('id', '1')
         formData.append('name', 'Updated Name')
         formData.append('age', '40')
-        formData.append('isAdmin', 'false')
+        formData.append('isadmin', 'false')
         formData.append('isDefault', 'true')
 
         const validatedData = {
           id: 1,
           name: 'Updated Name',
           age: 40,
-          isAdmin: false,
+          isadmin: false,
           isDefault: true,
         }
 
@@ -525,14 +525,14 @@ describe('query-action.ts', () => {
           id: '1',
           name: 'Updated Name',
           age: '40',
-          isAdmin: 'false',
+          isadmin: 'false',
           isDefault: 'true',
         })
         expect(mockUpdateItem).toHaveBeenCalledWith('/server/users/1', {
           id: '1',
           name: 'Updated Name',
           age: '40',
-          isAdmin: 'false',
+          isadmin: 'false',
           isDefault: 'true',
         })
       })
@@ -570,7 +570,7 @@ describe('query-action.ts', () => {
         const validatedData = {
           id: 1,
           name: 'Test',
-          isAdmin: false,
+          isadmin: false,
           isDefault: false,
         }
 
@@ -638,12 +638,12 @@ describe('query-action.ts', () => {
         const formData = new FormData()
         formData.append('name', 'Test')
         formData.append('age', '25')
-        formData.append('isAdmin', 'true')
+        formData.append('isadmin', 'true')
 
         // Test through addUser to verify formDataToObject works
         vi.mocked(AddUserSchema.safeParse).mockReturnValue({
           success: true,
-          data: { name: 'Test', age: 25, isAdmin: true, isDefault: false },
+          data: { name: 'Test', age: 25, isadmin: true, isDefault: false },
         })
 
         const mockResponse = { ok: true } as Response
@@ -657,7 +657,7 @@ describe('query-action.ts', () => {
         expect(AddUserSchema.safeParse).toHaveBeenCalledWith({
           name: 'Test',
           age: '25',
-          isAdmin: 'true',
+          isadmin: 'true',
         })
       })
     })

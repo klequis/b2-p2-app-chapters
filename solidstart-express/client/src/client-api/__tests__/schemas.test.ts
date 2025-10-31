@@ -15,14 +15,19 @@ describe('schemas.ts', () => {
         const validUser = {
           name: 'John Doe',
           age: 25,
-          isAdmin: true,
+          isadmin: 'on',
           isDefault: false,
         }
 
         const result = AddUserSchema.safeParse(validUser)
         expect(result.success).toBe(true)
         if (result.success) {
-          expect(result.data).toEqual(validUser)
+          expect(result.data).toEqual({
+            name: 'John Doe',
+            age: 25,
+            isadmin: true, // "on" transforms to true
+            isDefault: false,
+          })
         }
       })
 
@@ -35,7 +40,7 @@ describe('schemas.ts', () => {
         expect(result.success).toBe(true)
         if (result.success) {
           expect(result.data.name).toBe('Jane Doe')
-          expect(result.data.isAdmin).toBe(false)
+          expect(result.data.isadmin).toBe(false)
           expect(result.data.isDefault).toBe(false)
           expect(result.data.age).toBeUndefined()
         }
@@ -44,14 +49,14 @@ describe('schemas.ts', () => {
       it('should transform undefined boolean fields to false', () => {
         const userData = {
           name: 'Test User',
-          isAdmin: undefined,
+          isadmin: undefined,
           isDefault: undefined,
         }
 
         const result = AddUserSchema.safeParse(userData)
         expect(result.success).toBe(true)
         if (result.success) {
-          expect(result.data.isAdmin).toBe(false)
+          expect(result.data.isadmin).toBe(false)
           expect(result.data.isDefault).toBe(false)
         }
       })
@@ -96,7 +101,7 @@ describe('schemas.ts', () => {
           id: 1,
           name: 'Updated Name',
           age: 30,
-          isAdmin: true,
+          isadmin: true,
           isDefault: false,
         }
 
@@ -118,7 +123,7 @@ describe('schemas.ts', () => {
         if (result.success) {
           expect(result.data.id).toBe(1)
           expect(result.data.name).toBe('Just Name Update')
-          expect(result.data.isAdmin).toBe(false) // Should default to false
+          expect(result.data.isadmin).toBe(false) // Should default to false
           expect(result.data.isDefault).toBe(false) // Should default to false
         }
       })

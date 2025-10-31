@@ -37,7 +37,7 @@ function logObject(tag, obj) {
 export function logSubmission(tag, sub) {
   // console.log("LOG SUBMISSION")
   console.group(tag)
-  console.log('submission:', logObject('sub', sub))
+  console.log('sub:', logObject('sub', sub))
   sub.input
     ? console.log('sub.input:', logObject('input', sub.input))
     : console.log('sub.input:', sub.input)

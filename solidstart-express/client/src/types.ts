@@ -7,7 +7,7 @@ export const UserSchema = z.object({
   id: z.coerce.number().min(1),
   name: z.string().min(1).max(100),
   age: z.coerce.number().min(0).optional(),
-  isAdmin: z.coerce.boolean(),
+  isadmin: z.coerce.boolean(),
   isDefault: z.coerce.boolean(),
 })
 

@@ -6,7 +6,7 @@ import { DbEntity } from './index';
 export interface User extends DbEntity {
   name: string;
   age?: number;
-  isAdmin: boolean;
+  isadmin: boolean;
   isDefault: boolean;
 }
 

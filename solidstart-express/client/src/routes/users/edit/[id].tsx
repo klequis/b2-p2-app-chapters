@@ -1,3 +1,4 @@
+//* users/edit/[id].tsx
 import { createEffect, Match, Show, Suspense, Switch } from 'solid-js'
 import {
   createAsync,
@@ -48,7 +49,7 @@ export default function EditUser(props: RouteSectionProps) {
 const user: () => QueryResponse<{
     id: number;
     name: string;
-    isAdmin: boolean;
+    isadmin: boolean;
     isDefault: boolean;
     age?: number | undefined;
 }>
@@ -110,7 +111,7 @@ const user: () => QueryResponse<{
                   type="checkbox"
                   name="isadmin"
                   id="isadmin"
-                  checked={user().data[0].isAdmin}
+                  checked={user().data[0].isadmin}
                 />
               </div>
               <button type="submit">Update User</button>
@@ -199,7 +200,7 @@ return (
                 name="isadmin"
                 type="checkbox"
                 class="form-check-input"
-                checked={user().data[0].isAdmin}
+                checked={user().data[0].isadmin}
                 // disabled
               />
             </div>

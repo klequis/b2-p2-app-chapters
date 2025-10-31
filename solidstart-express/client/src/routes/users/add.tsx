@@ -22,15 +22,20 @@ export default function AddUser() {
   const sub = useSubmission(addUser)
 
   createEffect(() => {
-    logSubmission('AddUser sub', sub)
+
+    // logSubmission('AddUser sub', sub)
     // log("sub.pending", sub.pending);
     // log("sub.result", sub.result); //* string || undefined
+    log('sub.input', sub.input) //* FormData || undefined
+    log('sub.input.length', sub.input?.length)
+    log('sub.input?.entries():', sub.input?.[0].entries()) // URLSearchParms Iterator {}
+    log('sub.input?.entries().toArray():', sub.input?.[0].entries().toArray()) // URLSearchParms Iterator {}
     // log("sub.input", sub.input?.[0].get("name"));
     // log("sub.error", sub.error?.message)
-  });
-  
+  })
+
   // createEffect(() => {
-  //   log('blue', 'AddUser|sub:', 'CREATE EFFECT')  
+  //   log('blue', 'AddUser|sub:', 'CREATE EFFECT')
   //   log('blue', 'sub:', sub.input)
   //   log('blue', 'sub.pending:', sub.pending)
   //   // console.group('<AddUser>')
@@ -57,6 +62,18 @@ export default function AddUser() {
             required
           />
         </div>
+        <div class="mb-3">
+          <label class="form-label" for="age">
+            Age:
+          </label>
+          <input
+            class="form-control-sm"
+            type="number"
+            name="age"
+            id="age"
+            required
+          />
+        </div>
 
         <div class="mb-3">
           <label class="form-check-label" for="isadmin">
@@ -67,7 +84,6 @@ export default function AddUser() {
             type="checkbox"
             name="isadmin"
             id="isadmin"
-            value="true"
           />
         </div>
 
