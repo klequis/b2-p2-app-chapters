@@ -27,3 +27,19 @@
   margin-bottom: 0;
   font-weight: bold;
 }
+
+.section-spacing {
+  margin-bottom: 0.5rem; /* mb-2 */
+}
+
+.section-spacing-last {
+  margin-bottom: 0; /* mb-0 */
+}
+
+.entry-item {
+  margin-bottom: 0.25rem; /* mb-1 */
+}
+
+.warning-text {
+  color: var(--bs-warning);
+}

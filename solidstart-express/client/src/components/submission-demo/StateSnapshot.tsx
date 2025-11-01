@@ -11,6 +11,7 @@ import MarginContainer from './margin-container'
 import MarginContainer2 from './margin-container2'
 import MarginStart2 from './margin-start2'
 import StrongSmallSuccess from './strong-small-success'
+import StateSection from './state-section'
 import styles from './StateSnapshot.module.css'
 
 interface StateSnapshotProps {
@@ -46,8 +47,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
       <h6 class={styles['state-snapshot-header']}>State Snapshot:</h6>
       <div class={styles['state-snapshot-container']}>
         {/* Input State - Restored FormData iteration */}
-        <div class="mb-2">
-          <TextStrongDark>input:</TextStrongDark>
+        <StateSection label="input" className={styles['section-spacing']}>
           <Show
             when={props.input !== undefined}
             fallback={
@@ -87,7 +87,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
                     <Show
                       when={props.input && props.input[0]}
                       fallback={
-                        <div class="text-warning">
+                        <div class={styles['warning-text']}>
                           No entries found during iteration
                         </div>
                       }
@@ -95,14 +95,14 @@ export default function StateSnapshot(props: StateSnapshotProps) {
                       <Show
                         when={entries().length > 0}
                         fallback={
-                          <div class="text-warning">
+                          <div class={styles['warning-text']}>
                             No entries found during iteration
                           </div>
                         }
                       >
                         <For each={entries()}>
                           {(entry) => (
-                            <div class="mb-1">
+                            <div class={styles['entry-item']}>
                               <CodeTextDarkBold>
                                 {entry.key}
                               </CodeTextDarkBold>
@@ -120,11 +120,10 @@ export default function StateSnapshot(props: StateSnapshotProps) {
               </Show>
             </MarginContainer>
           </Show>
-        </div>
+        </StateSection>
 
         {/* Error State */}
-        <div class="mb-2">
-          <TextStrongDark>error:</TextStrongDark>
+        <StateSection label="error" className={styles['section-spacing']}>
           <Show
             when={props.error}
             fallback={
@@ -136,11 +135,10 @@ export default function StateSnapshot(props: StateSnapshotProps) {
               className="ms-2"
             />
           </Show>
-        </div>
+        </StateSection>
 
         {/* Result State */}
-        <div class="mb-0">
-          <TextStrongDark>result:</TextStrongDark>
+        <StateSection label="result" className={styles['section-spacing-last']}>
           <Show
             when={props.result}
             fallback={
@@ -163,7 +161,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
               </Show>
             </MarginStart2>
           </Show>
-        </div>
+        </StateSection>
       </div>
     </div>
   )
