@@ -2,8 +2,6 @@ import { useSubmission } from '@solidjs/router'
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { Alert } from '~/components/Alert'
 import { createEffect, createSignal, Show, Switch, Match, For } from 'solid-js'
-import { StateChangeHistoryCardHeader } from '~/components/submission-demo/state-change-history-card-header'
-import { FormCardHeader } from '~/components/submission-demo/form-card-header'
 import StateSnapshot from '~/components/submission-demo/StateSnapshot'
 
 /**
@@ -220,7 +218,6 @@ export default function NewComponent2() {
       <div class="row">
         <div class="col-lg-8">
           <div class="card">
-            <FormCardHeader />
             <div class="card-body">
               {/* Complete form with all fields */}
               <form action={addUserNoRedirect} method="post">
