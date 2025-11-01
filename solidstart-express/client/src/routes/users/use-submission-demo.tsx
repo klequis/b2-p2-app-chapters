@@ -1,6 +1,5 @@
 import { useSubmission } from '@solidjs/router'
 import { addUserNoRedirect } from '~/client-api/query-action'
-import { Alert } from '~/components/Alert'
 import { createEffect, createSignal, Show, Switch, Match, For } from 'solid-js'
 import StateSnapshot from '~/components/submission-demo/StateSnapshot'
 
