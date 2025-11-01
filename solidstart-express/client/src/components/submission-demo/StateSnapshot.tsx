@@ -1,4 +1,4 @@
-import { Show } from 'solid-js'
+import { Show, For, createEffect, createSignal } from 'solid-js'
 import TextStrongDark from './text-strong-dark'
 import TextDarkBgLight from './text-dark-bg-light'
 import BgSuccessContainer from './bg-success-container'
@@ -11,6 +11,7 @@ import MarginContainer from './margin-container'
 import MarginContainer2 from './margin-container2'
 import MarginStart2 from './margin-start2'
 import StrongSmallSuccess from './strong-small-success'
+import styles from './StateSnapshot.module.css'
 
 interface StateSnapshotProps {
   pending?: boolean
@@ -20,90 +21,104 @@ interface StateSnapshotProps {
 }
 
 export default function StateSnapshot(props: StateSnapshotProps) {
+  const [entries, setEntries] = createSignal<Array<{ key: string; value: string }>>([])
+
+  // Console logging effects
+  createEffect(() => {
+    console.log('🔍 Display iteration - props.input:', props.input)
+    
+    if (props.input && props.input[0]) {
+      console.log('🔍 About to iterate entries...')
+      const tempEntries: Array<{ key: string; value: string }> = []
+      props.input[0].forEach((value: any, key: string) => {
+        console.log(`🔍 Display entry - ${key}: ${value}`)
+        tempEntries.push({ key, value: value.toString() })
+      })
+      console.log('🔍 Final entries array:', tempEntries)
+      setEntries(tempEntries)
+    } else {
+      setEntries([])
+    }
+  })
+
   return (
     <div class="col-md-9">
-      <h6 class="text-dark mb-2">State Snapshot:</h6>
-      <div class="bg-light p-3 rounded border">
+      <h6 class={styles['state-snapshot-header']}>State Snapshot:</h6>
+      <div class={styles['state-snapshot-container']}>
         {/* Input State - Restored FormData iteration */}
         <div class="mb-2">
           <TextStrongDark>input:</TextStrongDark>
           <Show
-            when={props.input === undefined}
+            when={props.input !== undefined}
             fallback={
-              <MarginContainer>
-                {/* OK */}
-                <TextInfoSmall>
-                  Array length: {props.input?.length}, Type:{' '}
-                  {props.input?.[0]?.constructor?.name}
-                </TextInfoSmall>
-                <Show
-                  when={
-                    props.pending === true &&
-                    props.input &&
-                    props.input.length > 0
-                  }
-                  fallback={
-                    <AlertWarning>
-                      <small>
-                        No input data available
-                        <br />
-                        <strong>Debug:</strong> pending={String(props.pending)},
-                        length={props.input?.length || 0}
-                      </small>
-                    </AlertWarning>
-                  }
-                >
-                  <BgSuccessContainer>
-                    <TextInfoSmall marginBottom="2">
-                      <strong>Debug:</strong> pending={String(props.pending)},
-                      length={props.input?.length || 0}
-                    </TextInfoSmall>
-                    <StrongSmallSuccess>Form entries:</StrongSmallSuccess>
-                    <MarginContainer2>
-                      {(() => {
-                        console.log(
-                          '🔍 Display iteration - props.input:',
-                          props.input
-                        )
-
-                        const entries: Array<{ key: string; value: string }> =
-                          []
-                        if (props.input && props.input[0]) {
-                          console.log('🔍 About to iterate entries...')
-                          props.input[0].forEach((value: any, key: string) => {
-                            console.log(`🔍 Display entry - ${key}: ${value}`)
-                            entries.push({ key, value: value.toString() })
-                          })
-                          console.log('🔍 Final entries array:', entries)
-                        }
-
-                        if (entries.length === 0) {
-                          return (
-                            <div class="text-warning">
-                              No entries found during iteration
-                            </div>
-                          )
-                        }
-
-                        return entries.map((entry) => (
-                          <div class="mb-1">
-                            <CodeTextDarkBold>
-                              {entry.key}
-                            </CodeTextDarkBold>
-                            :
-                            <code class="text-dark fw-bold bg-warning bg-opacity-25 px-1 ms-1">
-                              "{entry.value}"
-                            </code>
-                          </div>
-                        ))
-                      })()}
-                    </MarginContainer2>
-                  </BgSuccessContainer>
-                </Show>
-              </MarginContainer>
+              <TextDarkBgLight>undefined</TextDarkBgLight>
             }
           >
-            <TextDarkBgLight>undefined</TextDarkBgLight>
+            <MarginContainer>
+              {/* OK */}
+              <TextInfoSmall>
+                Array length: {props.input?.length}, Type:{' '}
+                {props.input?.[0]?.constructor?.name}
+              </TextInfoSmall>
+              <Show
+                when={
+                  props.pending === true &&
+                  props.input &&
+                  props.input.length > 0
+                }
+                fallback={
+                  <AlertWarning>
+                    <small>
+                      No input data available
+                      <br />
+                      <strong>Debug:</strong> pending={String(props.pending)},
+                      length={props.input?.length || 0}
+                    </small>
+                  </AlertWarning>
+                }
+              >
+                <BgSuccessContainer>
+                  <TextInfoSmall marginBottom="2">
+                    <strong>Debug:</strong> pending={String(props.pending)},
+                    length={props.input?.length || 0}
+                  </TextInfoSmall>
+                  <StrongSmallSuccess>Form entries:</StrongSmallSuccess>
+                  <MarginContainer2>
+                    <Show
+                      when={props.input && props.input[0]}
+                      fallback={
+                        <div class="text-warning">
+                          No entries found during iteration
+                        </div>
+                      }
+                    >
+                      <Show
+                        when={entries().length > 0}
+                        fallback={
+                          <div class="text-warning">
+                            No entries found during iteration
+                          </div>
+                        }
+                      >
+                        <For each={entries()}>
+                          {(entry) => (
+                            <div class="mb-1">
+                              <CodeTextDarkBold>
+                                {entry.key}
+                              </CodeTextDarkBold>
+                              :
+                              <code class={styles['form-entry-value']}>
+                                "{entry.value}"
+                              </code>
+                            </div>
+                          )}
+                        </For>
+                      </Show>
+                    </Show>
+                  </MarginContainer2>
+                </BgSuccessContainer>
+              </Show>
+            </MarginContainer>
           </Show>
         </div>
 
@@ -136,10 +151,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
               <Show when={props.result?.success}>
                 <BgSuccessContainer>
                   <TextStrong color="success">✅ Success</TextStrong>
-                  <pre
-                    class="text-dark small mt-1 mb-0 fw-bold"
-                    style="font-size: 0.75rem;"
-                  >
+                  <pre class={styles['result-data-pre']}>
                     {JSON.stringify(props.result?.data, null, 2)}
                   </pre>
                 </BgSuccessContainer>
