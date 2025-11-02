@@ -3,9 +3,9 @@ import { useSubmission } from '@solidjs/router'
 import { addItem } from '~/client-api/expressData'
 import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { log } from '~/utils'
-import './result.css'
+import './submissions.css'
 
-export default function InputResult() {
+export default function SubInput() {
   const sub = useSubmission(addUserNoRedirect)
   // let inputRef!: HTMLInputElement;
   const [inputData, setInputData] = createSignal()
@@ -31,13 +31,11 @@ export default function InputResult() {
       })
       //* used in formDataToObject()
       console.log('data:', data)
-      //! maybe
-      //   setInputData(data)
     }
   })
   return (
     <div class="result-container">
-      <h2 class="result-title">Input Result</h2>
+      <h2 class="result-title">sub.input</h2>
 
       <form action={addUserNoRedirect} method="post" class="result-form">
         <div class="form-group">

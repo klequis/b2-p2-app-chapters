@@ -1,4 +1,6 @@
-/* Result component styles - Theme-aware */
+/* Submission components styles - Theme-aware 
+   Used by: sub-input.tsx, sub-result.tsx, sub-error.tsx, sub-pending.tsx, sub-url.tsx, sub-clear-retry.tsx
+*/
 .result-container {
   max-width: 800px;
   margin: 0 auto;
