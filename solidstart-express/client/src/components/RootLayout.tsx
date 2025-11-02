@@ -1,11 +1,15 @@
 import { ErrorBoundary, Suspense } from 'solid-js'
 import { Nav } from './Nav'
+import { ThemeToggle } from '../contexts/ThemeContext'
 import type { RouteSectionProps } from '@solidjs/router'
 
 export function RootLayout(props: RouteSectionProps) {
   return (
     <main id="root-layout" class="component root-layout">
-      <div class="filename-lg">root-layout.jsx</div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="filename-lg">root-layout.jsx</div>
+        <ThemeToggle />
+      </div>
       <Nav />
       <Suspense>
         {/* <ErrorBoundary fallback={<div>ErrorBoundary in RootLayout</div>}> */}

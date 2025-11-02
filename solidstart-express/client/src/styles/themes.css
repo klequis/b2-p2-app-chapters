@@ -1,0 +1,99 @@
+/* Bootstrap theme-aware styles */
+
+/* Light theme styles (default) */
+:root {
+  --app-bg-primary: var(--bs-body-bg, #ffffff);
+  --app-text-primary: var(--bs-body-color, #212529);
+  --app-bg-secondary: var(--bs-light, #f8f9fa);
+  --app-text-secondary: var(--bs-secondary, #6c757d);
+  --app-border-color: var(--bs-border-color, #dee2e6);
+}
+
+/* Dark theme styles */
+[data-bs-theme="dark"] {
+  --app-bg-primary: var(--bs-body-bg, #212529);
+  --app-text-primary: var(--bs-body-color, #ffffff);
+  --app-bg-secondary: #2c3135; /* Darker gray for better contrast than #343a40 */
+  --app-text-secondary: var(--bs-secondary, #adb5bd);
+  --app-border-color: #495057;
+}
+
+/* Apply theme variables to body */
+body {
+  background-color: var(--app-bg-primary) !important;
+  color: var(--app-text-primary) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Theme-aware component styles */
+.theme-aware-card {
+  background-color: var(--app-bg-secondary);
+  border: 1px solid var(--app-border-color);
+  color: var(--app-text-primary);
+}
+
+.theme-aware-text {
+  color: var(--app-text-primary);
+}
+
+.theme-aware-muted {
+  color: var(--app-text-secondary);
+}
+
+/* Update existing component styles to be theme-aware */
+.component {
+  background-color: var(--app-bg-primary);
+  color: var(--app-text-primary);
+}
+
+.filename-lg {
+  color: var(--app-text-secondary);
+  border-bottom: 1px solid var(--app-border-color);
+}
+
+/* Code blocks theme support */
+pre, code {
+  background-color: var(--app-bg-secondary) !important;
+  color: var(--app-text-primary) !important;
+  border: 1px solid var(--app-border-color) !important;
+}
+
+/* Form elements theme support */
+.form-control, .form-select {
+  background-color: var(--app-bg-primary) !important;
+  color: var(--app-text-primary) !important;
+  border-color: var(--app-border-color) !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--bs-primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25) !important;
+}
+
+/* Navigation theme support */
+.nav-link {
+  color: var(--app-text-primary) !important;
+}
+
+.nav-link:hover {
+  color: var(--bs-primary) !important;
+}
+
+/* Alert theme support for both themes */
+[data-bs-theme="dark"] .alert-warning {
+  background-color: rgba(255, 193, 7, 0.1);
+  border-color: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
+
+[data-bs-theme="dark"] .alert-success {
+  background-color: rgba(25, 135, 84, 0.1);
+  border-color: rgba(25, 135, 84, 0.2);
+  color: #198754;
+}
+
+[data-bs-theme="dark"] .alert-danger {
+  background-color: rgba(220, 53, 69, 0.1);
+  border-color: rgba(220, 53, 69, 0.2);
+  color: #dc3545;
+}

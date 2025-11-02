@@ -1,31 +1,31 @@
 body {
-  font-family: Gordita, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans',
-    'Helvetica Neue', sans-serif;
+  /* font-family: Gordita, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans',
+    'Helvetica Neue', sans-serif; */
   margin: 4px;
 }
 
-code {
+/* code {
   font-family: 'Ubuntu Mono', 'Courier New', Courier, monospace;
   font-weight: 400;
   background-color: #f8f9fa;
   padding: 0.2rem 0.4rem;
   border-radius: 0.25rem;
   opacity: 80%;
-}
+} */
 
-h1 {
+/* h1 {
   color: #335d92;
   font-size: 2rem;
   font-weight: 100;
   line-height: 1.1;
-}
+} */
 
 .component {
   border-radius: 5px;
   box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
   padding: 15px;
   margin-bottom: 15px;
-  background-color: white;
+  /* background-color: white; */
 }
 
 nav {
@@ -57,58 +57,58 @@ a:hover {
   color: #fff;
 } */
 
-.app {
+/* .app {
   border-radius: 5px;
   box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
   padding: 15px;
   margin: 5px;
   background-color: white;
-}
+} */
 
-.btn-active {
+/* .btn-active {
   background-color: #0d6efd;
   color: #fff;
   font-weight: 600;
   box-shadow: 0 0 10px rgba(1, 1, 1, 0.4);
-}
+} */
 
-.btn-inactive {
+/* .btn-inactive {
   background-color: #fff;
   color: #0d6efd;
   font-weight: normal;
-}
+} */
 
-.filename {
+/* .filename {
   display: flex;
   gap: 10px;
   align-items: baseline;
   font-weight: 1000;
   font-size: 1.1rem;
-}
+} */
 
-div.filename:nth-child(2) {
+/* div.filename:nth-child(2) {
   margin-top: 5px;
-}
+} */
 
-.filename-lg {
+/* .filename-lg {
   padding-bottom: 15px;
   font-size: 1.5rem;
-}
+} */
 
-.component-subtitle {
+/* .component-subtitle {
   margin: 10px 0 20px 0;
   font-weight: 600;
-}
+} */
 
-.root-layout {
+/* .root-layout {
   background-color: #ebebeb;
   color: rgb(83, 83, 83);
-}
+} */
 
-.blue-layout {
+/* .blue-layout {
   background-color: #9fd5fe;
   padding: 15px;
-}
+} */
 
 .purple-layout {
   background-color: #d79ffd;
@@ -120,7 +120,7 @@ div.filename:nth-child(2) {
   padding: 15px;
 }
 
-.id-input {
+/* .id-input {
   max-width: 80px;
   text-align: center;
 }
@@ -143,4 +143,4 @@ div.filename:nth-child(2) {
   display: flex;
   gap: 10px;
   align-items: center;
-}
+} */

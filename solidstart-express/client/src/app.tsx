@@ -2,10 +2,12 @@ import { Router } from '@solidjs/router'
 import { FileRoutes } from '@solidjs/start/router'
 import { RootLayout } from './components/RootLayout'
 import { Link, MetaProvider, Title } from '@solidjs/meta'
+import { ThemeProvider } from './contexts/ThemeContext'
 
 import './app.css'
+import './styles/themes.css'
 //! --- DEV ONLY ---
-import './dev.css'
+// import './dev.css'
 
 export default function App() {
   return (
@@ -17,9 +19,11 @@ export default function App() {
         integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
         crossorigin="anonymous"
       />
-      <Router root={RootLayout}>
-        <FileRoutes />
-      </Router>
+      <ThemeProvider>
+        <Router root={RootLayout}>
+          <FileRoutes />
+        </Router>
+      </ThemeProvider>
     </MetaProvider>
   )
 }
