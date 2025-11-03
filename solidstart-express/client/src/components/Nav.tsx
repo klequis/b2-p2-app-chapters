@@ -12,7 +12,12 @@ export function Nav() {
       <A href="/errors/action-try-throw-catch-rethrow">
         Action Try Throw Catch Rethrow
       </A>
-      {/* <div>
+      <A href="/about">About</A>
+      <A href="/submissions/sub-input">submission.input</A>
+      <A href="/submissions/sub-result">submission.result</A>
+      <A href="/submissions/sub-error">submission.error</A>
+      
+      <div>
         <ul>
           <li>
             <A href="/errors/action-throw">Action Throw</A>
@@ -30,7 +35,7 @@ export function Nav() {
             </A>
           </li>
         </ul>
-      </div> */}
+      </div>
       {/* <div>
         <ul>
           <li>

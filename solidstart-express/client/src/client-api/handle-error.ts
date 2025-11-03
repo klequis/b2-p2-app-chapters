@@ -53,7 +53,7 @@ export const throwQueryTryCatchReturn = query(
       return {
         success: false,
         data: [] as User[],
-        error: `Test error returned from ${fnName}`,
+        error: { message: e.message },
       }
     }
   },
@@ -80,7 +80,7 @@ export const actionTryThrowCatchRethrow = action(
       logFn(modName, fnName)
       log('blue', `throwing error from ${fnName}`)
       //! throw
-      throw new Error(`SORUSE Test error thrown from ${fnName}`)
+      throw new Error(`Test error thrown from ${fnName}`)
     } catch (e) {
       // log('red', 'addUser|error:', e)
       if (e instanceof Error) {

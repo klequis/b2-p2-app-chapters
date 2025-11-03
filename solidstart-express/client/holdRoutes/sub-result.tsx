@@ -42,22 +42,13 @@ export default function SubResult() {
         </div>
         <button class="submit-button">Submit Form</button>
       </form>
-
+      {/* 
       <div id="sub-result" class="data-section">
         <h3 class="section-heading">console.log(sub.result)</h3>
         <pre class="code-output">
           {sub.result ? JSON.stringify(sub.result, null, 2) : 'undefined'}
         </pre>
-      </div>
-      {/* <div>
-        <p><strong>Submission Input Data</strong></p>
-        <pre>{JSON.stringify(inputData(), null, 2) || 'undefined'}</pre>
       </div> */}
-      {/* <div>
-        <p><strong>Submission Result Data</strong></p>
-        <pre>{JSON.stringify(sub.result, null, 2) || 'undefined'}</pre>
-      </div> */}
-      {/*<pre>{JSON.stringify(sub.input, null, 2)}</pre> */}
     </div>
   )
 }

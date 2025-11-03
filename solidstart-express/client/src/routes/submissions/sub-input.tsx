@@ -36,7 +36,6 @@ export default function SubInput() {
   return (
     <div class="result-container">
       <h2 class="result-title">sub.input</h2>
-
       <form action={addUserNoRedirect} method="post" class="result-form">
         <div class="form-group">
           <label for="name" class="form-label">
@@ -67,6 +66,7 @@ export default function SubInput() {
 
       <div id="sub-input" class="data-section">
         <h3 class="section-heading">console.log(sub.input)</h3>
+
         <pre class="code-output">
           {sub.input
             ? `[${sub.input.map((item) => item.constructor.name).join(', ')}]`
@@ -75,9 +75,7 @@ export default function SubInput() {
 
         <h3 class="section-heading">console.log(sub.input.length)</h3>
         <pre class="code-output">
-          {sub.input
-            ? `${sub.input.length}`
-            : 'undefined'}
+          {sub.input ? `${sub.input.length}` : 'undefined'}
         </pre>
 
         <h3 class="section-heading">console.log(sub.input[0])</h3>
@@ -112,20 +110,10 @@ export default function SubInput() {
 
         <h3 class="section-heading">console.log(data)</h3>
         <pre class="code-output">
-          {inputData()
-            ? `${JSON.stringify(inputData(), null, 2)}`
-            : '[]'}
+          {inputData() ? `${JSON.stringify(inputData(), null, 2)}` : '[]'}
         </pre>
+        {/*         */}
       </div>
-      {/* <div>
-        <p><strong>Submission Input Data</strong></p>
-        <pre>{JSON.stringify(inputData(), null, 2) || 'undefined'}</pre>
-      </div> */}
-      {/* <div>
-        <p><strong>Submission Result Data</strong></p>
-        <pre>{JSON.stringify(sub.result, null, 2) || 'undefined'}</pre>
-      </div> */}
-      {/*<pre>{JSON.stringify(sub.input, null, 2)}</pre> */}
     </div>
   )
 }

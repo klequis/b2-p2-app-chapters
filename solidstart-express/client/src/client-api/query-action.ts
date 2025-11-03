@@ -195,15 +195,18 @@ export const addUser = action(
 export const addUserNoRedirect = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
-
-    await wait(2000)
+    // await wait(2000)
     logFn(modName, 'addUserNoRedirect')
     const newUserData = formDataToObject(formData)
     log('blue', 'addUserNoRedirect|formDataToObject:', newUserData)
     const validate = AddUserSchema.safeParse(newUserData)
     console.log('validation:', { newUserData, validate })
     if (!validate.success) {
-      log('red', 'addUserNoRedirect|validation errors:', validate.error.format())
+      log(
+        'red',
+        'addUserNoRedirect|validation errors:',
+        validate.error.format()
+      )
       return {
         success: false,
         data: [],
@@ -222,15 +225,111 @@ export const addUserNoRedirect = action(
         errors: jsonErr,
       }
     }
-    
+
     // Get the created user data from the response
     const createdUser = await res.json()
     log('blue', 'addUserNoRedirect|success:', { createdUser })
-    
+
     return {
       success: true,
       data: createdUser,
       errors: null,
+    }
+  },
+  'addUserNoRedirect'
+)
+
+export const addUserThrowNoRedirect = action(
+  async (formData: FormData): Promise<ActionResponse> => {
+    'use server'
+    // await wait(2000)
+    logFn(modName, 'addUserNoRedirect')
+    log('blue', "I'm gonna throw")
+    throw new Error('Test error from addUserNoRedirect')
+    log('blue', "I threw")
+    const newUserData = formDataToObject(formData)
+    log('blue', 'addUserNoRedirect|formDataToObject:', newUserData)
+    const validate = AddUserSchema.safeParse(newUserData)
+    console.log('validation:', { newUserData, validate })
+    if (!validate.success) {
+      log(
+        'red',
+        'addUserNoRedirect|validation errors:',
+        validate.error.format()
+      )
+      return {
+        success: false,
+        data: [],
+        errors: 'Validation errors',
+      }
+    }
+    const validatedUser = validate.data
+    log('blue', 'newUserData:', { validatedUser })
+    const res = await addItem(`/server/users`, validatedUser)
+    if (!res.ok) {
+      const jsonErr = await res.json()
+      log('red', 'addUserNoRedirect|server error:', jsonErr)
+      return {
+        success: false,
+        data: [],
+        errors: jsonErr,
+      }
+    }
+
+    // Get the created user data from the response
+    const createdUser = await res.json()
+    log('blue', 'addUserNoRedirect|success:', { createdUser })
+
+    return {
+      success: true,
+      data: createdUser,
+      errors: null,
+    }
+  },
+  'addUserNoRedirect'
+)
+
+export const actionThrow = query(
+  //* to test catching errors throw from db.ts
+  async (id?: string): Promise<QueryResponse<User>> => {
+    'use server'
+    const fnName = 'throwQueryTryCatchReturn'
+    logFn(modName, fnName)
+    log('blue', `throwing error from ${fnName}`)
+
+    try {
+      throw new Error(`Test error thrown from ${fnName}`)
+    } catch (e) {
+      log('red', 'getUsers|error:', e)
+      throw e
+    }
+  },
+  'throwQueryTryCatchReturn'
+)
+
+/**
+ * Action that simulates throwing an error from an action.
+ * This is used in the example for submission.error.
+ */
+export const addUserThrow = action(
+  async (formData: FormData): Promise<ActionResponse> => {
+    'use server'
+    throw new Error('Test error thrown from addUserThrow action')
+    try {
+      await wait(2000)
+      logFn(modName, 'addUserNoRedirect')
+      // throw new Error('Test error thrown from addUserThrow action')
+    } catch (e) {
+      log('red', 'addUserThrow|error:', e)
+      if (e instanceof Error) {
+        const err = JSON.stringify({
+          success: false,
+          data: [],
+          errors: e instanceof Error ? e.message : 'Unknown error',
+        })
+        throw new Error(err)
+      }
+      throw new Error('Unknown error: addUserThrow action failed')
     }
   },
   'addUserNoRedirect'
