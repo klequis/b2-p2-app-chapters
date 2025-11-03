@@ -4,18 +4,23 @@ import {
   addUserThrowNoRedirect,
 } from '~/client-api/query-action'
 import { useSubmission } from '@solidjs/router'
-import { createEffect, ErrorBoundary } from 'solid-js'
+import { createEffect, ErrorBoundary, Show } from 'solid-js'
 import './submissions.css'
 import { Alert } from '~/components/Alert'
 
 export default function SubResult() {
   const sub = useSubmission(addUserThrowNoRedirect)
   createEffect(() => {
-    // if (sub.result) {
-      //* sub.result
-      console.log('sub.result:', sub.result)
-      console.log('sub.error:', JSON.stringify(sub.error?.message, null, 2))
-    // }
+    console.log('sub.input.length:', sub.input?.length)
+    console.log('sub:', sub)
+    console.log('sub.input:', sub.input)
+    console.log('sub.input[0]:', sub.input?.[0])
+    console.log('**sub.error:', sub.error)
+    console.log('**sub.retry:', sub.retry)
+    console.log('**sub.retry():', sub.retry())
+    console.log('sub.result:', sub.result)
+    
+    // console.log('sub.error:', JSON.stringify(sub.error?.message, null, 2))
   })
   return (
     <div class="result-container">
@@ -25,12 +30,24 @@ export default function SubResult() {
           <p>{err.message}</p>
         </Alert>
       )}> */}
-        <h2 class="result-title">sub.error</h2>
-        <Alert mode="success">
-          <h2>I got it to work!</h2>
-        </Alert>
-        <h2>And then</h2>
+      <h2 class="result-title">sub.error</h2>
+      <Alert mode="success">
+        <h2>I got it to work!</h2>
+      </Alert>
+      <h2>And then</h2>
 
+      <Show when={sub.error}>
+        {(error) => (
+          <div>
+            <Alert mode="danger">
+              <p>Error: {sub.error.message}</p>
+              <button onClick={() => sub.clear()}>Clear</button>
+              <button onClick={async () => sub.retry()}>Retry</button>
+            </Alert>
+          </div>
+        )}
+      </Show>
+      <Show when={!sub.error}>
         <form action={addUserThrowNoRedirect} method="post" class="result-form">
           <div class="form-group">
             <label for="name" class="form-label">
@@ -58,13 +75,16 @@ export default function SubResult() {
           </div>
           <button class="submit-button">Submit Form</button>
         </form>
+      </Show>
 
-        <div id="sub-result" class="data-section">
-          <h3 class="section-heading">console.log(sub.error)</h3>
-          <pre class="code-output">
-            {sub.error ? JSON.stringify(sub.error?.message, null, 2) : 'undefined'}
-          </pre>
-        </div>
+      <div id="sub-result" class="data-section">
+        <h3 class="section-heading">console.log(sub.error)</h3>
+        <pre class="code-output">
+          {sub.error
+            ? JSON.stringify(sub.error?.message, null, 2)
+            : 'undefined'}
+        </pre>
+      </div>
       {/* </ErrorBoundary> */}
     </div>
   )

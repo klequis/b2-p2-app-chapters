@@ -195,7 +195,7 @@ export const addUser = action(
 export const addUserNoRedirect = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
-    // await wait(2000)
+    await wait(2000)
     logFn(modName, 'addUserNoRedirect')
     const newUserData = formDataToObject(formData)
     log('blue', 'addUserNoRedirect|formDataToObject:', newUserData)

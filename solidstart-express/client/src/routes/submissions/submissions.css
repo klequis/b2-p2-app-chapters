@@ -99,6 +99,20 @@
   overflow-x: auto;
   font-size: 0.875rem;
   color: var(--app-text-primary);
+  transition: all 0.3s ease;
+}
+
+.code-output.value-changed {
+  background: #fff3cd;
+  border-color: #ffc107;
+  transform: scale(1.02);
+  box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+}
+
+[data-bs-theme="dark"] .code-output.value-changed {
+  background: #332701;
+  border-color: #664d03;
+  box-shadow: 0 4px 8px rgba(255, 193, 7, 0.2);
 }
 
 /* 
