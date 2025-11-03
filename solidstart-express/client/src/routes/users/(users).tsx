@@ -9,10 +9,10 @@ import { createEffect, For, Show, Match, Switch, Suspense } from 'solid-js'
 import type { User } from '~/types'
 import { getUsers, deleteUser } from '~/client-api/query-action'
 import { log, logFn } from '~/utils'
-// import Fatal from '~/components/Fatal'
-import { DisplayUser } from '~/components/DisplayUser'
-import { Alert } from '~/components/Alert'
-import { logSubmission } from '~/utils/logSubmission'
+// import Fatal from '~/components/fatal'
+import { DisplayUser } from '~/components/display-user'
+import { Alert } from '~/components/alert'
+import { logSubmission } from '~/utils/log-submission'
 
 export const route = {
   preload() {

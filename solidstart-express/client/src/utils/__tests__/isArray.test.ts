@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { assertIsArray } from '../isArray'
+import { assertIsArray } from '../is-array'
 
 describe('isArray utility', () => {
   beforeEach(() => {

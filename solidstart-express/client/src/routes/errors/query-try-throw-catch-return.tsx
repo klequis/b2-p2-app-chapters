@@ -11,7 +11,8 @@ import {
 } from 'solid-js'
 import { throwQueryTryCatchReturn } from '~/client-api/handle-error'
 import { log, logFn } from '~/utils'
-import { DisplayUser } from '~/components/DisplayUser'
+import { DisplayUser } from '~/components/display-user'
+import { Alert } from '~/components/alert'
 import { User } from '~/types'
 
 export default function QueryTryThrowCatchReturn() {
@@ -29,12 +30,12 @@ export default function QueryTryThrowCatchReturn() {
       >
         <ErrorBoundary
           fallback={(err) => (
-            <Alert msg={`ErrorBoundary: in ${this.name}`} />
+            <Alert>ErrorBoundary: Error occurred</Alert>
           )}
         >
           <Show when={users().error}>
-            
-              <p>{users().error}</p>
+            <div>
+              <p>{users().error?.message}</p>
             </div>
           </Show>
           <Switch

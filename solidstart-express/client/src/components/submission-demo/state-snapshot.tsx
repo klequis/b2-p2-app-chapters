@@ -12,7 +12,7 @@ import MarginContainer2 from './margin-container2'
 import MarginStart2 from './margin-start2'
 import StrongSmallSuccess from './strong-small-success'
 import StateSection from './state-section'
-import styles from './StateSnapshot.module.css'
+import styles from './state-snapshot.module.css'
 
 interface StateSnapshotProps {
   pending?: boolean

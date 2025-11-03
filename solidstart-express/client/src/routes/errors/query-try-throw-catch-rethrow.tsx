@@ -10,9 +10,9 @@ import {
 } from 'solid-js'
 import { throwQueryTryCatchRethrow } from '~/client-api/handle-error'
 import { log, logFn } from '~/utils'
-import { DisplayUser } from '~/components/DisplayUser'
+import { DisplayUser } from '~/components/display-user'
 import { User } from '~/types'
-import { Alert } from "~/components/Alert";
+import { Alert } from "~/components/alert";
 
 
 export default function QueryTryThrowCatchRethrow() {

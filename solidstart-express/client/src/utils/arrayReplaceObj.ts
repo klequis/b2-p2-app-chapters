@@ -1,4 +1,4 @@
-import { arrayInsertObj } from './arrayInsertObj'
+import { arrayInsertObj } from './array-insert-obj'
 
 export function arrayReplaceObj<T extends { id: number }>(
   newItem: T,

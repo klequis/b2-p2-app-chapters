@@ -1,7 +1,7 @@
 import { action, query, json, redirect } from '@solidjs/router'
 import type { User, Car, QueryResponse, ActionResponse } from '~/types'
 //* Note: getItems is plural and the others are singular
-import { getItems, updateItem, addItem, deleteItem } from './expressData'
+import { getItems, updateItem, addItem, deleteItem } from './express-data'
 import {
   AddUserSchema,
   UpdateUserSchema,
@@ -10,7 +10,7 @@ import {
   UpdateCarSchema,
   DeleteCarSchema,
 } from './schemas'
-import { assertIsArray } from '~/utils/isArray'
+import { assertIsArray } from '~/utils/is-array'
 import { wait } from '~/routes/wait'
 import { logFn, log, logResponse } from '~/utils'
 
@@ -60,7 +60,7 @@ export const addCar = action(
     const validate = AddCarSchema.safeParse(newCarData)
     console.log('validation:', { newCarData, validate })
     if (!validate.success) {
-      log('red', 'addCar|validation errors:', validate.error.format())
+      log('red', 'addUser|validation errors:', validate.error?.format())
       return {
         success: false,
         data: [],
@@ -82,7 +82,7 @@ export const updateCar = action(
     const data = formDataToObject(formData)
     const validate = UpdateCarSchema.safeParse(data)
     if (!validate.success) {
-      log('red', 'updateCar|validation errors:', validate.error.format())
+      log('red', 'updateCar|validation errors:', validate.error?.format())
       return {
         success: false,
         data: [],
@@ -100,7 +100,7 @@ export const deleteCar = action(async (id: number): Promise<ActionResponse> => {
   'use server'
   const validate = DeleteCarSchema.safeParse({ id })
   if (!validate.success) {
-    log('red', 'deleteCar|validation errors:', validate.error.format())
+    log('red', 'deleteCar|validation errors:', validate.error?.format())
     return {
       success: false,
       data: [],
@@ -255,7 +255,7 @@ export const addUserThrowNoRedirect = action(
       log(
         'red',
         'addUserNoRedirect|validation errors:',
-        validate.error.format()
+        validate.error?.format()
       )
       return {
         success: false,
@@ -319,17 +319,15 @@ export const addUserThrow = action(
       await wait(2000)
       logFn(modName, 'addUserNoRedirect')
       // throw new Error('Test error thrown from addUserThrow action')
-    } catch (e) {
+    } catch (e: unknown) {
       log('red', 'addUserThrow|error:', e)
-      if (e instanceof Error) {
-        const err = JSON.stringify({
-          success: false,
-          data: [],
-          errors: e instanceof Error ? e.message : 'Unknown error',
-        })
-        throw new Error(err)
-      }
-      throw new Error('Unknown error: addUserThrow action failed')
+      const errorMessage = e instanceof Error ? (e as Error).message : 'Unknown error'
+      const err = JSON.stringify({
+        success: false,
+        data: [],
+        errors: errorMessage,
+      })
+      throw new Error(err)
     }
   },
   'addUserNoRedirect'

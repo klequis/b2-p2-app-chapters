@@ -1,11 +1,11 @@
 import { useSubmission } from '@solidjs/router'
 import { addUser } from '~/client-api/query-action'
-import { Alert } from '~/components/Alert'
+import { Alert } from '~/components/alert'
 import { createEffect } from 'solid-js'
 // import { log } from '~/utils'
-import { logSubmission } from '~/utils/logSubmission'
-import { logSubmissionProxy } from '~/utils/logSubmissionProxy'
-import { logSubmissionInput } from '~/utils/logSubmissionInput'
+import { logSubmission } from '~/utils/log-submission'
+import { logSubmissionProxy } from '~/utils/log-submission-proxy'
+import { logSubmissionInput } from '~/utils/log-submission-input'
 
 /*
   //* userSubmission props

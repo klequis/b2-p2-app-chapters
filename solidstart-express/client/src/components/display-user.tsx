@@ -1,6 +1,6 @@
 import type { User } from '~/types'
 import { A } from '@solidjs/router'
-import { DeleteUser } from '~/components/DeleteUser'
+import { DeleteUser } from '~/components/delete-user'
 // import { logFn, log } from '~/utils'
 
 export function DisplayUser(props: { user: User }) {

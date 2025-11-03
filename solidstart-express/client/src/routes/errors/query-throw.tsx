@@ -10,10 +10,10 @@ import {
 } from 'solid-js'
 import { throwQuery } from '~/client-api/handle-error'
 import { log, logFn } from '~/utils'
-// import Fatal from '~/components/Fatal'
-import { DisplayUser } from '~/components/DisplayUser'
+// import Fatal from '~/components/fatal'
+import { DisplayUser } from '~/components/display-user'
 import { User } from '~/types'
-import { Alert } from "~/components/Alert";
+import { Alert } from "~/components/alert";
 
 //* Result
 

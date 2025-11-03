@@ -19,7 +19,7 @@ vi.mock('@solidjs/router', () => ({
   redirect: vi.fn(),
 }))
 
-vi.mock('../expressData', () => ({
+vi.mock('../express-data', () => ({
   getItems: vi.fn(),
   updateItem: vi.fn(),
   addItem: vi.fn(),
@@ -62,7 +62,7 @@ vi.mock('~/utils', () => ({
 }))
 
 // Import mocks
-import { getItems, updateItem, addItem, deleteItem } from '../expressData'
+import { getItems, updateItem, addItem, deleteItem } from '../express-data'
 import {
   AddUserSchema,
   UpdateUserSchema,
@@ -71,7 +71,7 @@ import {
   UpdateCarSchema,
   DeleteCarSchema,
 } from '../schemas'
-import { assertIsArray } from '~/utils/isArray'
+import { assertIsArray } from '~/utils/is-array'
 import { wait } from '~/routes/wait'
 import { redirect } from '@solidjs/router'
 

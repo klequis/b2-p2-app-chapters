@@ -4,9 +4,9 @@ import { createEffect, For, Match, Show, Switch, Suspense } from 'solid-js'
 import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
 import { log, logFn } from '~/utils'
-// import Fatal from '~/components/Fatal'
-import { DisplayUser } from '~/components/DisplayUser'
-import { Alert } from '~/components/Alert'
+// import Fatal from '~/components/fatal'
+import { DisplayUser } from '~/components/display-user'
+import { Alert } from '~/components/alert'
 
 export const route = {
   preload() {
@@ -70,7 +70,7 @@ export default function Users() {
         <Match when={!users().success}>
           <Alert>
             <h2>`users.success === false`</h2>
-            <p>{users().error}</p>
+            <p>{users().error?.message || 'Unknown error occurred'}</p>
           </Alert>
         </Match>
         <Match when={users().data.length === 0}>

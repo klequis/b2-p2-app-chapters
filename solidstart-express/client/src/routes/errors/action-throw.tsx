@@ -1,5 +1,5 @@
 import { throwActon } from "~/client-api/handle-error";
-import { Alert } from "~/components/Alert";
+import { Alert } from "~/components/alert";
 
 
 //* Result

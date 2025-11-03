@@ -1,6 +1,6 @@
 import type { Car } from '~/types'
 import { A } from '@solidjs/router'
-// import { DeleteCar } from './DeleteCar'
+// import { DeleteCar } from './delete-car'
 // import { logFn, log } from '~/utils'
 
 

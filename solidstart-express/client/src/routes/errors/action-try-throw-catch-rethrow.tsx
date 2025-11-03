@@ -2,8 +2,8 @@ import { createEffect, ErrorBoundary, Show, Suspense } from 'solid-js'
 import { useSubmission } from '@solidjs/router'
 import { actionTryThrowCatchRethrow } from '~/client-api/handle-error'
 
-// import { logSubmission } from '~/utils/logSubmission'
-import { Alert } from '~/components/Alert'
+// import { logSubmission } from '~/utils/log-submission'
+import { Alert } from '~/components/alert'
 
 //* Result
 //* Error in terminal
@@ -16,7 +16,7 @@ export default function ActionTryThrowCatchRethrow() {
   })
 
   return (
-    <ErrorBoundary>
+    <ErrorBoundary fallback={(err) => <Alert>Error occurred in component</Alert>}>
       <Suspense
         fallback={<h2 style="background-color: red ">Getting Contact</h2>}
       >

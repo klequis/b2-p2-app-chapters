@@ -53,7 +53,7 @@ export const throwQueryTryCatchReturn = query(
       return {
         success: false,
         data: [] as User[],
-        error: { message: e.message },
+        error: { message: e instanceof Error ? e.message : 'Unknown error' },
       }
     }
   },

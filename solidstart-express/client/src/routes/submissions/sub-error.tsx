@@ -6,7 +6,7 @@ import {
 import { useSubmission } from '@solidjs/router'
 import { createEffect, ErrorBoundary, Show } from 'solid-js'
 import './submissions.css'
-import { Alert } from '~/components/Alert'
+import { Alert } from '~/components/alert'
 
 export default function SubResult() {
   const sub = useSubmission(addUserThrowNoRedirect)

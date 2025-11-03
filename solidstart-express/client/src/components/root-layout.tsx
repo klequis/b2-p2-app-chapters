@@ -1,6 +1,6 @@
 import { ErrorBoundary, Suspense } from 'solid-js'
-import { Nav } from './Nav'
-import { ThemeToggle } from '../contexts/ThemeContext'
+import { Nav } from './nav'
+import { ThemeToggle } from '../contexts/theme-context'
 import type { RouteSectionProps } from '@solidjs/router'
 
 export function RootLayout(props: RouteSectionProps) {

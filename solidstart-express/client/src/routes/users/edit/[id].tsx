@@ -10,7 +10,7 @@ import {
 import type { User } from '~/types'
 import { getUsers, updateUser } from '~/client-api/query-action'
 import { logFn, log } from '~/utils'
-import { Alert } from '~/components/Alert'
+import { Alert } from '~/components/alert'
 
 export const route = {
   preload({ params }) {

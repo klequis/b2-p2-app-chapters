@@ -1,7 +1,7 @@
 import { useSubmission } from '@solidjs/router'
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { createEffect, createSignal, Show, Switch, Match, For } from 'solid-js'
-import StateSnapshot from '~/components/submission-demo/StateSnapshot'
+import StateSnapshot from '~/components/submission-demo/state-snapshot'
 
 /**
  * Advanced demonstration of useSubmission(addUserNoRedirect) with interactive features

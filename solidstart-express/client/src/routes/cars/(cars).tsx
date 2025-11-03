@@ -8,9 +8,9 @@ import { createEffect, For, Match, Switch, Suspense } from 'solid-js'
 import type { Car } from '~/types'
 import { getCars } from '~/client-api/query-action'
 import { log, logFn } from '~/utils'
-// import Fatal from '~/components/Fatal'
-import { DisplayCar } from '../../components/DisplayCar'
-import { Alert } from '~/components/Alert'
+// import Fatal from '~/components/fatal'
+import { DisplayCar } from '../../components/display-car'
+import { Alert } from '~/components/alert'
 
 export const route = {
   preload() {

@@ -1,6 +1,6 @@
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { useSubmission } from '@solidjs/router'
-import { addItem } from '~/client-api/expressData'
+import { addItem } from '~/client-api/express-data'
 import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { log } from '~/utils'
 import './submissions.css'

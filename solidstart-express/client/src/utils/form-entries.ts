@@ -7,8 +7,9 @@ function toObject(formData: FormData): Record<string, FormDataEntryValue> {
   return formObject
 }
 
-
-const formObject = Object.fromEntries(formData.entries())
+export function formEntries(formData: FormData): Record<string, FormDataEntryValue> {
+  return Object.fromEntries(formData.entries())
+}
 
 // function toTypedObject(formData: FormData) {
 //   const formObject = {}

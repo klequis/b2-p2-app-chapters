@@ -5,7 +5,7 @@
 // import type { User } from '~/types'
 // import { AddUser } from '~/components/AddUser'
 // import { log } from '~/utils/log'
-// import Fatal from '~/components/Fatal'
+// import Fatal from '~/components/fatal'
 
 // function SingleUser(props: { user: User }) {
 //   return (
