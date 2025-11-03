@@ -115,6 +115,12 @@
   box-shadow: 0 4px 8px rgba(255, 193, 7, 0.2);
 }
 
+.url-wrap {
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
 /* 
 NOTE TO SELF: Always ensure sufficient contrast between text and background colors.
 - Light backgrounds (#f8f9fa, #ffffff) need dark text (#212529) for readability
