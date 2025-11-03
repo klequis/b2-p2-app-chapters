@@ -1,6 +1,6 @@
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { useSubmission } from '@solidjs/router'
-import { createEffect, createSignal, onMount } from 'solid-js'
+import { createEffect, createSignal, onMount, For } from 'solid-js'
 import { getTime } from '~/utils'
 import './submissions.css'
 
@@ -104,18 +104,20 @@ export default function SubPending() {
       </form>
 
       <div id="sub-pending" class="data-section">
-        <h3 class="section-heading">console.log(sub.pending) - History</h3>
-        <pre class="code-output">
-          {pendingHistory().map((entry) => 
-            entry.isHeader 
-              ? entry.headerText
-              : `${entry.timestamp} sub.pending: ${String(entry.value)}`
-          ).join('\n')}
-        </pre>
-        
         <h3 class="section-heading">Current Value</h3>
         <pre class={`code-output ${currentValueChanged() ? 'value-changed' : ''}`}>
           {String(sub.pending)}
+        </pre>
+        
+        <h3 class="section-heading">console.log(sub.pending) - History</h3>
+        <pre class="code-output">
+          <For each={pendingHistory()}>
+            {(entry) => 
+              entry.isHeader 
+                ? entry.headerText + '\n'
+                : `${entry.timestamp} sub.pending: ${String(entry.value)}\n`
+            }
+          </For>
         </pre>
       </div>
     </div>
