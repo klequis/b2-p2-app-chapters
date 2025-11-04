@@ -13,6 +13,7 @@ import { logFn, log } from '~/utils'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 
 export const route = {
   preload({ params }) {
@@ -117,7 +118,7 @@ const user: () => QueryResponse<{
                   checked={user().data[0].isadmin}
                 />
               </div>
-              <button type="submit" class="btn btn-primary">Update User</button>
+              <Button type="submit" variant="primary">Update User</Button>
             </form>
           </Match>
         </Switch>
@@ -208,12 +209,12 @@ return (
             </div>
           </div>
           <div class="d-flex justify-content-end gap-2 mt-3">
-            <button type="button" class="btn btn-secondary">
+                        <Button type="button" variant="secondary">
               Cancel
-            </button>
-            <button type="submit" class="btn btn-primary">
-              Save
-            </button>
+            </Button>
+            <Button type="submit" variant="primary">
+              Update User
+            </Button>
           </div>
         </form>
       </Show>

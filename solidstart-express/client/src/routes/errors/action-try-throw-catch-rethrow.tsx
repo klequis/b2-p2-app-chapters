@@ -6,6 +6,7 @@ import { actionTryThrowCatchRethrow } from '~/client-api/handle-error'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 
 //* Result
 //* Error in terminal
@@ -37,7 +38,7 @@ export default function ActionTryThrowCatchRethrow() {
             <label for="isadmin">Is admin</label>
             <input type="checkbox" name="isadmin" id="isadmin" value="true" />
 
-            <button type="submit" class="btn btn-primary">Add User (Try-Catch-Rethrow)</button>
+            <Button type="submit" variant="primary">Add User (Try-Catch-Rethrow)</Button>
           </form>
           <Show when={sub.error}>
             <div class="bg-red">

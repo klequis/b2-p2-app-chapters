@@ -9,6 +9,7 @@ import './submissions.css'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 
 export default function SubResult() {
   const sub = useSubmission(addUserThrowNoRedirect)
@@ -45,8 +46,8 @@ export default function SubResult() {
           <div>
             <Alert mode="danger">
               <p>Error: {sub.error.message}</p>
-              <button class="btn btn-secondary me-2" onClick={() => sub.clear()}>Clear</button>
-              <button class="btn btn-warning" onClick={async () => sub.retry()}>Retry</button>
+              <Button variant="secondary" class="me-2" onClick={() => sub.clear()}>Clear</Button>
+              <Button variant="warning" onClick={async () => sub.retry()}>Retry</Button>
             </Alert>
           </div>
         )}
@@ -77,7 +78,7 @@ export default function SubResult() {
               class="form-input"
             />
           </div>
-          <button class="btn btn-primary">Submit Form</button>
+          <Button variant="primary">Submit Form</Button>
         </form>
       </Show>
 

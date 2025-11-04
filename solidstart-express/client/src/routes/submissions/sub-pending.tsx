@@ -4,6 +4,7 @@ import { createEffect, createSignal, onMount, For } from 'solid-js'
 import { getTime } from '~/utils'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 import './submissions.css'
 
 type PendingHistoryEntry = {
@@ -104,7 +105,7 @@ export default function SubPending() {
             class="form-input"
           />
         </div>
-        <button class="btn btn-primary">Submit Form</button>
+        <Button variant="primary">Submit Form</Button>
       </form>
 
       <div id="sub-pending" class="data-section debug-section">

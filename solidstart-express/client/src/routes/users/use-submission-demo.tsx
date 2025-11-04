@@ -4,6 +4,7 @@ import { createEffect, createSignal, Show, Switch, Match, For } from 'solid-js'
 import StateSnapshot from '~/components/submission-demo/state-snapshot'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 
 /**
  * Advanced demonstration of useSubmission(addUserNoRedirect) with interactive features
@@ -203,13 +204,14 @@ export default function NewComponent2() {
 
             <div class="d-flex gap-2">
               <Show when={typeof sub.clear === 'function'}>
-                <button
-                  class="btn btn-sm btn-outline-secondary"
+                <Button
+                  variant="outline-secondary"
+                  size="sm"
                   onClick={clearHistory}
                   disabled={sub.pending}
                 >
                   Clear All
-                </button>
+                </Button>
               </Show>
             </div>
           </div>
@@ -298,25 +300,25 @@ export default function NewComponent2() {
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                   <Switch>
                     <Match when={sub.pending}>
-                      <button type="button" class="btn btn-warning" disabled>
+                      <Button type="button" variant="warning" disabled>
                         <span class="spinner-border spinner-border-sm me-2" role="status"></span>
                         Submitting...
-                      </button>
+                      </Button>
                     </Match>
                     <Match when={sub.error}>
-                      <button type="submit" class="btn btn-danger">
+                      <Button type="submit" variant="danger">
                         Try Again
-                      </button>
+                      </Button>
                     </Match>
                     <Match when={sub.result}>
-                      <button type="submit" class="btn btn-success">
+                      <Button type="submit" variant="success">
                         Add Another User
-                      </button>
+                      </Button>
                     </Match>
-                    <Match when={!sub.pending && !sub.error && !sub.result}>
-                      <button type="submit" class="btn btn-primary">
+                    <Match when={true}>
+                      <Button type="submit" variant="primary">
                         Add User
-                      </button>
+                      </Button>
                     </Match>
                   </Switch>
                 </div>
@@ -377,23 +379,25 @@ export default function NewComponent2() {
               {/* Action buttons */}
               <div class="d-grid gap-2">
                 <Show when={typeof sub.clear === 'function'}>
-                  <button 
-                    class="btn btn-sm btn-outline-secondary"
+                  <Button 
+                    variant="outline-secondary"
+                    size="sm"
                     onClick={() => sub.clear()}
                     disabled={sub.pending}
                   >
                     Clear State
-                  </button>
+                  </Button>
                 </Show>
                 
                 <Show when={typeof sub.retry === 'function' && sub.error}>
-                  <button 
-                    class="btn btn-sm btn-outline-warning"
+                  <Button 
+                    variant="outline-warning"
+                    size="sm"
                     onClick={() => sub.retry()}
                     disabled={sub.pending}
                   >
                     Retry Last Submission
-                  </button>
+                  </Button>
                 </Show>
               </div>
             </div>
@@ -408,13 +412,14 @@ export default function NewComponent2() {
           <div class="d-flex align-items-center gap-3">
             <small class="text-light">{submissionHistory().length} state transitions</small>
             <Show when={submissionHistory().length > 0}>
-              <button 
-                class="btn btn-sm btn-outline-light"
+              <Button 
+                variant="outline-light"
+                size="sm"
                 onClick={clearHistory}
                 title="Clear all submission history"
               >
                 Clear History
-              </button>
+              </Button>
             </Show>
           </div>
         </div>
@@ -443,8 +448,9 @@ export default function NewComponent2() {
                   <div class="submission-group mb-5">
                     {/* Clickable Submission Header */}
                     <div class="submission-header bg-primary bg-opacity-10 p-3 rounded-top border">
-                      <button
-                        class="btn btn-link text-decoration-none p-0 d-flex justify-content-between align-items-center w-100 text-start"
+                      <Button
+                        variant="link"
+                        class="text-decoration-none p-0 d-flex justify-content-between align-items-center w-100 text-start"
                         type="button"
                         onClick={() => toggleSubmission(submission.submissionNumber)}
                       >
@@ -470,7 +476,7 @@ export default function NewComponent2() {
                             {isSubmissionCollapsed(submission.submissionNumber) ? '►' : '▼'}
                           </span>
                         </div>
-                      </button>
+                      </Button>
                     </div>
 
                     {/* Conditionally show transitions */}

@@ -1,7 +1,9 @@
 import { deleteUser } from '~/client-api/query-action'
 import { log } from '~/utils'
+import { deleteCar } from '~/client-api/query-action'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 
 //! just say we already have one and go to delete-user.tsx
 
@@ -12,10 +14,10 @@ export function DotWith(props: { id: number }) {
   return (
     <Component>
       <Filename text="actions/dot-with.tsx" small />
-      <form action={deleteUser.with(props.id)} method="post">
-        <button type="submit" class="btn btn-primary btn-sm">
-          Delete
-        </button>
+            <form action={deleteCar.with(1)} method="post">
+        <Button type="submit" variant="primary" size="sm">
+          Delete Car 1
+        </Button>
       </form>
     </Component>
   )

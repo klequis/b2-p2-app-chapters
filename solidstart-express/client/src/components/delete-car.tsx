@@ -1,4 +1,5 @@
-import { deleteCar } from "~/client-api/query-action"
+import { deleteCar } from '~/client-api/query-action'
+import Button from './button'
 import { log } from "~/utils"
 import { createEffect } from "solid-js"
 
@@ -8,9 +9,9 @@ export function DeleteCar(props: {id: number}) {
   })
   return (
     <form action={deleteCar.with(props.id)} method="post">
-      <button type="submit" class="btn btn-primary btn-sm">
+      <Button type="submit" variant="primary" size="sm">
         Delete
-      </button>
+      </Button>
     </form>
   )
 }

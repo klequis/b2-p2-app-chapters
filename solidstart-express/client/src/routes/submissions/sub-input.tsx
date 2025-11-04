@@ -5,6 +5,7 @@ import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { log } from '~/utils'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 import './submissions.css'
 
 export default function SubInput() {
@@ -65,7 +66,7 @@ export default function SubInput() {
             class="form-input"
           />
         </div>
-        <button class="btn btn-primary">Submit Form</button>
+        <Button variant="primary">Submit Form</Button>
       </form>
 
       <div id="sub-input" class="data-section debug-section">

@@ -1,6 +1,7 @@
 import { addUserNoRedirect } from "~/client-api/query-action"
 import { Component } from "~/components/component"
 import { Filename } from "~/components/filename"
+import Button from "~/components/button"
 
 
 
@@ -42,7 +43,7 @@ export default function WithJs() {
             class="form-input"
           />
         </div>
-        <button type="submit" class="btn btn-primary">Submit Form</button>
+        <Button type="submit" variant="primary">Submit Form</Button>
       </form>
     </Component>
   )

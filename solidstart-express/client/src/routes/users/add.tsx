@@ -8,6 +8,7 @@ import { logSubmissionProxy } from '~/utils/log-submission-proxy'
 import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 
 /*
   //* userSubmission props
@@ -82,7 +83,7 @@ export default function AddUser() {
           />
         </div>
 
-        <button type="submit" class="btn btn-primary">Add User</button>
+        <Button type="submit" variant="primary">Add User</Button>
       </form>
     </Component>
   )

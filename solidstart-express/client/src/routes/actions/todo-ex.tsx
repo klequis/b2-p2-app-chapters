@@ -1,6 +1,10 @@
 import { addUserNoRedirect } from "~/client-api/query-action";
-import { Component } from "~/components/component";
-import { Filename } from "~/components/filename";
+import { Show, For, Suspense, createResource } from 'solid-js'
+import { A, createAsync, useLocation, useSubmission } from '@solidjs/router'
+import type { Todo } from '~/types'
+import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 
 export default function TodoEx() {
   let nameInputRef!: HTMLInputElement;
@@ -60,10 +64,9 @@ export default function TodoEx() {
               ref={ageInputRef}
             />
           </div>
-
-          <button type="submit" class="btn btn-primary">
-            Add User
-          </button>
+          <Button type="submit" variant="primary">
+            Add Todo
+          </Button>
         </form>
       </header>
     </section>

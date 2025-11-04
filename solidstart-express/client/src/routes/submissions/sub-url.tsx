@@ -3,6 +3,7 @@ import { useSubmission } from '@solidjs/router'
 import { createEffect } from 'solid-js'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import Button from '~/components/button'
 import './submissions.css'
 
 export default function SubUrl() {
@@ -47,7 +48,7 @@ export default function SubUrl() {
             class="form-input"
           />
         </div>
-        <button class="btn btn-primary">Submit Form</button>
+        <Button variant="primary">Submit Form</Button>
       </form>
 
       <div id="sub-url" class="data-section debug-section">

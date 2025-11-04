@@ -1,5 +1,6 @@
 import { createContext, createSignal, useContext, onMount, ParentComponent } from 'solid-js'
 import { themeConfig, getInitialTheme, saveTheme, applyTheme } from '~/config/theme'
+import Button from '~/components/button'
 
 type Theme = 'light' | 'dark'
 
@@ -64,13 +65,13 @@ export const ThemeToggle = () => {
   }
 
   return (
-    <button
+    <Button
       onClick={toggleTheme}
-      class="btn btn-outline-secondary"
+      variant="outline-secondary"
       title={`Switch to ${theme() === 'light' ? 'dark' : 'light'} mode`}
       aria-label={`Switch to ${theme() === 'light' ? 'dark' : 'light'} mode`}
     >
       {theme() === 'light' ? '🌙' : '☀️'}
-    </button>
+    </Button>
   )
 }
