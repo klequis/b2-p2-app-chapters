@@ -1,5 +1,6 @@
 import { throwActon } from "~/client-api/handle-error";
 import { Alert } from "~/components/alert";
+import { Component } from "~/components/component";
 
 
 //* Result
@@ -7,7 +8,7 @@ import { Alert } from "~/components/alert";
 
 export default function ActionThrow() {
   return (
-    <>
+    <Component>
       <h1>action&gt;throw</h1>
       <form class="bg-red" action={throwActon} method={'post'}>
         <label for="name">Name:</label>
@@ -18,6 +19,6 @@ export default function ActionThrow() {
 
         <button type="submit">Add User</button>
       </form>
-    </>
+    </Component>
   )
 }

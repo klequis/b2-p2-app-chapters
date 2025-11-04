@@ -13,6 +13,7 @@ import { log, logFn } from '~/utils'
 import { DisplayUser } from '~/components/display-user'
 import { User } from '~/types'
 import { Alert } from "~/components/alert";
+import { Component } from "~/components/component";
 
 
 export default function QueryTryThrowCatchRethrow() {
@@ -21,7 +22,7 @@ export default function QueryTryThrowCatchRethrow() {
   })
 
   return (
-    <>
+    <Component>
       <h1>query&gt;try&gt;throw&gt;catch&gt;rethrow</h1>
       <p>
         This route tests throwing an error, catching it, and rethrowing it from
@@ -59,6 +60,6 @@ export default function QueryTryThrowCatchRethrow() {
           </Switch>
         </ErrorBoundary>
       </Suspense>
-    </>
+    </Component>
   )
 }

@@ -6,6 +6,7 @@ import { createEffect } from 'solid-js'
 import { logSubmission } from '~/utils/log-submission'
 import { logSubmissionProxy } from '~/utils/log-submission-proxy'
 import { logSubmissionInput } from '~/utils/log-submission-input'
+import { Component } from '~/components/component'
 
 /*
   //* userSubmission props
@@ -38,7 +39,7 @@ export default function AddUser() {
     }
   })
   return (
-    <>
+    <Component>
       <h2>Add User</h2>
       <Alert />
       <form action={addUser} method={'post'}>
@@ -81,6 +82,6 @@ export default function AddUser() {
 
         <button type="submit">Add User</button>
       </form>
-    </>
+    </Component>
   )
 }

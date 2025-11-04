@@ -1,6 +1,15 @@
 .component {
   border-radius: 5px;
   box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
-  padding: 15px;
-  margin-bottom: 15px;
+  padding: 0.25rem;
+  margin: 0.5rem;
+  background-color: var(--app-bg-primary, #ffffff);
+  color: var(--app-text-primary, #212529);
+  border: 1px solid var(--app-border-color, #dee2e6);
+}
+
+/* Dark mode specific adjustments */
+[data-bs-theme="dark"] .component {
+  border-color: #1a1d20;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
 }

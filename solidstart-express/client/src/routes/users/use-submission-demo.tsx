@@ -2,6 +2,7 @@ import { useSubmission } from '@solidjs/router'
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { createEffect, createSignal, Show, Switch, Match, For } from 'solid-js'
 import StateSnapshot from '~/components/submission-demo/state-snapshot'
+import { Component } from '~/components/component'
 
 /**
  * Advanced demonstration of useSubmission(addUserNoRedirect) with interactive features
@@ -160,7 +161,7 @@ export default function NewComponent2() {
   }
 
   return (
-    <div class="container mt-4">
+    <Component>
       <h1>useSubmission Demo #2: Advanced Patterns & Interactive Features</h1>
       <p class="text-muted">
         Dynamic UI responses, validation states, and submission tracking
@@ -520,6 +521,6 @@ export default function NewComponent2() {
           </Show>
         </div>
       </div>
-    </div>
+    </Component>
   )
 }

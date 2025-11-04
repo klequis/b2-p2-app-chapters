@@ -13,6 +13,7 @@ import { log, logFn } from '~/utils'
 import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
 import { logSubmission } from '~/utils/log-submission'
+import { Component } from '~/components/component'
 
 export const route = {
   preload() {
@@ -66,7 +67,7 @@ export default function Users() {
   })
 
   return (
-    <>
+    <Component>
       <h1>Users</h1>
       <Show when={sub.pending}>
         <Alert mode="danger">
@@ -102,6 +103,6 @@ export default function Users() {
         </Switch>
       </Suspense>
       <button onClick={() => navigate('/users/add')}>Add User</button>
-    </>
+    </Component>
   )
 }

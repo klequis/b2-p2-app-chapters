@@ -4,6 +4,7 @@ import { createAsync, RouteDefinition, useParams } from '@solidjs/router'
 import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
 import { log } from '~/utils'
+import { Component } from '~/components/component'
 
 export const route = {
   preload({ params }) {
@@ -31,7 +32,7 @@ export default function User() {
   })
 
   return (
-    <div>
+    <Component>
       <h2>User Detail</h2>
       <Show when={user().data.length > 0} fallback={<p>Loading...</p>}>
         <div>
@@ -52,6 +53,6 @@ export default function User() {
           </p>
         </div>
       </Show>
-    </div>
+    </Component>
   )
 }

@@ -24,8 +24,35 @@ export default function QueryThrow() {
     initialValue: { success: true, data: [] as User[], error: null },
   })
 
+import { A, createAsyncStore, RouteDefinition } from '@solidjs/router'
+import {
+  createEffect,
+  For,
+  Match,
+  Show,
+  Switch,
+  Suspense,
+  ErrorBoundary,
+} from 'solid-js'
+import { throwQuery } from '~/client-api/handle-error'
+import { log, logFn } from '~/utils'
+// import Fatal from '~/components/fatal'
+import { DisplayUser } from '~/components/display-user'
+import { User } from '~/types'
+import { Alert } from "~/components/alert";
+import { Component } from "~/components/component";
+
+//* Result
+
+const modName = 'query>throw'
+
+export default function QueryThrow() {
+  const users = createAsyncStore(() => throwQuery(), {
+    initialValue: { success: true, data: [] as User[], error: null },
+  })
+
   return (
-    <>
+    <Component>
       <h1>query&gt;throw</h1>
 
       <Suspense
@@ -62,17 +89,17 @@ export default function QueryThrow() {
           </Switch>
         </ErrorBoundary>
       </Suspense>
-    </>
+    </Component>
   )
 }
 
 /*
-{/* <Show when={users().error}>
-        {/* <div class="error">
-          <h2>Error loading users</h2>
-          <p>{(users() as Error).message}</p>
-        </div>
-        {/* <Fatal error={users() as Error} />
-        
-      /* </Show>
+// Commented out error handling code:
+// <Show when={users().error}>
+//   <div class="error">
+//     <h2>Error loading users</h2>
+//     <p>{(users() as Error).message}</p>
+//   </div>
+//   <Fatal error={users() as Error} />
+// </Show>
 */

@@ -11,6 +11,7 @@ import { log, logFn } from '~/utils'
 // import Fatal from '~/components/fatal'
 import { DisplayCar } from '../../components/display-car'
 import { Alert } from '~/components/alert'
+import { Component } from '~/components/component'
 
 export const route = {
   preload() {
@@ -27,7 +28,7 @@ export default function Cars() {
   // log('blue', '1. cars.data.length:', cars()?.data?.length)
 
   return (
-    <>
+    <Component>
       <h1>Cars</h1>
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch
@@ -54,6 +55,6 @@ export default function Cars() {
           </Match>
         </Switch>
       </Suspense>
-    </>
+    </Component>
   )
 }

@@ -1,4 +1,5 @@
 import { addUserNoRedirect } from "~/client-api/query-action"
+import { Component } from "~/components/component"
 
 
 
@@ -6,7 +7,7 @@ import { addUserNoRedirect } from "~/client-api/query-action"
 export default function WithJs() {
   let formRef!: HTMLFormElement
   return (
-    <>
+    <Component>
       <h1>With .js files</h1>
       <form
         action={addUserNoRedirect}
@@ -41,6 +42,6 @@ export default function WithJs() {
         </div>
         <button type="submit" class="submit-button">Submit Form</button>
       </form>
-    </>
+    </Component>
   )
 }
