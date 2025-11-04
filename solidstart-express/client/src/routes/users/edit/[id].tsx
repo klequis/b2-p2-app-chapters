@@ -117,7 +117,7 @@ const user: () => QueryResponse<{
                   checked={user().data[0].isadmin}
                 />
               </div>
-              <button type="submit">Update User</button>
+              <button type="submit" class="btn btn-primary">Update User</button>
             </form>
           </Match>
         </Switch>

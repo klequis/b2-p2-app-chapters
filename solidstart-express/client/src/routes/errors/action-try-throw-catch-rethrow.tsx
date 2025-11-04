@@ -37,7 +37,7 @@ export default function ActionTryThrowCatchRethrow() {
             <label for="isadmin">Is admin</label>
             <input type="checkbox" name="isadmin" id="isadmin" value="true" />
 
-            <button type="submit">Add User (Try-Catch-Rethrow)</button>
+            <button type="submit" class="btn btn-primary">Add User (Try-Catch-Rethrow)</button>
           </form>
           <Show when={sub.error}>
             <div class="bg-red">

@@ -45,8 +45,8 @@ export default function SubResult() {
           <div>
             <Alert mode="danger">
               <p>Error: {sub.error.message}</p>
-              <button onClick={() => sub.clear()}>Clear</button>
-              <button onClick={async () => sub.retry()}>Retry</button>
+              <button class="btn btn-secondary me-2" onClick={() => sub.clear()}>Clear</button>
+              <button class="btn btn-warning" onClick={async () => sub.retry()}>Retry</button>
             </Alert>
           </div>
         )}
@@ -77,7 +77,7 @@ export default function SubResult() {
               class="form-input"
             />
           </div>
-          <button class="submit-button">Submit Form</button>
+          <button class="btn btn-primary">Submit Form</button>
         </form>
       </Show>
 

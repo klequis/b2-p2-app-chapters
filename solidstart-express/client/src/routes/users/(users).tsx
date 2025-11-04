@@ -104,7 +104,7 @@ export default function Users() {
           </Match>
         </Switch>
       </Suspense>
-      <button onClick={() => navigate('/users/add')}>Add User</button>
+      <button class="btn btn-success" onClick={() => navigate('/users/add')}>Add User</button>
     </Component>
   )
 }

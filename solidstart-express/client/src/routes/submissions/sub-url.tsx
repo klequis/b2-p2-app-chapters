@@ -47,7 +47,7 @@ export default function SubUrl() {
             class="form-input"
           />
         </div>
-        <button class="submit-button">Submit Form</button>
+        <button class="btn btn-primary">Submit Form</button>
       </form>
 
       <div id="sub-url" class="data-section debug-section">

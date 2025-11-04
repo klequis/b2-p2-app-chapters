@@ -19,7 +19,7 @@ export default function ActionTryThrowCatchReturn() {
         <label for="isadmin">Is admin</label>
         <input type="checkbox" name="isadmin" id="isadmin" value="true" />
 
-        <button type="submit">Add User (Try-Catch-Return)</button>
+        <button type="submit" class="btn btn-primary">Add User (Try-Catch-Return)</button>
       </form>
     </Component>
   )

@@ -61,7 +61,7 @@ export default function TodoEx() {
             />
           </div>
 
-          <button type="submit" class="submit-button">
+          <button type="submit" class="btn btn-primary">
             Add User
           </button>
         </form>

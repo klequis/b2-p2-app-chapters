@@ -82,7 +82,7 @@ export default function AddUser() {
           />
         </div>
 
-        <button type="submit">Add User</button>
+        <button type="submit" class="btn btn-primary">Add User</button>
       </form>
     </Component>
   )

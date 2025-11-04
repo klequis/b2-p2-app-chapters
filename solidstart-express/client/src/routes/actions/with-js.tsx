@@ -42,7 +42,7 @@ export default function WithJs() {
             class="form-input"
           />
         </div>
-        <button type="submit" class="submit-button">Submit Form</button>
+        <button type="submit" class="btn btn-primary">Submit Form</button>
       </form>
     </Component>
   )
