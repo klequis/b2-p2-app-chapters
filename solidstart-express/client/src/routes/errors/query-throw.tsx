@@ -14,6 +14,7 @@ import { log, logFn } from '~/utils'
 import { DisplayUser } from '~/components/display-user'
 import { User } from '~/types'
 import { Alert } from "~/components/alert";
+import { Filename } from "~/components/filename";
 
 //* Result
 
@@ -53,6 +54,7 @@ export default function QueryThrow() {
 
   return (
     <Component>
+      <Filename text="errors/query-throw.tsx" small />
       <h1>query&gt;throw</h1>
 
       <Suspense

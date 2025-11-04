@@ -5,6 +5,7 @@ import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
 import { log } from '~/utils'
 import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 
 export const route = {
   preload({ params }) {
@@ -33,6 +34,7 @@ export default function User() {
 
   return (
     <Component>
+      <Filename text="users/view/[id].tsx" small />
       <h2>User Detail</h2>
       <Show when={user().data.length > 0} fallback={<p>Loading...</p>}>
         <div>

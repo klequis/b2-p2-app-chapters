@@ -1,5 +1,6 @@
 import { addUserNoRedirect } from "~/client-api/query-action"
 import { Component } from "~/components/component"
+import { Filename } from "~/components/filename"
 
 
 
@@ -8,6 +9,7 @@ export default function WithJs() {
   let formRef!: HTMLFormElement
   return (
     <Component>
+      <Filename text="actions/with-js.tsx" small />
       <h1>With .js files</h1>
       <form
         action={addUserNoRedirect}

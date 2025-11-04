@@ -3,6 +3,8 @@ import { useSubmission } from '@solidjs/router'
 import { addItem } from '~/client-api/express-data'
 import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { log } from '~/utils'
+import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 import './submissions.css'
 
 export default function SubInput() {
@@ -34,7 +36,9 @@ export default function SubInput() {
     }
   })
   return (
-    <div class="result-container">
+    <Component>
+      <Filename text="submissions/sub-input.tsx" small />
+      <div class="result-container">
       <h2 class="result-title">sub.input</h2>
       <form action={addUserNoRedirect} method="post" class="result-form">
         <div class="form-group">
@@ -115,5 +119,6 @@ export default function SubInput() {
         {/*         */}
       </div>
     </div>
+    </Component>
   )
 }

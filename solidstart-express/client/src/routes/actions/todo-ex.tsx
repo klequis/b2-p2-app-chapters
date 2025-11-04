@@ -1,4 +1,6 @@
 import { addUserNoRedirect } from "~/client-api/query-action";
+import { Component } from "~/components/component";
+import { Filename } from "~/components/filename";
 
 export default function TodoEx() {
   let nameInputRef!: HTMLInputElement;
@@ -6,7 +8,9 @@ export default function TodoEx() {
   let formRef!: HTMLFormElement;
 
   return (
-    <section class="user-form">
+    <Component>
+      <Filename text="actions/todo-ex.tsx" small />
+      <section class="user-form">
       <header class="header">
         <h1>Add User</h1>
         
@@ -63,5 +67,6 @@ export default function TodoEx() {
         </form>
       </header>
     </section>
+    </Component>
   );
 }

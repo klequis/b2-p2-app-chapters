@@ -7,6 +7,8 @@ import { useSubmission } from '@solidjs/router'
 import { createEffect, ErrorBoundary, Show } from 'solid-js'
 import './submissions.css'
 import { Alert } from '~/components/alert'
+import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 
 export default function SubResult() {
   const sub = useSubmission(addUserThrowNoRedirect)
@@ -23,7 +25,9 @@ export default function SubResult() {
     // console.log('sub.error:', JSON.stringify(sub.error?.message, null, 2))
   })
   return (
-    <div class="result-container">
+    <Component>
+      <Filename text="submissions/sub-error.tsx" small />
+      <div class="result-container">
       {/* <ErrorBoundary fallback={(err) => (
         <Alert mode="danger">
           <h2>ErrorBoundary caught an error:</h2>
@@ -87,5 +91,6 @@ export default function SubResult() {
       </div>
       {/* </ErrorBoundary> */}
     </div>
+    </Component>
   )
 }

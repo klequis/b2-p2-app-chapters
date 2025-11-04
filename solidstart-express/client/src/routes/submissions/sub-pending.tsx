@@ -2,6 +2,8 @@ import { addUserNoRedirect } from '~/client-api/query-action'
 import { useSubmission } from '@solidjs/router'
 import { createEffect, createSignal, onMount, For } from 'solid-js'
 import { getTime } from '~/utils'
+import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 import './submissions.css'
 
 type PendingHistoryEntry = {
@@ -72,7 +74,9 @@ export default function SubPending() {
   })
 
   return (
-    <div class="result-container">
+    <Component>
+      <Filename text="submissions/sub-pending.tsx" small />
+      <div class="result-container">
       <h2 class="result-title">sub.pending History</h2>
       
       <form action={addUserNoRedirect} method="post" class="result-form">
@@ -121,5 +125,6 @@ export default function SubPending() {
         </pre>
       </div>
     </div>
+    </Component>
   )
 }

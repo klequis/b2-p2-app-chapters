@@ -11,6 +11,8 @@ import type { User } from '~/types'
 import { getUsers, updateUser } from '~/client-api/query-action'
 import { logFn, log } from '~/utils'
 import { Alert } from '~/components/alert'
+import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 
 export const route = {
   preload({ params }) {
@@ -56,7 +58,8 @@ const user: () => QueryResponse<{
 */
   // const sub = useSubmission(updateUser)
   return (
-    <>
+    <Component>
+      <Filename text="users/edit/[id].tsx" small />
       <h2>Edit User</h2>
       <Show when={!user()}>
         <p>You should never see this because a default value was set</p>
@@ -132,7 +135,7 @@ const user: () => QueryResponse<{
       <Show when={user().data.length > 0} fallback={<p>Show Loading...</p>}>
         <p>User: {JSON.stringify(user().data[0])}</p>
       </Show> */}
-    </>
+    </Component>
   )
 }
 /*

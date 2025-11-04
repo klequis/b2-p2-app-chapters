@@ -7,6 +7,7 @@ import { logSubmission } from '~/utils/log-submission'
 import { logSubmissionProxy } from '~/utils/log-submission-proxy'
 import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 
 /*
   //* userSubmission props
@@ -40,6 +41,7 @@ export default function AddUser() {
   })
   return (
     <Component>
+      <Filename text="users/add.tsx" small />
       <h2>Add User</h2>
       <Alert />
       <form action={addUser} method={'post'}>

@@ -5,6 +5,7 @@ import { actionTryThrowCatchRethrow } from '~/client-api/handle-error'
 // import { logSubmission } from '~/utils/log-submission'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 
 //* Result
 //* Error in terminal
@@ -18,6 +19,7 @@ export default function ActionTryThrowCatchRethrow() {
 
   return (
     <Component>
+      <Filename text="errors/action-try-throw-catch-rethrow.tsx" small />
       <ErrorBoundary fallback={(err) => <Alert>Error occurred in component</Alert>}>
         <Suspense
           fallback={<h2 style="background-color: red ">Getting Contact</h2>}

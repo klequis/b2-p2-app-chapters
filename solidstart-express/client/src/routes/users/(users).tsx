@@ -14,6 +14,7 @@ import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
 import { logSubmission } from '~/utils/log-submission'
 import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 
 export const route = {
   preload() {
@@ -68,6 +69,7 @@ export default function Users() {
 
   return (
     <Component>
+      <Filename text="users/(users).tsx" small />
       <h1>Users</h1>
       <Show when={sub.pending}>
         <Alert mode="danger">

@@ -1,6 +1,7 @@
 import { throwActonTryCatchReturn } from '~/client-api/handle-error'
 import { Alert } from "~/components/alert";
 import { Component } from "~/components/component";
+import { Filename } from "~/components/filename";
 
 //* Result
 //* Error in terminal
@@ -9,6 +10,7 @@ import { Component } from "~/components/component";
 export default function ActionTryThrowCatchReturn() {
   return (
     <Component>
+      <Filename text="errors/action-try-throw-catch-return.tsx" small />
       <h1>action&gt;try&gt;throw&gt;catch&gt;return</h1>
       <form class="bg-red" action={throwActonTryCatchReturn} method={'post'}>
         <label for="name">Name:</label>

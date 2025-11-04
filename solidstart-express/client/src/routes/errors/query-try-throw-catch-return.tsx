@@ -15,6 +15,7 @@ import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
 import { User } from '~/types'
 import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 
 export default function QueryTryThrowCatchReturn() {
   const users = createAsyncStore(() => throwQueryTryCatchReturn(), {
@@ -23,6 +24,7 @@ export default function QueryTryThrowCatchReturn() {
 
   return (
     <Component>
+      <Filename text="errors/query-try-throw-catch-return.tsx" small />
       <h1>query&gt;try&gt;throw&gt;catch&gt;return</h1>
       <Suspense
         fallback={

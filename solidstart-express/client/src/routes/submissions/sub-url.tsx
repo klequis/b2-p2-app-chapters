@@ -1,6 +1,8 @@
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { useSubmission } from '@solidjs/router'
 import { createEffect } from 'solid-js'
+import { Component } from '~/components/component'
+import { Filename } from '~/components/filename'
 import './submissions.css'
 
 export default function SubUrl() {
@@ -15,7 +17,9 @@ export default function SubUrl() {
   })
   
   return (
-    <div class="result-container">
+    <Component>
+      <Filename text="submissions/sub-url.tsx" small />
+      <div class="result-container">
       <h2 class="result-title">sub.url</h2>
       
       <form action={addUserNoRedirect} method="post" class="result-form">
@@ -58,5 +62,6 @@ export default function SubUrl() {
         </pre>
       </div>
     </div>
+    </Component>
   )
 }
