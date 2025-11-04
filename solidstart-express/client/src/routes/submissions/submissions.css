@@ -82,6 +82,28 @@
   font-size: 1.25rem;
 }
 
+/* Debug section specific styling */
+.debug-section {
+  margin-bottom: 1.5rem;
+}
+
+.debug-heading {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--app-text-secondary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.console-log-heading {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--app-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Ubuntu Mono', monospace;
+}
+
 .code-highlight {
   background: var(--app-bg-secondary);
   padding: 0.25rem 0.5rem;

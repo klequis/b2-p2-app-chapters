@@ -96,11 +96,11 @@ export default function Users() {
 
       <Suspense
         fallback={
-          <h2 style={{ color: 'green' }}>Suspense: Loading users...</h2>
+          <h2 class="text-success">Suspense: Loading users...</h2>
         }
       >
         <Switch
-          fallback={<h2 style={{ color: 'red' }}>Switch: No users found</h2>}
+          fallback={<h2 class="text-danger">Switch: No users found</h2>}
         >
           <Match when={users().data.length > 0}>
             <ul>

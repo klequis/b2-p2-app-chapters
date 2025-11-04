@@ -28,7 +28,7 @@ export default function QueryTryThrowCatchReturn() {
       <h1>query&gt;try&gt;throw&gt;catch&gt;return</h1>
       <Suspense
         fallback={
-          <h2 style={{ color: 'green' }}>Suspense: Loading users...</h2>
+          <h2 class="text-success">Suspense: Loading users...</h2>
         }
       >
         <ErrorBoundary
@@ -44,18 +44,11 @@ export default function QueryTryThrowCatchReturn() {
           <Switch
             fallback={<h2 style={{ color: 'red' }}>Switch: No users found</h2>}
           >
-            <Match when={users().data.length > 0}>
-              <ul>
-                <For each={users()?.data}>
-                  {(u) => {
-                    logFn('blue', '<For users()>')
-                    log('blue', 'users().data:', users().data)
-                    log('blue', 'u', u)
-                    return <DisplayUser user={u} />
-                  }}
-                </For>
-              </ul>
-            </Match>
+                      <Match when={users().data.length === 0}>
+            <Alert mode="info">
+              <h2 class="text-danger">Switch: No users found</h2>
+            </Alert>
+          </Match>
           </Switch>
         </ErrorBoundary>
       </Suspense>

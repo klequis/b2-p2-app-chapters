@@ -124,7 +124,7 @@ const user: () => QueryResponse<{
       </Show>
 
       {/* <Show when={user().error} fallback={null}>
-        <p style="color: red;">Error: {user().error}</p>
+        <p class="text-danger">Error: {user().error}</p>
       </Show>
       <Show when={user().data.length === 0}>
         <p>User().data.length is 0</p>
@@ -158,46 +158,45 @@ return (
         <form action={updateUser} method="post">
           <input type="hidden" name="id" value={user().data[0].id} />
           <div class="d-flex mb-3">
-            <label for="id" style="width: 100px;">
+            <label for="id" class="form-label-fixed">
               ID:
             </label>
-            <div style="flex: 1;">
+            <div class="form-input-container">
               <label>{user().data[0].id}</label>
             </div>
           </div>
           <div class="d-flex mb-3">
-            <label for="name" style="width: 100px;">
+            <label for="name" class="form-label-fixed">
               Name:
             </label>
-            <div style="flex: 1;">
+            <div class="form-input-container">
               <input
                 id="name"
                 name="name"
                 class="form-control"
-                style="background-color: #2d3748; color: #e2e8f0; border-color: #4a5568;"
                 value={user().data[0].name}
               />
             </div>
           </div>
           <div class="d-flex mb-3">
-            <label for="age" style="width: 100px;">
+            <label for="age" class="form-label-fixed">
               Age:
             </label>
-            <div style="flex: 1;">
+            <div class="form-input-container">
               <input
                 id="age"
                 name="age"
+                type="number"
                 class="form-control"
-                style="background-color: #2d3748; color: #e2e8f0; border-color: #4a5568;"
                 value={user().data[0].age}
               />
             </div>
           </div>
           <div class="d-flex mb-3">
-            <label for="isadmin" style="width: 100px;">
-              Admin:
+            <label for="isadmin" class="form-label-fixed">
+              Is Admin:
             </label>
-            <div style="flex: 1;">
+            <div class="form-input-container">
               <input
                 id="isadmin"
                 name="isadmin"

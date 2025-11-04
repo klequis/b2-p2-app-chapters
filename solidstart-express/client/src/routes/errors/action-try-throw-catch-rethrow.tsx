@@ -22,10 +22,10 @@ export default function ActionTryThrowCatchRethrow() {
       <Filename text="errors/action-try-throw-catch-rethrow.tsx" small />
       <ErrorBoundary fallback={(err) => <Alert>Error occurred in component</Alert>}>
         <Suspense
-          fallback={<h2 style="background-color: red ">Getting Contact</h2>}
+          fallback={<h2 class="bg-danger text-white p-2">Getting Contact</h2>}
         >
           <h1>action&gt;try&gt;throw&gt;catch&gt;rethrow</h1>
-          <h2>Throw an error from action</h2>
+          <h3>Throw an error from action</h3>
           <form
             class="bg-red"
             action={actionTryThrowCatchRethrow}
@@ -42,20 +42,20 @@ export default function ActionTryThrowCatchRethrow() {
           <Show when={sub.error}>
             <div class="bg-red">
               <Alert mode="danger">
-                <h2>Error occurred during submission.</h2>
+                <h3>Error occurred during submission.</h3>
                 <p>{sub.error?.message}</p>
               </Alert>
             </div>
           </Show>
           <Show when={sub.error === undefined}>
             <Alert mode="danger">
-              <h2>sub.error is undefined</h2>
+              <h3>sub.error is undefined</h3>
             </Alert>
           </Show>
           <Show when={sub.pending}>
             <div class="bg-blue">
-              <h1>Pending</h1>
-              <h2>input: {sub.input?.[0].toString()}</h2>
+              <h2>Pending</h2>
+              <h3>input: {sub.input?.[0].toString()}</h3>
             </div>
           </Show>
 

@@ -68,8 +68,8 @@ export default function SubInput() {
         <button class="submit-button">Submit Form</button>
       </form>
 
-      <div id="sub-input" class="data-section">
-        <h3 class="section-heading">console.log(sub.input)</h3>
+      <div id="sub-input" class="data-section debug-section">
+        <h4 class="console-log-heading">console.log(sub.input)</h4>
 
         <pre class="code-output">
           {sub.input
@@ -77,12 +77,12 @@ export default function SubInput() {
             : 'undefined'}
         </pre>
 
-        <h3 class="section-heading">console.log(sub.input.length)</h3>
+        <h4 class="console-log-heading">console.log(sub.input.length)</h4>
         <pre class="code-output">
           {sub.input ? `${sub.input.length}` : 'undefined'}
         </pre>
 
-        <h3 class="section-heading">console.log(sub.input[0])</h3>
+        <h4 class="console-log-heading">console.log(sub.input[0])</h4>
         <pre class="code-output">
           {sub.input && sub.input[0]
             ? `${sub.input[0].constructor.name} {size: ${
@@ -91,28 +91,28 @@ export default function SubInput() {
             : 'undefined'}
         </pre>
 
-        <h3 class="section-heading">console.log((sub.input[0] as any).size)</h3>
+        <h4 class="console-log-heading">console.log((sub.input[0] as any).size)</h4>
         <pre class="code-output">
           {sub.input && sub.input[0]
             ? `${(sub.input[0] as any).size || 'undefined'}`
             : 'undefined'}
         </pre>
 
-        <h3 class="section-heading">console.log(sub.input[0].get('name'))</h3>
+        <h4 class="console-log-heading">console.log(sub.input[0].get('name'))</h4>
         <pre class="code-output">
           {sub.input && sub.input[0]
             ? `${sub.input[0].get('name') || 'null'}`
             : 'undefined'}
         </pre>
 
-        <h3 class="section-heading">console.log(sub.input[0].get('age'))</h3>
+        <h4 class="console-log-heading">console.log(sub.input[0].get('age'))</h4>
         <pre class="code-output">
           {sub.input && sub.input[0]
             ? `${sub.input[0].get('age') || 'null'}`
             : 'undefined'}
         </pre>
 
-        <h3 class="section-heading">console.log(data)</h3>
+        <h4 class="console-log-heading">console.log(data)</h4>
         <pre class="code-output">
           {inputData() ? `${JSON.stringify(inputData(), null, 2)}` : '[]'}
         </pre>

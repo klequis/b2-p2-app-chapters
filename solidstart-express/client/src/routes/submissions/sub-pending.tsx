@@ -107,13 +107,13 @@ export default function SubPending() {
         <button class="submit-button">Submit Form</button>
       </form>
 
-      <div id="sub-pending" class="data-section">
-        <h3 class="section-heading">Current Value</h3>
+      <div id="sub-pending" class="data-section debug-section">
+        <h4 class="debug-heading">Current Value</h4>
         <pre class={`code-output ${currentValueChanged() ? 'value-changed' : ''}`}>
           {String(sub.pending)}
         </pre>
         
-        <h3 class="section-heading">console.log(sub.pending) - History</h3>
+        <h4 class="console-log-heading">console.log(sub.pending) - History</h4>
         <pre class="code-output">
           <For each={pendingHistory()}>
             {(entry) => 

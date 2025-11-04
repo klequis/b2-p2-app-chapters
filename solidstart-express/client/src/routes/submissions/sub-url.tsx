@@ -50,13 +50,13 @@ export default function SubUrl() {
         <button class="submit-button">Submit Form</button>
       </form>
 
-      <div id="sub-url" class="data-section">
-        <h3 class="section-heading">console.log(sub.url) - encoded</h3>
+      <div id="sub-url" class="data-section debug-section">
+        <h4 class="console-log-heading">console.log(sub.url) - encoded</h4>
         <pre class="code-output url-wrap">
           {sub.url ? `"${sub.url}"` : 'undefined'}
         </pre>
         
-        <h3 class="section-heading">console.log(sub.url) - decoded</h3>
+        <h4 class="console-log-heading">console.log(sub.url) - decoded</h4>
         <pre class="code-output url-wrap">
           {sub.url ? `"${decodeURIComponent(sub.url)}"` : 'undefined'}
         </pre>

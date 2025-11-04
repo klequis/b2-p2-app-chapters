@@ -34,7 +34,7 @@ export default function SubResult() {
           <p>{err.message}</p>
         </Alert>
       )}> */}
-      <h2 class="result-title">sub.error</h2>
+              <h4 class="console-log-heading">console.log(sub.result)</h4>
       <Alert mode="success">
         <h2>I got it to work!</h2>
       </Alert>
@@ -81,8 +81,8 @@ export default function SubResult() {
         </form>
       </Show>
 
-      <div id="sub-result" class="data-section">
-        <h3 class="section-heading">console.log(sub.error)</h3>
+      <div id="sub-result" class="data-section debug-section">
+        <h4 class="console-log-heading">console.log(sub.error)</h4>
         <pre class="code-output">
           {sub.error
             ? JSON.stringify(sub.error?.message, null, 2)
