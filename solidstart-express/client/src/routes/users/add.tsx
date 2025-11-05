@@ -43,62 +43,58 @@ export default function AddUser() {
     }
   })
   return (
-    <Component>
-      <Filename text="users/add.tsx" small />
-      
+    <Component filename="users/add.tsx">
       <PageTitle text="Add User" />
 
       {/* Form Card */}
-      <div class="bg-white shadow-md rounded-lg border border-gray-200">
-        <div class="p-6">
-          <Alert />
-          
-          <form action={addUser} method={'post'} novalidate>
-            {/* Name Field */}
-            <div class="mb-6">
-              <Label for="name" text="Full Name" />
-              <input
-                class="form-input"
-                type="text"
-                name="name"
-                id="name"
-                placeholder="Enter user's first and last name"
-                required
-              />
-            </div>
+      <div class="p-6">
+        <Alert />
 
-            {/* Age Field */}
-            <div class="mb-6">
-              <Label for="age" text="Age (1-120 years)" />
-              <input
-                class="form-input"
-                type="number"
-                name="age"
-                id="age"
-                placeholder="Enter age"
-                min="1"
-                max="120"
-                required
-              />
-            </div>
+        <form action={addUser} method={'post'} novalidate>
+          {/* Name Field */}
+          <div class="mb-6">
+            <Label for="name" text="Full Name" />
+            <input
+              class="form-input"
+              type="text"
+              name="name"
+              id="name"
+              placeholder="Enter user's first and last name"
+              required
+            />
+          </div>
 
-            {/* Submit Button */}
-            <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
-              <Button 
-                type="button" 
-                variant="outline-secondary"
-                onClick={() => window.history.back()}
-              >
-                <span class="icon icon-arrow-left icon-me-2"></span>
-                Cancel
-              </Button>
-              <Button type="submit" variant="success">
-                <span class="icon icon-person-plus icon-me-2"></span>
-                Add User
-              </Button>
-            </div>
-          </form>
-        </div>
+          {/* Age Field */}
+          <div class="mb-6">
+            <Label for="age" text="Age (1-120 years)" />
+            <input
+              class="form-input"
+              type="number"
+              name="age"
+              id="age"
+              placeholder="Enter age"
+              min="1"
+              max="120"
+              required
+            />
+          </div>
+
+          {/* Submit Button */}
+          <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+            <Button
+              type="button"
+              variant="outline-secondary"
+              onClick={() => window.history.back()}
+            >
+              <span class="icon icon-arrow-left icon-me-2"></span>
+              Cancel
+            </Button>
+            <Button type="submit" variant="success">
+              <span class="icon icon-person-plus icon-me-2"></span>
+              Add User
+            </Button>
+          </div>
+        </form>
       </div>
     </Component>
   )

@@ -76,8 +76,8 @@ export default function SubPending() {
   })
 
   return (
-    <Component>
-      <Filename text="submissions/sub-pending.tsx" small />
+    <Component filename="submissions/sub-pending.tsx">
+      <Filename text="submissions/sub-pending.tsx"/>
       <div class="result-container">
       <h2 class="result-title">sub.pending History</h2>
       

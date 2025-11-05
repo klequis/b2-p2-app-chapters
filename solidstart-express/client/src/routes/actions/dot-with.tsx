@@ -12,8 +12,8 @@ export function DotWith(props: { id: number }) {
   //   log('blue', 'DeleteUser|props:', props)
   // })
   return (
-    <Component>
-      <Filename text="actions/dot-with.tsx" small />
+    <Component filename="actions/dot-with.tsx">
+      <Filename text="actions/dot-with.tsx"/>
             <form action={deleteCar.with(1)} method="post">
         <Button type="submit" variant="primary" size="sm">
           Delete Car 1

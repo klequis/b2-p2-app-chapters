@@ -10,8 +10,8 @@ import { PageTitle } from '~/components/page-title'
 export default function Submissions() {
   // const subs = useSubmissions(addUserNoRedirect)
   return (
-    <Component>
-      <Filename text="submissions/subs.tsx" small />
+    <Component filename="submissions/subs.tsx">
+      <Filename text="submissions/subs.tsx"/>
       <PageTitle text="subs" />
       {/* //! fix this code
       // <div>

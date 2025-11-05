@@ -5,8 +5,8 @@ import { PageTitle } from '~/components/page-title'
 
 export default function About() {
   return (
-    <Component>
-      <Filename text="about.tsx" small />
+    <Component filename="about.tsx">
+      <Filename text="about.tsx"/>
       <Title>About</Title>
       <PageTitle text="About" />
     </Component>

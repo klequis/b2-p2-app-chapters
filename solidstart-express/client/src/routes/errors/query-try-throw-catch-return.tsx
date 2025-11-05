@@ -24,8 +24,8 @@ export default function QueryTryThrowCatchReturn() {
   })
 
   return (
-    <Component>
-      <Filename text="errors/query-try-throw-catch-return.tsx" small />
+    <Component filename="errors/query-try-throw-catch-return.tsx">
+      <Filename text="errors/query-try-throw-catch-return.tsx"/>
       <PageTitle text="query>try>throw>catch>return" />
       <Suspense
         fallback={

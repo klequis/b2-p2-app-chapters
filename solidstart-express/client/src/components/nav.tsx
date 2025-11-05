@@ -3,7 +3,7 @@ import { Component } from './component'
 
 export function Nav() {
   return (
-    <Component>
+    <Component filename="components/nav.tsx">
       <nav>
         {/* Home & About */}
         <div>

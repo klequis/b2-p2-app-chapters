@@ -12,8 +12,8 @@ import Label from '../../components/label'
 export default function WithJs() {
   let formRef!: HTMLFormElement
   return (
-    <Component>
-      <Filename text="actions/with-js.tsx" small />
+    <Component filename="actions/with-js.tsx">
+      <Filename text="actions/with-js.tsx"/>
       <PageTitle text="With .js files" />
       <form
         action={addUserNoRedirect}

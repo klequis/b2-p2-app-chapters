@@ -1,16 +1,7 @@
-import { JSX } from 'solid-js'
-
-interface FilenameProps {
-  text: string
-  large?: boolean
-  small?: boolean
-  class?: string
-}
-
-export function Filename(props: FilenameProps) {
+export function Filename(props: {text: string}) {
   return (
-    <div class={props.class || ''}>
-      {props.text}
+    <div>
+      <div class="filename">{props.text}</div>
     </div>
   )
 }

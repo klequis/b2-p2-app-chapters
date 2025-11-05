@@ -24,8 +24,8 @@ export default function QueryTryThrowCatchRethrow() {
   })
 
   return (
-    <Component>
-      <Filename text="errors/query-try-throw-catch-rethrow.tsx" small />
+    <Component filename="errors/query-try-throw-catch-rethrow.tsx">
+      <Filename text="errors/query-try-throw-catch-rethrow.tsx"/>
       <PageTitle text="query>try>throw>catch>rethrow" />
       <p>
         This route tests throwing an error, catching it, and rethrowing it from

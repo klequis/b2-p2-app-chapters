@@ -13,8 +13,8 @@ export default function TodoEx() {
   let formRef!: HTMLFormElement;
 
   return (
-    <Component>
-      <Filename text="actions/todo-ex.tsx" small />
+    <Component filename="actions/todo-ex.tsx">
+      <Filename text="actions/todo-ex.tsx"/>
       <section class="user-form">
       <header class="header">
         <PageTitle text="Add User" />

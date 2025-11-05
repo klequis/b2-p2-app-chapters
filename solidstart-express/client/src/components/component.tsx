@@ -1,13 +1,16 @@
 import { JSX } from 'solid-js'
+import { Filename } from './filename'
+import { ParentProps } from 'solid-js'
 
-interface ComponentProps {
-  children: JSX.Element
-  class?: string
+
+interface ComponentProps extends ParentProps {
+  filename: string
 }
 
 export function Component(props: ComponentProps) {
   return (
-    <div class={props.class || ''}>
+    <div class="component">
+      <Filename text={props.filename} />
       {props.children}
     </div>
   )

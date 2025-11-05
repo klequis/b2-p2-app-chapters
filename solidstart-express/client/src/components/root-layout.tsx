@@ -6,7 +6,7 @@ import { Filename } from './filename'
 
 export function RootLayout(props: RouteSectionProps) {
   return (
-    <Component>
+    <Component filename="components/root-layout.tsx">
       <div>
         <Filename text="root-layout.jsx" />
       </div>

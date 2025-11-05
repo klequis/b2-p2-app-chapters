@@ -60,8 +60,8 @@ const user: () => QueryResponse<{
 */
   // const sub = useSubmission(updateUser)
   return (
-    <Component>
-      <Filename text="users/edit/[id].tsx" small />
+    <Component filename="users/edit/[id].tsx">
+      <Filename text="users/edit/[id].tsx"/>
       <h2>Edit User</h2>
       <Show when={!user()}>
         <p>You should never see this because a default value was set</p>

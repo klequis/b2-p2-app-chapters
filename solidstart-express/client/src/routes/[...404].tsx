@@ -6,8 +6,8 @@ import { PageTitle } from '~/components/page-title'
 
 export default function NotFound() {
   return (
-    <Component>
-      <Filename text="[...404].tsx" small />
+    <Component filename="[...404].tsx">
+      <Filename text="[...404].tsx"/>
       <Title>Not Found</Title>
       <HttpStatusCode code={404} />
       <PageTitle text="Page Not Found" />

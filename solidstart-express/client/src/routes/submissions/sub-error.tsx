@@ -27,8 +27,8 @@ export default function SubResult() {
     // console.log('sub.error:', JSON.stringify(sub.error?.message, null, 2))
   })
   return (
-    <Component>
-      <Filename text="submissions/sub-error.tsx" small />
+    <Component filename="submissions/sub-error.tsx">
+      <Filename text="submissions/sub-error.tsx"/>
       <div class="result-container">
       {/* <ErrorBoundary fallback={(err) => (
         <Alert mode="danger">

@@ -30,8 +30,8 @@ export default function Cars() {
   // log('blue', '1. cars.data.length:', cars()?.data?.length)
 
   return (
-    <Component>
-      <Filename text="cars/(cars).tsx" small />
+    <Component filename="cars/(cars).tsx">
+      <Filename text="cars/(cars).tsx"/>
       <PageTitle text="Cars" />
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch
