@@ -27,13 +27,15 @@ interface LabelProps extends JSX.LabelHTMLAttributes<HTMLLabelElement> {
  * <Label for="active" check text="Active Status" />
  * 
  * // With additional classes
- * <Label for="special" text="Special Field" class="text-danger" />
+ * <Label for="special" text="Special Field" class="text-red-600" />
  */
 export default function Label(props: LabelProps) {
   const [local, others] = splitProps(props, ['check', 'class', 'text'])
   
-  const baseClass = local.check ? 'form-check-label' : 'form-label'
-  const classes = `${baseClass} fw-semibold${local.class ? ` ${local.class}` : ''}`
+  const baseClass = local.check 
+    ? 'text-sm font-medium text-gray-700 flex items-center' 
+    : 'block text-sm font-semibold text-gray-700 mb-1'
+  const classes = `${baseClass}${local.class ? ` ${local.class}` : ''}`
   
   return (
     <label class={classes} {...others}>

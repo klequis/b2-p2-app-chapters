@@ -5,7 +5,6 @@ import {
 } from '~/client-api/query-action'
 import { useSubmission } from '@solidjs/router'
 import { createEffect, ErrorBoundary, Show } from 'solid-js'
-import './submissions.css'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'

@@ -1,0 +1,42 @@
+# Project Rules for AI Assistant
+
+## Code Style & Conventions
+- **Styling**: Use Tailwind CSS exclusively, avoid inline styles
+- **Custom Classes**: Extract long Tailwind class strings to `/src/custom.css` using `@apply`
+- **TypeScript**: Use TypeScript for all new files
+- **Components**: Prefer functional components in SolidJS
+- **Naming**: Use snake_case for files, PascalCase for components
+- Maintain consistent indentation (2 spaces)
+- Use semantic commit messages
+
+## File Organization
+- **Custom CSS classes** → `/src/custom.css`
+- **Components** → `/src/components/`
+- Use absolute imports with `~/` prefix
+- Group related functionality in feature folders
+- Keep components in their respective files
+
+## Form Development
+- **Always use the `form-input` class for input fields**
+- Use existing Alert, Button, and Label components when available
+- Follow established error handling patterns
+- Import custom components from their respective files
+
+## Development Practices
+- Always test changes by running the dev server
+- Build the project before considering a task complete
+- Follow the established pattern for error handling and logging
+- **Always use pnpm** for package management (never npm or yarn)
+
+## Specific Instructions
+- When creating forms, always use the `form-input` class for input fields
+- Always import custom components from their respective files
+- Use the existing Alert, Button, and Label components when available
+- Follow the established pattern for error handling and logging
+
+## Don't Do
+- ❌ **Use Bootstrap classes** (project is migrating away from Bootstrap)
+- ❌ **Create inline styles**
+- ❌ **Repeat long Tailwind class strings**
+- ❌ Modify core Tailwind configuration without asking
+- ❌ Use inline styles instead of CSS classes

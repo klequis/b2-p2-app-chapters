@@ -6,7 +6,6 @@ import { Filename } from '~/components/filename'
 import Button from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
-import './submissions.css'
 
 export default function SubUrl() {
   const sub = useSubmission(addUserNoRedirect)

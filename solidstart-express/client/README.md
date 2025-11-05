@@ -1,3 +1,9 @@
+# SolidJS Start Express Client
+
+This is the client-side application built with SolidJS Start.
+
+## Prettier Configuration
+
 Prettier
 -------
 

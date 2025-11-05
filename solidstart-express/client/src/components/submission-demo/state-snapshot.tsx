@@ -12,7 +12,6 @@ import MarginContainer2 from './margin-container2'
 import MarginStart2 from './margin-start2'
 import StrongSmallSuccess from './strong-small-success'
 import StateSection from './state-section'
-import styles from './state-snapshot.module.css'
 
 interface StateSnapshotProps {
   pending?: boolean
@@ -44,10 +43,10 @@ export default function StateSnapshot(props: StateSnapshotProps) {
 
   return (
     <div class="col-md-9">
-      <h6 class={styles['state-snapshot-header']}>State Snapshot:</h6>
-      <div class={styles['state-snapshot-container']}>
+      <h6 class="">State Snapshot:</h6>
+      <div class="">
         {/* Input State - Restored FormData iteration */}
-        <StateSection label="input" className={styles['section-spacing']}>
+        <StateSection label="input" className="">
           <Show
             when={props.input !== undefined}
             fallback={
@@ -87,7 +86,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
                     <Show
                       when={props.input && props.input[0]}
                       fallback={
-                        <div class={styles['warning-text']}>
+                        <div class="">
                           No entries found during iteration
                         </div>
                       }
@@ -95,19 +94,19 @@ export default function StateSnapshot(props: StateSnapshotProps) {
                       <Show
                         when={entries().length > 0}
                         fallback={
-                          <div class={styles['warning-text']}>
+                          <div class="">
                             No entries found during iteration
                           </div>
                         }
                       >
                         <For each={entries()}>
                           {(entry) => (
-                            <div class={styles['entry-item']}>
+                            <div class="">
                               <CodeTextDarkBold>
                                 {entry.key}
                               </CodeTextDarkBold>
                               :
-                              <code class={styles['form-entry-value']}>
+                              <code class="">
                                 "{entry.value}"
                               </code>
                             </div>
@@ -123,7 +122,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
         </StateSection>
 
         {/* Error State */}
-        <StateSection label="error" className={styles['section-spacing']}>
+        <StateSection label="error" className="">
           <Show
             when={props.error}
             fallback={
@@ -138,7 +137,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
         </StateSection>
 
         {/* Result State */}
-        <StateSection label="result" className={styles['section-spacing-last']}>
+        <StateSection label="result" className="">
           <Show
             when={props.result}
             fallback={
@@ -149,7 +148,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
               <Show when={props.result?.success}>
                 <BgSuccessContainer>
                   <TextStrong color="success">✅ Success</TextStrong>
-                  <pre class={styles['result-data-pre']}>
+                  <pre class="">
                     {JSON.stringify(props.result?.data, null, 2)}
                   </pre>
                 </BgSuccessContainer>

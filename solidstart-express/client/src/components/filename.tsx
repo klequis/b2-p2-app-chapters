@@ -1,5 +1,4 @@
 import { JSX } from 'solid-js'
-import styles from './filename.module.css'
 
 interface FilenameProps {
   text: string
@@ -9,16 +8,8 @@ interface FilenameProps {
 }
 
 export function Filename(props: FilenameProps) {
-  const getSizeClass = () => {
-    if (props.large) return styles.filenameLg
-    if (props.small) return styles.filenameSm
-    return ''
-  }
-
   return (
-    <div 
-      class={`${styles.filename} ${getSizeClass()} ${props.class || ''}`}
-    >
+    <div class={props.class || ''}>
       {props.text}
     </div>
   )

@@ -49,16 +49,16 @@ export default function AddUser() {
       <PageTitle text="Add User" />
 
       {/* Form Card */}
-      <div class="card">
-        <div class="card-body">
+      <div class="bg-white shadow-md rounded-lg border border-gray-200">
+        <div class="p-6">
           <Alert />
           
-          <form action={addUser} method={'post'} class="needs-validation" novalidate>
+          <form action={addUser} method={'post'} novalidate>
             {/* Name Field */}
-            <div class="mb-4">
+            <div class="mb-6">
               <Label for="name" text="Full Name" />
               <input
-                class="form-control"
+                class="form-input"
                 type="text"
                 name="name"
                 id="name"
@@ -68,10 +68,10 @@ export default function AddUser() {
             </div>
 
             {/* Age Field */}
-            <div class="mb-4">
+            <div class="mb-6">
               <Label for="age" text="Age (1-120 years)" />
               <input
-                class="form-control"
+                class="form-input"
                 type="number"
                 name="age"
                 id="age"
@@ -83,7 +83,7 @@ export default function AddUser() {
             </div>
 
             {/* Submit Button */}
-            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+            <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
               <Button 
                 type="button" 
                 variant="outline-secondary"
