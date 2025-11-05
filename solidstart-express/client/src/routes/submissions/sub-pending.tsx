@@ -121,7 +121,7 @@ export default function SubPending() {
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
                   <Button variant="info">
-                    <i class="bi bi-hourglass-split me-2"></i>
+                    <span class="icon icon-hourglass icon-me-2"></span>
                     Submit Form
                   </Button>
                 </div>

@@ -94,7 +94,7 @@ export default function SubResult() {
                   {/* Submit Button */}
                   <div class="d-flex justify-content-center pt-3 border-top">
                     <Button variant="danger">
-                      <i class="bi bi-exclamation-octagon me-2"></i>
+                      <span class="icon icon-exclamation-octagon icon-me-2"></span>
                       Submit Form (Will Error)
                     </Button>
                   </div>

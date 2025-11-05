@@ -54,7 +54,7 @@ export default function ActionTryThrowCatchRethrow() {
                     {/* Submit Button */}
                     <div class="d-flex justify-content-center pt-3 border-top">
                       <Button type="submit" variant="warning">
-                        <i class="bi bi-arrow-repeat me-2"></i>
+                        <span class="icon icon-arrow-repeat icon-me-2"></span>
                         Test Try-Catch-Rethrow
                       </Button>
                     </div>

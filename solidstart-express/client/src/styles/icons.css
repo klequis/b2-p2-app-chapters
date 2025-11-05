@@ -1,0 +1,77 @@
+/* Simple icon system to replace Bootstrap Icons */
+/* Using Unicode symbols and CSS styling for common icons */
+
+.icon {
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+  vertical-align: -0.125em;
+}
+
+/* Icon mappings using Unicode symbols */
+.icon-arrow-left::before { content: "←"; }
+.icon-arrow-right::before { content: "→"; }
+.icon-arrow-return-left::before { content: "↩"; }
+.icon-arrow-repeat::before { content: "↻"; }
+.icon-plus-circle::before { content: "⊕"; }
+.icon-person-plus::before { content: "👤+"; }
+.icon-pencil::before { content: "✏"; }
+.icon-trash::before { content: "🗑"; }
+.icon-send::before { content: "📤"; }
+.icon-link::before { content: "🔗"; }
+.icon-hourglass::before { content: "⏳"; }
+.icon-exclamation-triangle::before { content: "⚠"; }
+.icon-exclamation-octagon::before { content: "🛑"; }
+.icon-people::before { content: "👥"; }
+
+/* Alternative text-based icons for better compatibility */
+.text-icon {
+  display: inline-block;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.9em;
+  vertical-align: -0.1em;
+}
+
+.text-icon-arrow-left::before { content: "<"; }
+.text-icon-arrow-right::before { content: ">"; }
+.text-icon-plus::before { content: "+"; }
+.text-icon-edit::before { content: "✎"; }
+.text-icon-delete::before { content: "×"; }
+.text-icon-send::before { content: "↗"; }
+.text-icon-link::before { content: "#"; }
+.text-icon-warning::before { content: "!"; }
+.text-icon-people::before { content: "👥"; }
+
+/* Spacing utilities for icons */
+.icon-me-1, .text-icon-me-1 { margin-right: 0.25rem; }
+.icon-me-2, .text-icon-me-2 { margin-right: 0.5rem; }
+.icon-me-3, .text-icon-me-3 { margin-right: 1rem; }
+
+.icon-ms-1, .text-icon-ms-1 { margin-left: 0.25rem; }
+.icon-ms-2, .text-icon-ms-2 { margin-left: 0.5rem; }
+.icon-ms-3, .text-icon-ms-3 { margin-left: 1rem; }
+
+/* Icon sizes */
+.icon-sm, .text-icon-sm {
+  font-size: 0.8em;
+}
+
+.icon-lg, .text-icon-lg {
+  font-size: 1.2em;
+}
+
+.icon-xl, .text-icon-xl {
+  font-size: 2em;
+}
+
+/* Colors for icons */
+.icon-primary, .text-icon-primary { color: var(--primary-color); }
+.icon-secondary, .text-icon-secondary { color: var(--text-secondary); }
+.icon-success, .text-icon-success { color: var(--success-color); }
+.icon-danger, .text-icon-danger { color: var(--danger-color); }
+.icon-warning, .text-icon-warning { color: var(--warning-color); }
+.icon-info, .text-icon-info { color: var(--info-color); }
+.icon-muted, .text-icon-muted { color: var(--text-muted); }

@@ -21,7 +21,7 @@ export default function ActionThrow() {
       <PageTitle text="action>throw" />
       <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
-          <div class="card shadow-sm border-danger">
+          <div class="card shadow-sm border border-danger">
             <div class="card-body">
               <FormTitle text="Action Throw Test" />
               <form action={throwActon} method={'post'} class="needs-validation" novalidate>
@@ -41,7 +41,7 @@ export default function ActionThrow() {
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
                   <Button type="submit" variant="danger">
-                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <span class="icon icon-exclamation-triangle icon-me-2"></span>
                     Test Action Throw
                   </Button>
                 </div>

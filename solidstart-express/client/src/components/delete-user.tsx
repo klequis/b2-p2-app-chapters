@@ -26,7 +26,7 @@ export function DeleteUser(props: { id: number }) {
           size="sm"
           title={`Delete user ${props.id}`}
         >
-          <i class="bi bi-trash"></i>
+          <span class="icon icon-trash"></span>
         </Button>
       </form>
     </>

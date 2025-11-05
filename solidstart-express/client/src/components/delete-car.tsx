@@ -15,7 +15,7 @@ export function DeleteCar(props: {id: number}) {
         size="sm"
         title={`Delete car ${props.id}`}
       >
-        <i class="bi bi-trash"></i>
+        <span class="icon icon-trash"></span>
       </Button>
     </form>
   )

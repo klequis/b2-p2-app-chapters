@@ -38,7 +38,7 @@ export default function ActionTryThrowCatchReturn() {
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
                   <Button type="submit" variant="info">
-                    <i class="bi bi-arrow-return-left me-2"></i>
+                    <span class="icon icon-arrow-return-left icon-me-2"></span>
                     Test Try-Catch-Return
                   </Button>
                 </div>

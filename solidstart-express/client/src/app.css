@@ -1,17 +1,16 @@
 /* Import Ubuntu Mono from Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
-/* Override Bootstrap's code font globally */
+/* Code font styling */
 code, pre, .code-output, kbd, samp {
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Liberation Mono', 'Lucida Console', monospace !important;
+  font-family: "Ubuntu Mono", "Courier New", Courier, monospace !important;
 }
 
 body {
-  /* font-family: Gordita, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans',
-    'Helvetica Neue', sans-serif; */
+  font-family: Gordita, Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   margin: 4px;
-  background-color: var(--app-bg-primary) !important;
-  color: var(--app-text-primary) !important;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
 }
 
 .component {
@@ -19,8 +18,8 @@ body {
   box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
   padding: 15px;
   margin-bottom: 15px;
-  background-color: var(--app-bg-primary);
-  color: var(--app-text-primary);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 nav {

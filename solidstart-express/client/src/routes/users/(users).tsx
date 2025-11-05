@@ -85,7 +85,7 @@ export default function Users() {
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="mb-0">Users</h1>
         <button class="btn btn-success" onClick={handleAddUser}>
-          <i class="bi bi-plus-circle me-2"></i>Add User
+          <span class="icon icon-plus-circle icon-me-2"></span>Add User
         </button>
       </div>
 
@@ -138,12 +138,12 @@ export default function Users() {
               <Match when={users().data.length === 0}>
                 <div class="text-center py-5">
                   <div class="mb-3">
-                    <i class="bi bi-people text-muted" style="font-size: 3rem;"></i>
+                    <span class="icon icon-people text-muted icon-xl"></span>
                   </div>
                   <h3 class="text-muted mb-2">No users found</h3>
                   <p class="text-muted mb-4">Get started by adding your first user</p>
                   <button class="btn btn-primary" onClick={handleAddFirstUser}>
-                    <i class="bi bi-plus-circle me-2"></i>Add First User
+                    <span class="icon icon-plus-circle icon-me-2"></span>Add First User
                   </button>
                 </div>
               </Match>

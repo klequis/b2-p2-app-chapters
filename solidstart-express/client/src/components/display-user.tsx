@@ -36,7 +36,7 @@ export function DisplayUser(props: { user: User }) {
           {/* Right: Action Buttons */}
           <div class="d-flex align-items-center gap-2">
             <A class="btn btn-outline-primary btn-sm" href={`/users/edit/${props.user.id}`}>
-              <i class="bi bi-pencil"></i>
+              <span class="icon icon-pencil"></span>
             </A>
             <DeleteUser id={props.user.id} />
           </div>

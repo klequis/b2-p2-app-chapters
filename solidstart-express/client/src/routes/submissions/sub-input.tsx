@@ -82,7 +82,7 @@ export default function SubInput() {
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
                   <Button variant="primary">
-                    <i class="bi bi-send me-2"></i>
+                    <span class="icon icon-send icon-me-2"></span>
                     Submit Form
                   </Button>
                 </div>

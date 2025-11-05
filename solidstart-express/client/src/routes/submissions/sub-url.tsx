@@ -64,7 +64,7 @@ export default function SubUrl() {
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
                   <Button variant="secondary">
-                    <i class="bi bi-link me-2"></i>
+                    <span class="icon icon-link icon-me-2"></span>
                     Submit Form
                   </Button>
                 </div>

@@ -89,11 +89,11 @@ export default function AddUser() {
                 variant="outline-secondary"
                 onClick={() => window.history.back()}
               >
-                <i class="bi bi-arrow-left me-2"></i>
+                <span class="icon icon-arrow-left icon-me-2"></span>
                 Cancel
               </Button>
               <Button type="submit" variant="success">
-                <i class="bi bi-person-plus me-2"></i>
+                <span class="icon icon-person-plus icon-me-2"></span>
                 Add User
               </Button>
             </div>

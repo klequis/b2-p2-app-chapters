@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolidJS Docs Color Analysis</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1, h2, h3 {
+            color: #0f172a;
+        }
+        .color-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+        .color-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
+        .color-swatch {
+            height: 80px;
+            width: 100%;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .color-info {
+            padding: 12px;
+        }
+        .color-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .color-hex {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .color-usage {
+            font-size: 12px;
+            color: #475569;
+            font-style: italic;
+        }
+        .theme-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .light-theme {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .dark-theme {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #f8fafc;
+        }
+        .logo-colors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .logo-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .usage-example {
+            background: #f1f5f9;
+            border-left: 4px solid #3b82f6;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+        }
+        .code {
+            font-family: 'Monaco', 'Menlo', monospace;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 SolidJS Documentation Theme - Complete Color Analysis</h1>
+        <p>Based on analysis of the official <a href="https://github.com/solidjs/solid-docs">SolidJS docs repository</a>, here's a comprehensive breakdown of all colors used in their theme system.</p>
+
+        <!-- Main Layout Colors -->
+        <div class="color-section">
+            <h2>🏗️ Main Layout & Background Colors</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #f8fafc;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Background (Light)</div>
+                        <div class="color-hex">#f8fafc (slate-50)</div>
+                        <div class="color-usage">Main page background, body element</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #0f172a;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Background (Dark)</div>
+                        <div class="color-hex">#0f172a (slate-900)</div>
+                        <div class="color-usage">Dark mode main background</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #f1f5f9;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Secondary Background</div>
+                        <div class="color-hex">#f1f5f9 (slate-100)</div>
+                        <div class="color-usage">Cards, sidebar backgrounds</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1e293b;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Secondary Background (Dark)</div>
+                        <div class="color-hex">#1e293b (slate-800)</div>
+                        <div class="color-usage">Dark mode cards, dropdowns</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>From entry-server.tsx:</strong> <span class="code">bg-slate-50 dark:bg-slate-900</span><br>
+                <strong>From layout.tsx:</strong> <span class="code">bg-slate-50 dark:bg-slate-900</span>
+            </div>
+        </div>
+
+        <!-- Text Colors -->
+        <div class="color-section">
+            <h2>📝 Text & Typography Colors</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #0f172a;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Text</div>
+                        <div class="color-hex">#0f172a (slate-900)</div>
+                        <div class="color-usage">Main text, headings</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #f8fafc;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Text (Dark)</div>
+                        <div class="color-hex">#f8fafc (white)</div>
+                        <div class="color-usage">Dark mode main text</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #475569;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Secondary Text</div>
+                        <div class="color-hex">#475569 (slate-600)</div>
+                        <div class="color-usage">Secondary text, labels</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #cbd5e1;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Secondary Text (Dark)</div>
+                        <div class="color-hex">#cbd5e1 (slate-300)</div>
+                        <div class="color-usage">Dark mode secondary text</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #64748b;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Muted Text</div>
+                        <div class="color-hex">#64748b (slate-500)</div>
+                        <div class="color-usage">Disabled text, captions</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #94a3b8;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Muted Text (Dark)</div>
+                        <div class="color-hex">#94a3b8 (slate-400)</div>
+                        <div class="color-usage">Dark mode muted text</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>Navigation:</strong> <span class="code">text-slate-900 dark:text-slate-200</span><br>
+                <strong>TOC:</strong> <span class="code">text-slate-900 dark:text-white</span><br>
+                <strong>Secondary:</strong> <span class="code">text-slate-700 dark:text-slate-300</span>
+            </div>
+        </div>
+
+        <!-- Blue Accent Colors -->
+        <div class="color-section">
+            <h2>🔵 Blue Accent & Interactive Colors</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #3b82f6;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Blue</div>
+                        <div class="color-hex">#3b82f6 (blue-500)</div>
+                        <div class="color-usage">Links, active states, borders</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1d4ed8;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Blue 700</div>
+                        <div class="color-hex">#1d4ed8 (blue-700)</div>
+                        <div class="color-usage">Link text, gradients</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1e40af;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Blue 800</div>
+                        <div class="color-hex">#1e40af (blue-800)</div>
+                        <div class="color-usage">Link text, dark mode links</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #60a5fa;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Blue 400</div>
+                        <div class="color-hex">#60a5fa (blue-400)</div>
+                        <div class="color-usage">Dark mode links, highlights</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #93c5fd;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Blue 300</div>
+                        <div class="color-hex">#93c5fd (blue-300)</div>
+                        <div class="color-usage">Light accents, gradients</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #dbeafe;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Blue 200</div>
+                        <div class="color-hex">#dbeafe (blue-200)</div>
+                        <div class="color-usage">Code backgrounds, subtle highlights</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>Navigation active:</strong> <span class="code">border-b-blue-500</span><br>
+                <strong>Link text:</strong> <span class="code">text-blue-700 dark:text-blue-300</span><br>
+                <strong>Code highlights:</strong> <span class="code">bg-blue-200 dark:bg-slate-600/60</span>
+            </div>
+        </div>
+
+        <!-- SolidJS Brand Colors -->
+        <div class="color-section">
+            <h2>🟢 SolidJS Brand & Logo Colors</h2>
+            <div class="logo-colors">
+                <div class="logo-swatch" style="background: #76b3e1;">#76b3e1</div>
+                <div class="logo-swatch" style="background: #4377bb;">#4377bb</div>
+                <div class="logo-swatch" style="background: #518ac8;">#518ac8</div>
+                <div class="logo-swatch" style="background: #1f3b77;">#1f3b77</div>
+                <div class="logo-swatch" style="background: #315aa9;">#315aa9</div>
+                <div class="logo-swatch" style="background: #dcf2fd; color: black;">#dcf2fd</div>
+            </div>
+            
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #76b3e1;"></div>
+                    <div class="color-info">
+                        <div class="color-name">SolidJS Primary Blue</div>
+                        <div class="color-hex">#76b3e1</div>
+                        <div class="color-usage">Main logo color, primary brand</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #518ac8;"></div>
+                    <div class="color-info">
+                        <div class="color-name">SolidJS Blue Variant</div>
+                        <div class="color-hex">#518ac8</div>
+                        <div class="color-usage">Logo gradients, hover states</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #4377bb;"></div>
+                    <div class="color-info">
+                        <div class="color-name">SolidJS Blue Dark</div>
+                        <div class="color-hex">#4377bb</div>
+                        <div class="color-usage">Logo gradients, darker accents</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #dcf2fd;"></div>
+                    <div class="color-info">
+                        <div class="color-name">SolidJS Light Blue</div>
+                        <div class="color-hex">#dcf2fd</div>
+                        <div class="color-usage">Light gradients in logo</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>From logo.tsx:</strong> Primary logo uses these gradient stops in linearGradient definitions
+            </div>
+        </div>
+
+        <!-- Component & State Colors -->
+        <div class="color-section">
+            <h2>🎛️ Component & State Colors</h2>
+            <div class="color-grid">
+                <!-- Success/Emerald -->
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #10b981;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Success Green</div>
+                        <div class="color-hex">#10b981 (emerald-500)</div>
+                        <div class="color-usage">Success states, note callouts</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #059669;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Emerald 600</div>
+                        <div class="color-hex">#059669</div>
+                        <div class="color-usage">Note callout borders</div>
+                    </div>
+                </div>
+                <!-- Warning/Amber -->
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #f59e0b;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Warning Amber</div>
+                        <div class="color-hex">#f59e0b (amber-500)</div>
+                        <div class="color-usage">Warning states, caution callouts</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #d97706;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Amber 600</div>
+                        <div class="color-hex">#d97706</div>
+                        <div class="color-usage">Caution callout borders</div>
+                    </div>
+                </div>
+                <!-- Danger/Red -->
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #ef4444;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Danger Red</div>
+                        <div class="color-hex">#ef4444 (red-500)</div>
+                        <div class="color-usage">Error states, danger callouts</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #dc2626;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Red 600</div>
+                        <div class="color-hex">#dc2626</div>
+                        <div class="color-usage">Danger callout borders</div>
+                    </div>
+                </div>
+                <!-- Purple/Violet -->
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #8b5cf6;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Violet 500</div>
+                        <div class="color-hex">#8b5cf6</div>
+                        <div class="color-usage">Tip callouts, special highlights</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #7c3aed;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Violet 600</div>
+                        <div class="color-hex">#7c3aed</div>
+                        <div class="color-usage">Tip callout borders</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>Callout containers:</strong><br>
+                <span class="code">bg-emerald-500/20 border-emerald-500</span> (note)<br>
+                <span class="code">bg-violet-800/20 border-violet-900</span> (tip)<br>
+                <span class="code">bg-amber-400/30 border-amber-600</span> (caution)<br>
+                <span class="code">bg-red-400/30 border-red-600</span> (danger)
+            </div>
+        </div>
+
+        <!-- Hero Section Colors -->
+        <div class="color-section">
+            <h2>🌟 Hero Section & Special Elements</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(to right, #a5f3fc, #7dd3fc);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Hero Background</div>
+                        <div class="color-hex">sky-100/80 (light)</div>
+                        <div class="color-usage">Hero section background</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #0A101F; opacity: 0.8;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Code Block Background</div>
+                        <div class="color-hex">#0A101F/80</div>
+                        <div class="color-usage">Hero code snippet background</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #0ea5e9;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Sky Border</div>
+                        <div class="color-hex">#0ea5e9 (sky-500)</div>
+                        <div class="color-usage">Hero border, accents</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #bae6fd;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Sky 200</div>
+                        <div class="color-hex">#bae6fd</div>
+                        <div class="color-usage">Hero border light mode</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>Hero section:</strong> <span class="code">bg-sky-100/80 border-sky-200</span><br>
+                <strong>Dark mode:</strong> <span class="code">dark:border-none dark:bg-slate-900</span>
+            </div>
+        </div>
+
+        <!-- Header & Navigation -->
+        <div class="color-section">
+            <h2>🧭 Header & Navigation Colors</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #dbeafe; opacity: 0.8;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Header Background</div>
+                        <div class="color-hex">blue-50/80</div>
+                        <div class="color-usage">Sticky header background</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1e293b; opacity: 0.95;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Header Background (Dark)</div>
+                        <div class="color-hex">slate-900/95</div>
+                        <div class="color-usage">Dark mode header when scrolled</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #e2e8f0;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Border & Dividers</div>
+                        <div class="color-hex">#e2e8f0 (slate-200)</div>
+                        <div class="color-usage">Borders, dividers, subtle outlines</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #334155;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Dark Borders</div>
+                        <div class="color-hex">#334155 (slate-700)</div>
+                        <div class="color-usage">Dark mode borders</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>Header:</strong> <span class="code">bg-blue-50/80 dark:bg-slate-900/95</span><br>
+                <strong>Navigation hover:</strong> <span class="code">hover:bg-slate-200 dark:hover:bg-slate-600</span>
+            </div>
+        </div>
+
+        <!-- Code & Syntax Colors -->
+        <div class="color-section">
+            <h2>💻 Code & Syntax Highlighting</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #f1f5f9;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Inline Code Background</div>
+                        <div class="color-hex">#f1f5f9 (slate-100)</div>
+                        <div class="color-usage">Inline code, light code blocks</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #020617;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Code Background (Dark)</div>
+                        <div class="color-hex">#020617 (slate-950)</div>
+                        <div class="color-usage">Dark mode code blocks</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #ec4899;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Syntax Pink</div>
+                        <div class="color-hex">#ec4899 (pink-400)</div>
+                        <div class="color-usage">Keywords, class names in code</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #0ea5e9;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Syntax Sky</div>
+                        <div class="color-hex">#0ea5e9 (sky-500)</div>
+                        <div class="color-usage">Strings, properties in code</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #14b8a6;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Syntax Teal</div>
+                        <div class="color-hex">#14b8a6 (teal-500)</div>
+                        <div class="color-usage">Functions, units in CSS</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>From prism.css:</strong><br>
+                <span class="code">color: theme("colors.pink.400")</span> - keywords<br>
+                <span class="code">color: theme("colors.sky.300")</span> - strings<br>
+                <span class="code">color: theme("colors.slate.300")</span> - attributes
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="color-section">
+            <h2>📋 Color System Summary</h2>
+            <div class="theme-section">
+                <div class="light-theme color-section">
+                    <h3>Light Theme</h3>
+                    <ul>
+                        <li><strong>Primary Background:</strong> #f8fafc (slate-50)</li>
+                        <li><strong>Secondary Background:</strong> #f1f5f9 (slate-100)</li>
+                        <li><strong>Primary Text:</strong> #0f172a (slate-900)</li>
+                        <li><strong>Secondary Text:</strong> #475569 (slate-600)</li>
+                        <li><strong>Borders:</strong> #e2e8f0 (slate-200)</li>
+                        <li><strong>Links:</strong> #1d4ed8 (blue-700)</li>
+                        <li><strong>Brand Accent:</strong> #76b3e1 (SolidJS blue)</li>
+                    </ul>
+                </div>
+                <div class="dark-theme color-section">
+                    <h3>Dark Theme</h3>
+                    <ul>
+                        <li><strong>Primary Background:</strong> #0f172a (slate-900)</li>
+                        <li><strong>Secondary Background:</strong> #1e293b (slate-800)</li>
+                        <li><strong>Primary Text:</strong> #f8fafc (white)</li>
+                        <li><strong>Secondary Text:</strong> #cbd5e1 (slate-300)</li>
+                        <li><strong>Borders:</strong> #334155 (slate-700)</li>
+                        <li><strong>Links:</strong> #60a5fa (blue-400)</li>
+                        <li><strong>Brand Accent:</strong> #76b3e1 (SolidJS blue)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="usage-example">
+                <strong>Key Implementation Notes:</strong><br>
+                • Uses Tailwind CSS slate color palette as foundation<br>
+                • Implements proper dark mode with <span class="code">[data-theme*='dark']</span> selector<br>
+                • Brand blue (#76b3e1) remains consistent across themes<br>
+                • Semantic color system for callouts (emerald, amber, red, violet)<br>
+                • High contrast ratios for accessibility compliance
+            </div>
+        </div>
+
+        <!-- Implementation Guide -->
+        <div class="color-section">
+            <h2>🛠️ Implementation Guide</h2>
+            <p>To implement this color scheme in your application:</p>
+            
+            <h4>1. Body/Root Styling</h4>
+            <div class="usage-example">
+                <span class="code">body { background: #f8fafc; color: #0f172a; }</span><br>
+                <span class="code">html[data-theme="dark"] body { background: #0f172a; color: #f8fafc; }</span>
+            </div>
+
+            <h4>2. Typography</h4>
+            <div class="usage-example">
+                <span class="code">h1, h2, h3 { color: #0f172a; }</span><br>
+                <span class="code">html[data-theme="dark"] h1, h2, h3 { color: #f8fafc; }</span><br>
+                <span class="code">.text-secondary { color: #475569; }</span><br>
+                <span class="code">html[data-theme="dark"] .text-secondary { color: #cbd5e1; }</span>
+            </div>
+
+            <h4>3. Components</h4>
+            <div class="usage-example">
+                <span class="code">.card { background: #f1f5f9; border: 1px solid #e2e8f0; }</span><br>
+                <span class="code">html[data-theme="dark"] .card { background: #1e293b; border: 1px solid #334155; }</span>
+            </div>
+
+            <h4>4. Brand Colors</h4>
+            <div class="usage-example">
+                <span class="code">:root { --solid-blue: #76b3e1; --solid-blue-dark: #518ac8; }</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

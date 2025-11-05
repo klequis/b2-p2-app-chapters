@@ -134,11 +134,11 @@ const user: () => QueryResponse<{
                           variant="outline-secondary"
                           onClick={() => window.history.back()}
                         >
-                          <i class="bi bi-arrow-left me-2"></i>
+                          <span class="icon icon-arrow-left icon-me-2"></span>
                           Cancel
                         </Button>
                         <Button type="submit" variant="primary">
-                          <i class="bi bi-pencil me-2"></i>
+                          <span class="icon icon-pencil icon-me-2"></span>
                           Update User
                         </Button>
                       </div>
