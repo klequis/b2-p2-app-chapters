@@ -35,20 +35,6 @@ export default function ActionTryThrowCatchReturn() {
                   />
                 </div>
 
-                {/* Admin Checkbox */}
-                <div class="mb-4">
-                  <div class="form-check">
-                    <input 
-                      class="form-check-input" 
-                      type="checkbox" 
-                      name="isadmin" 
-                      id="isadmin" 
-                      value="true" 
-                    />
-                    <Label for="isadmin" check text="Is admin" />
-                  </div>
-                </div>
-
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
                   <Button type="submit" variant="info">

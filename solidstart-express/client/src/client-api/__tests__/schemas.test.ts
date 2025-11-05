@@ -15,7 +15,6 @@ describe('schemas.ts', () => {
         const validUser = {
           name: 'John Doe',
           age: 25,
-          isadmin: 'on',
           isdefault: false,
         }
 
@@ -25,7 +24,6 @@ describe('schemas.ts', () => {
           expect(result.data).toEqual({
             name: 'John Doe',
             age: 25,
-            isadmin: true, // "on" transforms to true
             isdefault: false,
           })
         }
@@ -40,7 +38,6 @@ describe('schemas.ts', () => {
         expect(result.success).toBe(true)
         if (result.success) {
           expect(result.data.name).toBe('Jane Doe')
-          expect(result.data.isadmin).toBe(false)
           expect(result.data.isdefault).toBe(false)
           expect(result.data.age).toBeUndefined()
         }
@@ -49,14 +46,12 @@ describe('schemas.ts', () => {
       it('should transform undefined boolean fields to false', () => {
         const userData = {
           name: 'Test User',
-          isadmin: undefined,
           isdefault: undefined,
         }
 
         const result = AddUserSchema.safeParse(userData)
         expect(result.success).toBe(true)
         if (result.success) {
-          expect(result.data.isadmin).toBe(false)
           expect(result.data.isdefault).toBe(false)
         }
       })
@@ -101,7 +96,6 @@ describe('schemas.ts', () => {
           id: 1,
           name: 'Updated Name',
           age: 30,
-          isadmin: true,
           isdefault: false,
         }
 
@@ -123,7 +117,6 @@ describe('schemas.ts', () => {
         if (result.success) {
           expect(result.data.id).toBe(1)
           expect(result.data.name).toBe('Just Name Update')
-          expect(result.data.isadmin).toBe(false) // Should default to false
           expect(result.data.isdefault).toBe(false) // Should default to false
         }
       })

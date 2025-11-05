@@ -5,11 +5,6 @@ import * as z from "zod";
 export const AddUserSchema = z.object({
   name: z.string().min(1).max(100),
   age: z.coerce.number().min(0).optional(),
-  // isadmin: z.union([z.string(), z.undefined()]).transform(v => {
-  //   console.log('Transforming isadmin value:', v);
-  //   return v === "on" ? true : false
-  // }),
-  isadmin: z.union([z.string(), z.undefined()]).transform(v => v === "on" ? true : false),
   isdefault: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
 });
 
@@ -18,8 +13,6 @@ export const UpdateUserSchema = z.object({
   id: z.coerce.number().min(0),
   name: z.string(),
   age: z.coerce.number().min(0).optional(),
-  isadmin: z.union([z.string(), z.undefined()]).transform(v => v === "on" ? true : false),
-  // isadmin: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v),
   isdefault: z.union([z.boolean(), z.undefined()]).transform(v => v === undefined ? false : v)
 });
 

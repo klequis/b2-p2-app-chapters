@@ -24,7 +24,7 @@ interface LabelProps extends JSX.LabelHTMLAttributes<HTMLLabelElement> {
  * <Label for="name" text="Full Name" />
  * 
  * // Checkbox label
- * <Label for="isadmin" check text="Administrator" />
+ * <Label for="active" check text="Active Status" />
  * 
  * // With additional classes
  * <Label for="special" text="Special Field" class="text-danger" />

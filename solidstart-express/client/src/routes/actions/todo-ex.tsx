@@ -1,7 +1,6 @@
 import { addUserNoRedirect } from "~/client-api/query-action";
 import { Show, For, Suspense, createResource } from 'solid-js'
 import { A, createAsync, useLocation, useSubmission } from '@solidjs/router'
-import type { Todo } from '~/types'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import Button from '~/components/button'

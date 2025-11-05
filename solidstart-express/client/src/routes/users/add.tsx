@@ -84,19 +84,6 @@ export default function AddUser() {
               />
             </div>
 
-            {/* Admin Checkbox */}
-            <div class="mb-4">
-              <div class="form-check">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  name="isadmin"
-                  id="isadmin"
-                />
-                <Label for="isadmin" check text="Grant administrative access to this user" />
-              </div>
-            </div>
-
             {/* Submit Button */}
             <div class="d-flex justify-content-end gap-2 pt-3 border-top">
               <Button 

@@ -277,22 +277,6 @@ export default function NewComponent2() {
                   />
                 </div>
                 
-                <div class="mb-4">
-                  <div class="form-check">
-                    <input
-                      class="form-check-input"
-                      type="checkbox"
-                      name="isadmin"
-                      id="isadmin2"
-                      disabled={sub.pending}
-                    />
-                    <Label for="isadmin2" check text="Administrator privileges" />
-                    <Show when={sub.pending}>
-                      <small class="text-muted ms-2">(Cannot change during submission)</small>
-                    </Show>
-                  </div>
-                </div>
-                
                 {/* Advanced button states with Switch/Match */}
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                   <Switch>

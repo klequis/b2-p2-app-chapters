@@ -54,7 +54,6 @@ export default function EditUser(props: RouteSectionProps) {
 const user: () => QueryResponse<{
     id: number;
     name: string;
-    isadmin: boolean;
     isdefault: boolean;
     age?: number | undefined;
 }>
@@ -126,24 +125,6 @@ const user: () => QueryResponse<{
                           value={user().data[0].age ?? ''}
                           required
                         />
-                      </div>
-
-                      {/* Admin Checkbox */}
-                      <div class="mb-4">
-                        <div class="form-check">
-                          <input
-                            class="form-check-input"
-                            type="checkbox"
-                            name="isadmin"
-                            id="isadmin"
-                            checked={user().data[0].isadmin}
-                          />
-                          <Label
-                            for="isadmin"
-                            check
-                            text="Grant administrative access to this user"
-                          />
-                        </div>
                       </div>
 
                       {/* Submit Button */}
@@ -230,19 +211,6 @@ return (
                 type="number"
                 class="form-control"
                 value={user().data[0].age}
-              />
-            </div>
-          </div>
-          <div class="d-flex mb-3">
-            <Label for="isadmin" text="Is Admin:" class="form-label-fixed" />
-            <div class="form-input-container">
-              <input
-                id="isadmin"
-                name="isadmin"
-                type="checkbox"
-                class="form-check-input"
-                checked={user().data[0].isadmin}
-                // disabled
               />
             </div>
           </div>
