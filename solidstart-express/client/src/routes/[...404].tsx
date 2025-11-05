@@ -2,6 +2,7 @@ import { Title } from '@solidjs/meta'
 import { HttpStatusCode } from '@solidjs/start'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import { PageTitle } from '~/components/page-title'
 
 export default function NotFound() {
   return (
@@ -9,7 +10,7 @@ export default function NotFound() {
       <Filename text="[...404].tsx" small />
       <Title>Not Found</Title>
       <HttpStatusCode code={404} />
-      <h1>Page Not Found</h1>
+      <PageTitle text="Page Not Found" />
       <p>
         Visit{' '}
         <a href="https://start.solidjs.com" target="_blank">

@@ -15,6 +15,7 @@ import { User } from '~/types'
 import { Alert } from "~/components/alert";
 import { Component } from "~/components/component";
 import { Filename } from "~/components/filename";
+import { PageTitle } from "~/components/page-title";
 
 
 export default function QueryTryThrowCatchRethrow() {
@@ -25,7 +26,7 @@ export default function QueryTryThrowCatchRethrow() {
   return (
     <Component>
       <Filename text="errors/query-try-throw-catch-rethrow.tsx" small />
-      <h1>query&gt;try&gt;throw&gt;catch&gt;rethrow</h1>
+      <PageTitle text="query>try>throw>catch>rethrow" />
       <p>
         This route tests throwing an error, catching it, and rethrowing it from
         the query function.

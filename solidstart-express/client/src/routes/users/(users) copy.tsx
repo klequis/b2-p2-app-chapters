@@ -7,6 +7,7 @@ import { log, logFn } from '~/utils'
 // import Fatal from '~/components/fatal'
 import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
+import { PageTitle } from '~/components/page-title'
 
 export const route = {
   preload() {
@@ -59,7 +60,7 @@ export default function Users() {
 
   return (
     <>
-      <h1>Users</h1>
+      <PageTitle text="Users" />
       <Switch
         fallback={
           <Alert>

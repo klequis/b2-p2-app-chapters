@@ -3,6 +3,7 @@ import { Show, For, Suspense, createResource } from 'solid-js'
 import { A, createAsync, useLocation, useSubmission } from '@solidjs/router'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import { PageTitle } from '~/components/page-title'
 import Button from '~/components/button'
 import Label from '../../components/label'
 
@@ -16,7 +17,7 @@ export default function TodoEx() {
       <Filename text="actions/todo-ex.tsx" small />
       <section class="user-form">
       <header class="header">
-        <h1>Add User</h1>
+        <PageTitle text="Add User" />
         
         <form
           ref={formRef}

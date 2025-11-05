@@ -1,6 +1,7 @@
 import { addUserNoRedirect } from "~/client-api/query-action"
 import { Component } from "~/components/component"
 import { Filename } from "~/components/filename"
+import { PageTitle } from "~/components/page-title"
 import { clientOnly } from '@solidjs/start'
 import Button from '../../components/button'
 import Label from '../../components/label'
@@ -13,7 +14,7 @@ export default function WithJs() {
   return (
     <Component>
       <Filename text="actions/with-js.tsx" small />
-      <h1>With .js files</h1>
+      <PageTitle text="With .js files" />
       <form
         action={addUserNoRedirect}
         method="post"

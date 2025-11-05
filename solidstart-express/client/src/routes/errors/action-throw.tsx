@@ -5,6 +5,7 @@ import { createEffect } from 'solid-js'
 import { actionThrow } from '~/client-api/query-action'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import { PageTitle } from '~/components/page-title'
 import Button from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
@@ -17,7 +18,7 @@ export default function ActionThrow() {
   return (
     <Component>
       <Filename text="errors/action-throw.tsx" small />
-      <h1>action&gt;throw</h1>
+      <PageTitle text="action>throw" />
       <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
           <div class="card shadow-sm border-danger">

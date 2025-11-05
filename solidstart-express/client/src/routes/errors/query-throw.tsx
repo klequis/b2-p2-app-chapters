@@ -15,6 +15,7 @@ import { DisplayUser } from '~/components/display-user'
 import { User } from '~/types'
 import { Alert } from "~/components/alert";
 import { Filename } from "~/components/filename";
+import { PageTitle } from "~/components/page-title";
 
 //* Result
 
@@ -28,7 +29,7 @@ export default function QueryThrow() {
   return (
     <div>
       <Filename text="errors/query-throw.tsx" small />
-      <h1>query&gt;throw</h1>
+      <PageTitle text="query>throw" />
 
       <Suspense
         fallback={

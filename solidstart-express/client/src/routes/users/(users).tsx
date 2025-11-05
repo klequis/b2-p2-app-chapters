@@ -15,6 +15,7 @@ import { Alert } from '~/components/alert'
 import { logSubmission } from '~/utils/log-submission'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import { PageTitle } from '~/components/page-title'
 import Button from '~/components/button'
 
 export const route = {
@@ -68,16 +69,24 @@ export default function Users() {
     console.log('sub', sub.input?.[0])
   })
 
+  const handleAddUser = () => {
+    navigate('/users/add')
+  }
+
+  const handleAddFirstUser = () => {
+    navigate('/users/add')
+  }
+
   return (
     <Component>
       <Filename text="users/(users).tsx" small />
       
-      {/* Page Header */}
+      {/* Page Header with Actions */}
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="mb-0">Users</h1>
-        <Button variant="success" onClick={() => navigate('/users/add')}>
+        <button class="btn btn-success" onClick={handleAddUser}>
           <i class="bi bi-plus-circle me-2"></i>Add User
-        </Button>
+        </button>
       </div>
 
       {/* Delete Status Alert */}
@@ -133,9 +142,9 @@ export default function Users() {
                   </div>
                   <h3 class="text-muted mb-2">No users found</h3>
                   <p class="text-muted mb-4">Get started by adding your first user</p>
-                  <Button variant="primary" onClick={() => navigate('/users/add')}>
+                  <button class="btn btn-primary" onClick={handleAddFirstUser}>
                     <i class="bi bi-plus-circle me-2"></i>Add First User
-                  </Button>
+                  </button>
                 </div>
               </Match>
               

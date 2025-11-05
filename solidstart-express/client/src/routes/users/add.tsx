@@ -8,6 +8,7 @@ import { logSubmissionProxy } from '~/utils/log-submission-proxy'
 import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import { PageTitle } from '~/components/page-title'
 import Button from '~/components/button'
 import Label from '~/components/label'
 
@@ -45,10 +46,7 @@ export default function AddUser() {
     <Component>
       <Filename text="users/add.tsx" small />
       
-      {/* Page Header */}
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="mb-0">Add User</h1>
-      </div>
+      <PageTitle text="Add User" />
 
       {/* Form Card */}
       <div class="card">

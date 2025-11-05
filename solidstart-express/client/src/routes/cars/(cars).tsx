@@ -13,6 +13,7 @@ import { DisplayCar } from '../../components/display-car'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import { PageTitle } from '~/components/page-title'
 
 export const route = {
   preload() {
@@ -31,7 +32,7 @@ export default function Cars() {
   return (
     <Component>
       <Filename text="cars/(cars).tsx" small />
-      <h1>Cars</h1>
+      <PageTitle text="Cars" />
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch
           fallback={

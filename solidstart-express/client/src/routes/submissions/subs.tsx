@@ -3,6 +3,7 @@ import { addUserNoRedirect } from '~/client-api/query-action'
 import { useSubmissions } from '@solidjs/router'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import { PageTitle } from '~/components/page-title'
 import './submissions.css'
 
 //! This code may not be correct. Review before using.
@@ -12,7 +13,7 @@ export default function Submissions() {
   return (
     <Component>
       <Filename text="submissions/subs.tsx" small />
-      <h1>subs</h1>
+      <PageTitle text="subs" />
       {/* //! fix this code
       // <div>
       //   <ul>

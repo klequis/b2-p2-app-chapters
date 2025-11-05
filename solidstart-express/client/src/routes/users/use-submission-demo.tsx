@@ -4,6 +4,7 @@ import { createEffect, createSignal, Show, Switch, Match, For } from 'solid-js'
 import StateSnapshot from '~/components/submission-demo/state-snapshot'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
+import { PageTitle } from '~/components/page-title'
 import Button from '~/components/button'
 import Label from '../../components/label'
 
@@ -166,7 +167,7 @@ export default function NewComponent2() {
   return (
     <Component>
       <Filename text="users/use-submission-demo.tsx" small />
-      <h1>useSubmission Demo #2: Advanced Patterns & Interactive Features</h1>
+      <PageTitle text="useSubmission Demo #2: Advanced Patterns & Interactive Features" />
       <p class="text-muted">
         Dynamic UI responses, validation states, and submission tracking
       </p>
