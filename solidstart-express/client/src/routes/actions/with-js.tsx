@@ -23,7 +23,7 @@ export default function WithJs() {
           // For now, just allow the action to proceed
         }}
       >
-        <div class="form-group">
+        <div class="mb-4">
           <Label for="name" text="Name" />
           <input
             type="text"
@@ -32,7 +32,7 @@ export default function WithJs() {
             class="form-input"
           />
         </div>
-        <div class="form-group">
+        <div class="mb-4">
           <Label for="age" text="Age" />
           <input
             type="number"

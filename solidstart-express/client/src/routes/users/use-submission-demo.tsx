@@ -226,7 +226,7 @@ export default function NewComponent2() {
             <div class="card-body">
               {/* Complete form with all fields */}
               <form action={addUserNoRedirect} method="post">
-                <div class="mb-3">
+                <div class="mb-4">
                   <Label for="name2" text="Name:" />
                   <Switch>
                     <Match when={sub.pending}>
@@ -263,7 +263,7 @@ export default function NewComponent2() {
                   </Show>
                 </div>
                 
-                <div class="mb-3">
+                <div class="mb-4">
                   <Label for="age2" text="Age:" />
                   <input
                     class={`form-control ${sub.error ? 'is-invalid' : ''} ${sub.result ? 'is-valid' : ''}`}
@@ -277,7 +277,7 @@ export default function NewComponent2() {
                   />
                 </div>
                 
-                <div class="mb-3">
+                <div class="mb-4">
                   <div class="form-check">
                     <input
                       class="form-check-input"

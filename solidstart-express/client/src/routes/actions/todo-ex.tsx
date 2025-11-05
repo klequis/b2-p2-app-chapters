@@ -37,7 +37,7 @@ export default function TodoEx() {
             }, 100);
           }}
         >
-          <div class="form-group">
+          <div class="mb-4">
             <Label for="name" text="Name" />
             <input
               name="name"
@@ -50,7 +50,7 @@ export default function TodoEx() {
             />
           </div>
 
-          <div class="form-group">
+          <div class="mb-4">
             <Label for="age" text="Age" />
             <input
               name="age"

@@ -84,69 +84,84 @@ const user: () => QueryResponse<{
                 <div class="card shadow-sm">
                   <div class="card-body">
                     <FormTitle text="Edit User" />
-                    <p class="text-muted text-center mb-4">User: {JSON.stringify(user().data[0])}</p>
-            <form action={updateUser} method={'post'} class="needs-validation" novalidate>
-              {/* Name Field */}
-              <div class="mb-4">
-                <Label for="name" text="Full Name" />
-                <input
-                  class="form-control"
-                  type="text"
-                  name="name"
-                  id="name"
-                  placeholder="Enter user's first and last name"
-                  value={user().data[0].name}
-                  required
-                />
-              </div>
+                    <p class="text-muted text-center mb-4">
+                      User: {JSON.stringify(user().data[0])}
+                    </p>
+                    <form
+                      action={updateUser}
+                      method={'post'}
+                      class="needs-validation"
+                      novalidate
+                    >
+                      {/* Name Field */}
+                      <div class="mb-4">
+                        <Label for="name" text="Full Name" />
+                        <input
+                          class="form-control"
+                          type="text"
+                          name="name"
+                          id="name"
+                          placeholder="Enter user's first and last name"
+                          value={user().data[0].name}
+                          required
+                        />
+                      </div>
 
-              {/* Age Field */}
-              <div class="mb-4">
-                <Label for="age" text="Age (1-120 years)" />
-                <input type="hidden" name="id" value={user().data[0].id} />
-                <input
-                  class="form-control"
-                  type="number"
-                  name="age"
-                  id="age"
-                  placeholder="Enter age"
-                  min="1"
-                  max="120"
-                  value={user().data[0].age ?? ''}
-                  required
-                />
-              </div>
+                      {/* Age Field */}
+                      <div class="mb-4">
+                        <Label for="age" text="Age (1-120 years)" />
+                        <input
+                          type="hidden"
+                          name="id"
+                          value={user().data[0].id}
+                        />
+                        <input
+                          class="form-control"
+                          type="number"
+                          name="age"
+                          id="age"
+                          placeholder="Enter age"
+                          min="1"
+                          max="120"
+                          value={user().data[0].age ?? ''}
+                          required
+                        />
+                      </div>
 
-              {/* Admin Checkbox */}
-              <div class="mb-4">
-                <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    name="isadmin"
-                    id="isadmin"
-                    checked={user().data[0].isadmin}
-                  />
-                  <Label for="isadmin" check text="Grant administrative access to this user" />
-                </div>
-              </div>
+                      {/* Admin Checkbox */}
+                      <div class="mb-4">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            name="isadmin"
+                            id="isadmin"
+                            checked={user().data[0].isadmin}
+                          />
+                          <Label
+                            for="isadmin"
+                            check
+                            text="Grant administrative access to this user"
+                          />
+                        </div>
+                      </div>
 
-              {/* Submit Button */}
-              <div class="d-flex justify-content-end gap-2 pt-3 border-top">
-                <Button 
-                  type="button" 
-                  variant="outline-secondary"
-                  onClick={() => window.history.back()}
-                >
-                  <i class="bi bi-arrow-left me-2"></i>
-                  Cancel
-                </Button>
-                <Button type="submit" variant="primary">
-                  <i class="bi bi-pencil me-2"></i>
-                  Update User
-                </Button>
-              </div>
-            </form>
+                      {/* Submit Button */}
+                      <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                        <Button
+                          type="button"
+                          variant="outline-secondary"
+                          onClick={() => window.history.back()}
+                        >
+                          <i class="bi bi-arrow-left me-2"></i>
+                          Cancel
+                        </Button>
+                        <Button type="submit" variant="primary">
+                          <i class="bi bi-pencil me-2"></i>
+                          Update User
+                        </Button>
+                      </div>
+                    </form>
                   </div>
                 </div>
               </div>
