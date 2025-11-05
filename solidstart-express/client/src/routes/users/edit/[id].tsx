@@ -14,6 +14,8 @@ import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import Button from '~/components/button'
+import Label from '~/components/label'
+import FormTitle from '~/components/FormTitle'
 
 export const route = {
   preload({ params }) {
@@ -77,49 +79,78 @@ const user: () => QueryResponse<{
             </Alert>
           </Match>
           <Match when={user().data.length > 0}>
-            <p>User: {JSON.stringify(user().data[0])}</p>
-            <form action={updateUser} method={'post'}>
-              <div class="mb-3">
-                <label class="form-label" for="name">
-                  Name:
-                </label>
+            <div class="row justify-content-center">
+              <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <FormTitle text="Edit User" />
+                    <p class="text-muted text-center mb-4">User: {JSON.stringify(user().data[0])}</p>
+            <form action={updateUser} method={'post'} class="needs-validation" novalidate>
+              {/* Name Field */}
+              <div class="mb-4">
+                <Label for="name" text="Full Name" />
                 <input
-                  class="form-control-sm"
+                  class="form-control"
                   type="text"
                   name="name"
                   id="name"
+                  placeholder="Enter user's first and last name"
                   value={user().data[0].name}
                   required
                 />
               </div>
-              <div class="mb-3">
-                <label class="form-label" for="age">
-                  Age:
-                </label>
+
+              {/* Age Field */}
+              <div class="mb-4">
+                <Label for="age" text="Age (1-120 years)" />
                 <input type="hidden" name="id" value={user().data[0].id} />
                 <input
-                  class="form-control-sm"
-                  type="text"
+                  class="form-control"
+                  type="number"
                   name="age"
                   id="age"
+                  placeholder="Enter age"
+                  min="1"
+                  max="120"
                   value={user().data[0].age ?? ''}
                   required
                 />
               </div>
-              <div class="mb-3">
-                <label class="form-check-label" for="isadmin">
-                  Is admin
-                </label>
-                <input
-                  class="form-check-input-sm"
-                  type="checkbox"
-                  name="isadmin"
-                  id="isadmin"
-                  checked={user().data[0].isadmin}
-                />
+
+              {/* Admin Checkbox */}
+              <div class="mb-4">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="isadmin"
+                    id="isadmin"
+                    checked={user().data[0].isadmin}
+                  />
+                  <Label for="isadmin" check text="Grant administrative access to this user" />
+                </div>
               </div>
-              <Button type="submit" variant="primary">Update User</Button>
+
+              {/* Submit Button */}
+              <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                <Button 
+                  type="button" 
+                  variant="outline-secondary"
+                  onClick={() => window.history.back()}
+                >
+                  <i class="bi bi-arrow-left me-2"></i>
+                  Cancel
+                </Button>
+                <Button type="submit" variant="primary">
+                  <i class="bi bi-pencil me-2"></i>
+                  Update User
+                </Button>
+              </div>
             </form>
+                  </div>
+                </div>
+              </div>
+            </div>
           </Match>
         </Switch>
       </Show>
@@ -159,17 +190,13 @@ return (
         <form action={updateUser} method="post">
           <input type="hidden" name="id" value={user().data[0].id} />
           <div class="d-flex mb-3">
-            <label for="id" class="form-label-fixed">
-              ID:
-            </label>
+            <Label for="id" text="ID:" class="form-label-fixed" />
             <div class="form-input-container">
-              <label>{user().data[0].id}</label>
+              <span>{user().data[0].id}</span>
             </div>
           </div>
           <div class="d-flex mb-3">
-            <label for="name" class="form-label-fixed">
-              Name:
-            </label>
+            <Label for="name" text="Name:" class="form-label-fixed" />
             <div class="form-input-container">
               <input
                 id="name"
@@ -180,9 +207,7 @@ return (
             </div>
           </div>
           <div class="d-flex mb-3">
-            <label for="age" class="form-label-fixed">
-              Age:
-            </label>
+            <Label for="age" text="Age:" class="form-label-fixed" />
             <div class="form-input-container">
               <input
                 id="age"
@@ -194,9 +219,7 @@ return (
             </div>
           </div>
           <div class="d-flex mb-3">
-            <label for="isadmin" class="form-label-fixed">
-              Is Admin:
-            </label>
+            <Label for="isadmin" text="Is Admin:" class="form-label-fixed" />
             <div class="form-input-container">
               <input
                 id="isadmin"

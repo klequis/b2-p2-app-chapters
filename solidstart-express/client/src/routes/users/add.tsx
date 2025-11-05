@@ -9,6 +9,7 @@ import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import Button from '~/components/button'
+import Label from '~/components/label'
 
 /*
   //* userSubmission props
@@ -43,48 +44,77 @@ export default function AddUser() {
   return (
     <Component>
       <Filename text="users/add.tsx" small />
-      <h2>Add User</h2>
-      <Alert />
-      <form action={addUser} method={'post'}>
-        <div class="mb-3">
-          <label class="form-label" for="name">
-            Name:
-          </label>
-          <input
-            class="form-control-sm"
-            type="text"
-            name="name"
-            id="name"
-            required
-          />
-        </div>
-        <div class="mb-3">
-          <label class="form-label" for="age">
-            Age:
-          </label>
-          <input
-            class="form-control-sm"
-            type="number"
-            name="age"
-            id="age"
-            required
-          />
-        </div>
+      
+      {/* Page Header */}
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Add User</h1>
+      </div>
 
-        <div class="mb-3">
-          <label class="form-check-label" for="isadmin">
-            Is admin
-          </label>
-          <input
-            class="form-check-input-sm"
-            type="checkbox"
-            name="isadmin"
-            id="isadmin"
-          />
-        </div>
+      {/* Form Card */}
+      <div class="card">
+        <div class="card-body">
+          <Alert />
+          
+          <form action={addUser} method={'post'} class="needs-validation" novalidate>
+            {/* Name Field */}
+            <div class="mb-4">
+              <Label for="name" text="Full Name" />
+              <input
+                class="form-control"
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Enter user's first and last name"
+                required
+              />
+            </div>
 
-        <Button type="submit" variant="primary">Add User</Button>
-      </form>
+            {/* Age Field */}
+            <div class="mb-4">
+              <Label for="age" text="Age (1-120 years)" />
+              <input
+                class="form-control"
+                type="number"
+                name="age"
+                id="age"
+                placeholder="Enter age"
+                min="1"
+                max="120"
+                required
+              />
+            </div>
+
+            {/* Admin Checkbox */}
+            <div class="mb-4">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  name="isadmin"
+                  id="isadmin"
+                />
+                <Label for="isadmin" check text="Grant administrative access to this user" />
+              </div>
+            </div>
+
+            {/* Submit Button */}
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+              <Button 
+                type="button" 
+                variant="outline-secondary"
+                onClick={() => window.history.back()}
+              >
+                <i class="bi bi-arrow-left me-2"></i>
+                Cancel
+              </Button>
+              <Button type="submit" variant="success">
+                <i class="bi bi-person-plus me-2"></i>
+                Add User
+              </Button>
+            </div>
+          </form>
+        </div>
+      </div>
     </Component>
   )
 }

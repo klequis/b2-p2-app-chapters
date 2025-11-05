@@ -11,42 +11,33 @@ export function DisplayUser(props: { user: User }) {
   // log('blue', 'props.user.id:', props.user.id)
   // console.groupEnd()
   return (
-    <div class="card h-100">
-      <div class="card-body d-flex flex-column">
-        {/* User Info Header */}
-        <div class="d-flex justify-content-between align-items-start mb-3">
-          <div>
-            <h5 class="card-title mb-1">
-              <A 
-                href={`/users/view/${props.user.id}`}
-                class="text-decoration-none text-primary fw-bold"
-              >
-                {props.user.name}
-              </A>
-            </h5>
-            <small class="text-muted">ID: {props.user.id}</small>
-          </div>
-          <div class="text-end">
-            <span class={`badge ${props.user.isadmin ? 'bg-success' : 'bg-secondary'}`}>
-              {props.user.isadmin ? 'Admin' : 'User'}
+    <div class="card">
+      <div class="card-body py-2">
+        <div class="d-flex align-items-center justify-content-between">
+          {/* Left: User Info - All in one line */}
+          <div class="d-flex align-items-center gap-3">
+            {/* User ID */}
+            <span class="text-muted small">ID: {props.user.id}</span>
+            
+            {/* User Name */}
+            <A 
+              href={`/users/view/${props.user.id}`}
+              class="text-decoration-none text-primary fw-bold"
+            >
+              {props.user.name}
+            </A>
+            
+            {/* Age */}
+            <span class="text-muted">
+              Age: {props.user.age}
             </span>
           </div>
-        </div>
 
-        {/* User Details */}
-        <div class="mb-3 flex-grow-1">
-          <div class="d-flex align-items-center mb-2">
-            <i class="bi bi-calendar-event me-2 text-muted"></i>
-            <span class="text-muted">Age: <strong>{props.user.age}</strong></span>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div class="d-flex gap-2 mt-auto">
-          <A class="btn btn-outline-primary btn-sm flex-fill" href={`/users/edit/${props.user.id}`}>
-            <i class="bi bi-pencil me-1"></i>Edit
-          </A>
-          <div class="flex-shrink-0">
+          {/* Right: Action Buttons */}
+          <div class="d-flex align-items-center gap-2">
+            <A class="btn btn-outline-primary btn-sm" href={`/users/edit/${props.user.id}`}>
+              <i class="bi bi-pencil"></i>
+            </A>
             <DeleteUser id={props.user.id} />
           </div>
         </div>

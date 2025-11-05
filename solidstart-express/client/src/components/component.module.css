@@ -1,8 +1,9 @@
 .component {
   border-radius: 5px;
   box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
-  padding: 0.25rem;
-  margin: 0.5rem;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
   background-color: var(--app-bg-primary, #ffffff);
   color: var(--app-text-primary, #212529);
   border: 1px solid var(--app-border-color, #dee2e6);

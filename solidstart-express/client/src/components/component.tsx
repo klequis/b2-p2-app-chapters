@@ -8,7 +8,7 @@ interface ComponentProps {
 
 export function Component(props: ComponentProps) {
   return (
-    <div class={`${styles.component} ${props.class || ''}`}>
+    <div class={`container-fluid ${styles.component} ${props.class || ''}`}>
       {props.children}
     </div>
   )

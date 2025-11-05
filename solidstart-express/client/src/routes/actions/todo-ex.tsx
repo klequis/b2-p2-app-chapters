@@ -5,6 +5,7 @@ import type { Todo } from '~/types'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import Button from '~/components/button'
+import Label from '../../components/label'
 
 export default function TodoEx() {
   let nameInputRef!: HTMLInputElement;
@@ -37,9 +38,7 @@ export default function TodoEx() {
           }}
         >
           <div class="form-group">
-            <label for="name" class="form-label">
-              Name
-            </label>
+            <Label for="name" text="Name" />
             <input
               name="name"
               id="name"
@@ -52,9 +51,7 @@ export default function TodoEx() {
           </div>
 
           <div class="form-group">
-            <label for="age" class="form-label">
-              Age
-            </label>
+            <Label for="age" text="Age" />
             <input
               name="age"
               id="age"

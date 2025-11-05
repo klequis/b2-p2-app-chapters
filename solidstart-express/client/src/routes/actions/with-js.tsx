@@ -1,7 +1,9 @@
 import { addUserNoRedirect } from "~/client-api/query-action"
 import { Component } from "~/components/component"
 import { Filename } from "~/components/filename"
-import Button from "~/components/button"
+import { clientOnly } from '@solidjs/start'
+import Button from '../../components/button'
+import Label from '../../components/label'
 
 
 
@@ -22,9 +24,7 @@ export default function WithJs() {
         }}
       >
         <div class="form-group">
-          <label for="name" class="form-label">
-            Name
-          </label>
+          <Label for="name" text="Name" />
           <input
             type="text"
             id="name"
@@ -33,9 +33,7 @@ export default function WithJs() {
           />
         </div>
         <div class="form-group">
-          <label for="age" class="form-label">
-            Age
-          </label>
+          <Label for="age" text="Age" />
           <input
             type="number"
             id="age"

@@ -91,16 +91,6 @@ pre, code {
   box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25) !important;
 }
 
-/* Form layout utilities */
-.form-label-fixed {
-  width: 100px;
-  flex-shrink: 0;
-}
-
-.form-input-container {
-  flex: 1;
-}
-
 /* Navigation theme support */
 .nav-link {
   color: var(--app-text-primary) !important;

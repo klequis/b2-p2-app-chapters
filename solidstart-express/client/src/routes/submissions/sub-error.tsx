@@ -10,6 +10,8 @@ import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import Button from '~/components/button'
+import Label from '~/components/label'
+import FormTitle from '~/components/FormTitle'
 
 export default function SubResult() {
   const sub = useSubmission(addUserThrowNoRedirect)
@@ -53,33 +55,54 @@ export default function SubResult() {
         )}
       </Show>
       <Show when={!sub.error}>
-        <form action={addUserThrowNoRedirect} method="post" class="result-form">
-          <div class="form-group">
-            <label for="name" class="form-label">
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value="Ian"
-              class="form-input"
-            />
+        <div class="row justify-content-center mb-4">
+          <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-sm border-danger">
+              <div class="card-body">
+                <FormTitle text="Error Submission Test" />
+                <form action={addUserThrowNoRedirect} method="post" class="needs-validation" novalidate>
+                  {/* Name Field */}
+                  <div class="mb-4">
+                    <Label for="name" text="Name" />
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value="Ian"
+                      class="form-control"
+                      placeholder="Enter name (will trigger error)"
+                      required
+                    />
+                  </div>
+
+                  {/* Age Field */}
+                  <div class="mb-4">
+                    <Label for="age" text="Age" />
+                    <input
+                      type="number"
+                      id="age"
+                      name="age"
+                      value="32"
+                      class="form-control"
+                      placeholder="Enter age (test error handling)"
+                      min="1"
+                      max="120"
+                      required
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <div class="d-flex justify-content-center pt-3 border-top">
+                    <Button variant="danger">
+                      <i class="bi bi-exclamation-octagon me-2"></i>
+                      Submit Form (Will Error)
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="age" class="form-label">
-              Age
-            </label>
-            <input
-              type="number"
-              id="age"
-              name="age"
-              value="32"
-              class="form-input"
-            />
-          </div>
-          <Button variant="primary">Submit Form</Button>
-        </form>
+        </div>
       </Show>
 
       <div id="sub-result" class="data-section debug-section">

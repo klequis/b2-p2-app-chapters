@@ -5,6 +5,7 @@ import StateSnapshot from '~/components/submission-demo/state-snapshot'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import Button from '~/components/button'
+import Label from '../../components/label'
 
 /**
  * Advanced demonstration of useSubmission(addUserNoRedirect) with interactive features
@@ -226,24 +227,22 @@ export default function NewComponent2() {
               {/* Complete form with all fields */}
               <form action={addUserNoRedirect} method="post">
                 <div class="mb-3">
-                  <label class="form-label" for="name2">
-                    Name:
-                    <Switch>
-                      <Match when={sub.pending}>
-                        <small class="text-warning ms-2">(Submitting...)</small>
-                      </Match>
-                      <Match when={sub.error}>
-                        <small class="text-danger ms-2">
-                          (Previous submission failed)
-                        </small>
-                      </Match>
+                  <Label for="name2" text="Name:" />
+                  <Switch>
+                    <Match when={sub.pending}>
+                      <small class="text-warning ms-2">(Submitting...)</small>
+                    </Match>
+                    <Match when={sub.error}>
+                      <small class="text-danger ms-2">
+                        (Previous submission failed)
+                      </small>
+                    </Match>
                       <Match when={sub.result}>
                         <small class="text-success ms-2">
                           (Previous submission succeeded)
                         </small>
                       </Match>
                     </Switch>
-                  </label>
                   <input
                     class={`form-control ${sub.error ? 'is-invalid' : ''} ${
                       sub.result ? 'is-valid' : ''
@@ -265,7 +264,7 @@ export default function NewComponent2() {
                 </div>
                 
                 <div class="mb-3">
-                  <label class="form-label" for="age2">Age:</label>
+                  <Label for="age2" text="Age:" />
                   <input
                     class={`form-control ${sub.error ? 'is-invalid' : ''} ${sub.result ? 'is-valid' : ''}`}
                     type="number"
@@ -287,12 +286,10 @@ export default function NewComponent2() {
                       id="isadmin2"
                       disabled={sub.pending}
                     />
-                    <label class="form-check-label" for="isadmin2">
-                      Administrator privileges
-                      <Show when={sub.pending}>
-                        <small class="text-muted ms-2">(Cannot change during submission)</small>
-                      </Show>
-                    </label>
+                    <Label for="isadmin2" check text="Administrator privileges" />
+                    <Show when={sub.pending}>
+                      <small class="text-muted ms-2">(Cannot change during submission)</small>
+                    </Show>
                   </div>
                 </div>
                 

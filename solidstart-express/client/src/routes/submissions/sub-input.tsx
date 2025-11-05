@@ -6,6 +6,8 @@ import { log } from '~/utils'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import Button from '~/components/button'
+import Label from '~/components/label'
+import FormTitle from '~/components/FormTitle'
 import './submissions.css'
 
 export default function SubInput() {
@@ -41,33 +43,54 @@ export default function SubInput() {
       <Filename text="submissions/sub-input.tsx" small />
       <div class="result-container">
       <h2 class="result-title">sub.input</h2>
-      <form action={addUserNoRedirect} method="post" class="result-form">
-        <div class="form-group">
-          <label for="name" class="form-label">
-            Name
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value="Ian"
-            class="form-input"
-          />
+      <div class="row justify-content-center mb-4">
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <FormTitle text="Submission Input Test" />
+              <form action={addUserNoRedirect} method="post" class="needs-validation" novalidate>
+                {/* Name Field */}
+                <div class="mb-4">
+                  <Label for="name" text="Name" />
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="Ian"
+                    class="form-control"
+                    placeholder="Enter name (default for testing)"
+                    required
+                  />
+                </div>
+
+                {/* Age Field */}
+                <div class="mb-4">
+                  <Label for="age" text="Age" />
+                  <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    value="32"
+                    class="form-control"
+                    placeholder="Enter age (default for testing)"
+                    min="1"
+                    max="120"
+                    required
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <div class="d-flex justify-content-center pt-3 border-top">
+                  <Button variant="primary">
+                    <i class="bi bi-send me-2"></i>
+                    Submit Form
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="age" class="form-label">
-            Age
-          </label>
-          <input
-            type="number"
-            id="age"
-            name="age"
-            value="32"
-            class="form-input"
-          />
-        </div>
-        <Button variant="primary">Submit Form</Button>
-      </form>
+      </div>
 
       <div id="sub-input" class="data-section debug-section">
         <h4 class="console-log-heading">console.log(sub.input)</h4>

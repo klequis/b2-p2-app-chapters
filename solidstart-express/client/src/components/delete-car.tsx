@@ -9,8 +9,13 @@ export function DeleteCar(props: {id: number}) {
   })
   return (
     <form action={deleteCar.with(props.id)} method="post">
-      <Button type="submit" variant="primary" size="sm">
-        Delete
+      <Button 
+        type="submit" 
+        variant="outline-danger" 
+        size="sm"
+        title={`Delete car ${props.id}`}
+      >
+        <i class="bi bi-trash"></i>
       </Button>
     </form>
   )
