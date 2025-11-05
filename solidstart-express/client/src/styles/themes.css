@@ -2,30 +2,51 @@
 
 /* Light theme styles (default) */
 :root {
-  --app-bg-primary: var(--bs-body-bg, #ffffff);
-  --app-text-primary: var(--bs-body-color, #212529);
-  --app-bg-secondary: var(--bs-light, #f8f9fa);
-  --app-text-secondary: var(--bs-secondary, #6c757d);
-  --app-border-color: var(--bs-border-color, #dee2e6);
+  --app-bg-primary: #ffffff;
+  --app-text-primary: #212529;
+  --app-bg-secondary: #f8f9fa;
+  --app-text-secondary: #6c757d;
+  --app-border-color: #dee2e6;
 }
 
 /* Dark theme styles */
 [data-bs-theme="dark"] {
-  --app-bg-primary: var(--bs-body-bg, #212529);
-  --app-text-primary: var(--bs-body-color, #ffffff);
-  --app-bg-secondary: #2c3135; /* Darker gray for better contrast than #343a40 */
-  --app-text-secondary: var(--bs-secondary, #adb5bd);
+  --app-bg-primary: #212529;
+  --app-text-primary: #ffffff;
+  --app-bg-secondary: #2c3135; /* Darker gray for better contrast */
+  --app-text-secondary: #adb5bd;
   --app-border-color: #495057;
 }
 
-/* Apply theme variables to body */
-body {
+/* Apply theme variables to body and html */
+html, body {
   background-color: var(--app-bg-primary) !important;
   color: var(--app-text-primary) !important;
   transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
 }
 
-/* Theme-aware component styles */
+/* Ensure root container uses theme background */
+#app, .app-root {
+  background-color: var(--app-bg-primary);
+  color: var(--app-text-primary);
+  min-height: 100vh;
+}
+
+/* Dark theme specific adjustments */
+[data-bs-theme="dark"] .component {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+[data-bs-theme="dark"] .card {
+  background-color: var(--app-bg-secondary);
+  border-color: var(--app-border-color);
+}
+
+[data-bs-theme="dark"] .card-body {
+  background-color: var(--app-bg-secondary);
+  color: var(--app-text-primary);
+}
 .theme-aware-card {
   background-color: var(--app-bg-secondary);
   border: 1px solid var(--app-border-color);

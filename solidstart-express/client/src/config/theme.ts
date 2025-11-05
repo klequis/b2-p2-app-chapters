@@ -90,20 +90,17 @@ export const saveTheme = (theme: 'light' | 'dark'): void => {
 export const applyTheme = (theme: 'light' | 'dark'): void => {
   if (typeof window === 'undefined') return
 
-  const themeData = themeConfig.themes[theme]
   const html = document.documentElement
 
   // Apply Bootstrap theme class to html element
   html.classList.remove('dark', 'light')
-  if (themeData.bootstrapClass) {
-    html.classList.add(themeData.bootstrapClass)
-  }
+  
+  // Set data attribute for Bootstrap dark mode
+  html.setAttribute('data-bs-theme', theme)
 
-  // Apply CSS custom properties
+  // Apply our custom CSS variables for components that need them
+  const themeData = themeConfig.themes[theme]
   Object.entries(themeData.cssVariables).forEach(([property, value]) => {
     html.style.setProperty(property, value)
   })
-
-  // Set data attribute for CSS targeting
-  html.setAttribute('data-bs-theme', theme)
 }

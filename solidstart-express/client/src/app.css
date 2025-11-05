@@ -10,6 +10,8 @@ body {
   /* font-family: Gordita, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans',
     'Helvetica Neue', sans-serif; */
   margin: 4px;
+  background-color: var(--app-bg-primary) !important;
+  color: var(--app-text-primary) !important;
 }
 
 .component {
@@ -17,7 +19,8 @@ body {
   box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
   padding: 15px;
   margin-bottom: 15px;
-  /* background-color: white; */
+  background-color: var(--app-bg-primary);
+  color: var(--app-text-primary);
 }
 
 nav {

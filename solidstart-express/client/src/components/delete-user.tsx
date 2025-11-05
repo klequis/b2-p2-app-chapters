@@ -20,8 +20,13 @@ export function DeleteUser(props: { id: number }) {
         </Match>
       </Switch> */}
       <form action={deleteUser.with(props.id)} method="post">
-        <Button type="submit" variant="primary" size="sm">
-          Delete
+        <Button 
+          type="submit" 
+          variant="outline-danger" 
+          size="sm"
+          title={`Delete user ${props.id}`}
+        >
+          <i class="bi bi-trash"></i>
         </Button>
       </form>
     </>

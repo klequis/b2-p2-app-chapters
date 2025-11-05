@@ -70,42 +70,101 @@ export default function Users() {
 
   return (
     <Component>
-      <Filename text="users/(users).tsx" small />
-      <h1>Users</h1>
-      <Show when={sub.pending}>
-        <Alert mode="danger">
-          <p>Deleting user {sub.input?.[0].toString()}</p>
-          <p>{getUserNameById(users().data, sub.input?.[0] as number)}</p>
-        </Alert>
-      </Show>
-      <Suspense fallback={<Alert>Loading users...</Alert>}>
-        <Switch
-          fallback={
-            <Alert mode="danger">
-              <h2>Switch fallback: Case not covered by switch</h2>
-            </Alert>
-          }
-        >
-          <Match when={!users().success}>
-            <Alert mode="danger">
-              <h2>`users.success === false`</h2>
-              <p>{users().error?.message}</p>
-              {users().error?.tip && <p>Tip: {users().error?.tip}</p>}
-            </Alert>
-          </Match>
-          <Match when={users().data.length === 0}>
-            <Alert mode="info">
-              <h2>No users found</h2>
-            </Alert>
-          </Match>
-          <Match when={users().data.length > 0}>
-            <For each={users().data}>
-              {(u: User) => <DisplayUser user={u} />}
-            </For>
-          </Match>
-        </Switch>
-      </Suspense>
-      <Button variant="success" onClick={() => navigate('/users/add')}>Add User</Button>
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <Filename text="users/(users).tsx" small />
+            
+            {/* Page Header */}
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h1 class="mb-0">Users</h1>
+              <Button variant="success" onClick={() => navigate('/users/add')}>
+                <i class="bi bi-plus-circle me-2"></i>Add User
+              </Button>
+            </div>
+
+            {/* Delete Status Alert */}
+            <Show when={sub.pending}>
+              <Alert mode="danger">
+                <div class="d-flex align-items-center">
+                  <div class="spinner-border spinner-border-sm me-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                  <div>
+                    <strong>Deleting user #{sub.input?.[0].toString()}</strong>
+                    <br />
+                    <small>{getUserNameById(users().data, sub.input?.[0] as number)}</small>
+                  </div>
+                </div>
+              </Alert>
+            </Show>
+
+            {/* Users Content */}
+            <div class="card">
+              <div class="card-body">
+                <Suspense fallback={
+                  <div class="text-center py-5">
+                    <div class="spinner-border text-primary me-3" role="status">
+                      <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <span class="text-muted">Loading users...</span>
+                  </div>
+                }>
+                  <Switch
+                    fallback={
+                      <Alert mode="danger">
+                        <h2>Switch fallback: Case not covered by switch</h2>
+                      </Alert>
+                    }
+                  >
+                    <Match when={!users().success}>
+                      <Alert mode="danger">
+                        <h2>`users.success === false`</h2>
+                        <p class="mb-2">{users().error?.message}</p>
+                        {users().error?.tip && (
+                          <div class="alert alert-warning mt-2">
+                            <strong>Tip:</strong> {users().error?.tip}
+                          </div>
+                        )}
+                      </Alert>
+                    </Match>
+                    
+                    <Match when={users().data.length === 0}>
+                      <div class="text-center py-5">
+                        <div class="mb-3">
+                          <i class="bi bi-people text-muted" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="text-muted mb-2">No users found</h3>
+                        <p class="text-muted mb-4">Get started by adding your first user</p>
+                        <Button variant="primary" onClick={() => navigate('/users/add')}>
+                          <i class="bi bi-plus-circle me-2"></i>Add First User
+                        </Button>
+                      </div>
+                    </Match>
+                    
+                    <Match when={users().data.length > 0}>
+                      <div class="mb-3">
+                        <small class="text-muted">
+                          Showing {users().data.length} user{users().data.length !== 1 ? 's' : ''}
+                        </small>
+                      </div>
+                      <div class="row g-3">
+                        <For each={users().data}>
+                          {(u: User) => (
+                            <div class="col-12 col-md-6 col-lg-4">
+                              <DisplayUser user={u} />
+                            </div>
+                          )}
+                        </For>
+                      </div>
+                    </Match>
+                  </Switch>
+                </Suspense>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </Component>
   )
 }
