@@ -34,25 +34,25 @@ export default function AddUser() {
     log('sub', sub)
 
     // Use the utility function to log comprehensive proxy analysis
-    logSubmissionProxy(sub, 'AddUser Sub Proxy')
+    // logSubmissionProxy(sub, 'AddUser Sub Proxy')
 
     // When pending is true, analyze the input array in detail
     if (sub.pending === true && sub.input) {
       log('\n🔍 PENDING SUBMISSION - ANALYZING INPUT ARRAY')
-      logSubmissionInput(sub.input, 'AddUser Pending Input')
+      // logSubmissionInput(sub.input, 'AddUser Pending Input')
     }
   })
   return (
     <Component filename="users/add.tsx">
-      <PageTitle text="Add User" />
+      <div class="form-container">
+        <h1 class="form-title">Add User</h1>
+        <p class="form-subtitle">Enter user details below</p>
 
-      {/* Form Card */}
-      <div class="p-6">
         <Alert />
 
         <form action={addUser} method={'post'} novalidate>
           {/* Name Field */}
-          <div class="mb-6">
+          <div class="form-field">
             <Label for="name" text="Full Name" />
             <input
               class="form-input"
@@ -65,7 +65,7 @@ export default function AddUser() {
           </div>
 
           {/* Age Field */}
-          <div class="mb-6">
+          <div class="form-field">
             <Label for="age" text="Age (1-120 years)" />
             <input
               class="form-input"
@@ -80,7 +80,7 @@ export default function AddUser() {
           </div>
 
           {/* Submit Button */}
-          <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+          <div class="form-actions">
             <Button
               type="button"
               variant="outline-secondary"

@@ -28,7 +28,6 @@ export default function SubResult() {
   })
   return (
     <Component filename="submissions/sub-error.tsx">
-      <Filename text="submissions/sub-error.tsx"/>
       <div class="result-container">
       {/* <ErrorBoundary fallback={(err) => (
         <Alert mode="danger">

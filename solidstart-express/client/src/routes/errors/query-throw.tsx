@@ -28,7 +28,6 @@ export default function QueryThrow() {
 
   return (
     <div>
-      <Filename text="errors/query-throw.tsx"/>
       <PageTitle text="query>throw" />
 
       <Suspense

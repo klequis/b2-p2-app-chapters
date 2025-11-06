@@ -7,9 +7,7 @@ import { Filename } from './filename'
 export function RootLayout(props: RouteSectionProps) {
   return (
     <Component filename="components/root-layout.tsx">
-      <div>
-        <Filename text="root-layout.jsx" />
-      </div>
+      
       <Nav />
       <Suspense>
         {/* <ErrorBoundary fallback={<div>ErrorBoundary in RootLayout</div>}> */}

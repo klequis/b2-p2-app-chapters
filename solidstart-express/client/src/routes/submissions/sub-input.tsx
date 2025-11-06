@@ -39,7 +39,6 @@ export default function SubInput() {
   })
   return (
     <Component filename="submissions/sub-input.tsx">
-      <Filename text="submissions/sub-input.tsx"/>
       <div class="result-container">
       <h2 class="result-title">sub.input</h2>
       <div class="row justify-content-center mb-4">

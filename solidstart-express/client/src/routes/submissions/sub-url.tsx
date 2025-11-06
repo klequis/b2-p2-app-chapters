@@ -20,7 +20,6 @@ export default function SubUrl() {
   
   return (
     <Component filename="submissions/sub-url.tsx">
-      <Filename text="submissions/sub-url.tsx"/>
       <div class="result-container">
       <h2 class="result-title">sub.url</h2>
       

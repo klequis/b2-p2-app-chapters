@@ -31,7 +31,6 @@ export default function Cars() {
 
   return (
     <Component filename="cars/(cars).tsx">
-      <Filename text="cars/(cars).tsx"/>
       <PageTitle text="Cars" />
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch

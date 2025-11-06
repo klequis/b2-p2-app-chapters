@@ -11,7 +11,6 @@ export default function Submissions() {
   // const subs = useSubmissions(addUserNoRedirect)
   return (
     <Component filename="submissions/subs.tsx">
-      <Filename text="submissions/subs.tsx"/>
       <PageTitle text="subs" />
       {/* //! fix this code
       // <div>

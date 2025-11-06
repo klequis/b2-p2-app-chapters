@@ -34,7 +34,6 @@ export default function User() {
 
   return (
     <Component filename="users/view/[id].tsx">
-      <Filename text="users/view/[id].tsx"/>
       <h2>User Detail</h2>
       <Show when={user().data.length > 0} fallback={<p>Loading...</p>}>
         <div>

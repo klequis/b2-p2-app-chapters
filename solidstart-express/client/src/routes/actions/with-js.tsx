@@ -13,7 +13,6 @@ export default function WithJs() {
   let formRef!: HTMLFormElement
   return (
     <Component filename="actions/with-js.tsx">
-      <Filename text="actions/with-js.tsx"/>
       <PageTitle text="With .js files" />
       <form
         action={addUserNoRedirect}

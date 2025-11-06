@@ -166,7 +166,6 @@ export default function NewComponent2() {
 
   return (
     <Component filename="users/use-submission-demo.tsx">
-      <Filename text="users/use-submission-demo.tsx"/>
       <PageTitle text="useSubmission Demo #2: Advanced Patterns & Interactive Features" />
       <p class="text-muted">
         Dynamic UI responses, validation states, and submission tracking

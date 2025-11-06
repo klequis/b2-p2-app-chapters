@@ -15,7 +15,6 @@ import FormTitle from '~/components/FormTitle'
 export default function ActionTryThrowCatchReturn() {
   return (
     <Component filename="errors/action-try-throw-catch-return.tsx">
-      <Filename text="errors/action-try-throw-catch-return.tsx"/>
       <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
           <div class="card shadow-sm border-info">

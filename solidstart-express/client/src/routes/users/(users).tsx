@@ -79,7 +79,6 @@ export default function Users() {
 
   return (
     <Component filename="users/(users).tsx">
-      <Filename text="users/(users).tsx"/>
       
       {/* Page Header with Actions */}
       <div class="d-flex justify-content-between align-items-center mb-4">

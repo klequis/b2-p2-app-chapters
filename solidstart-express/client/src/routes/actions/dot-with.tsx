@@ -13,7 +13,6 @@ export function DotWith(props: { id: number }) {
   // })
   return (
     <Component filename="actions/dot-with.tsx">
-      <Filename text="actions/dot-with.tsx"/>
             <form action={deleteCar.with(1)} method="post">
         <Button type="submit" variant="primary" size="sm">
           Delete Car 1

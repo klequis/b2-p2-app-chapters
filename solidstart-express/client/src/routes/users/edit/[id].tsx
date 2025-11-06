@@ -61,7 +61,6 @@ const user: () => QueryResponse<{
   // const sub = useSubmission(updateUser)
   return (
     <Component filename="users/edit/[id].tsx">
-      <Filename text="users/edit/[id].tsx"/>
       <h2>Edit User</h2>
       <Show when={!user()}>
         <p>You should never see this because a default value was set</p>
@@ -78,74 +77,67 @@ const user: () => QueryResponse<{
             </Alert>
           </Match>
           <Match when={user().data.length > 0}>
-            <div class="row justify-content-center">
-              <div class="col-12 col-md-8 col-lg-6">
-                <div class="card shadow-sm">
-                  <div class="card-body">
-                    <FormTitle text="Edit User" />
-                    <p class="text-muted text-center mb-4">
-                      User: {JSON.stringify(user().data[0])}
-                    </p>
-                    <form
-                      action={updateUser}
-                      method={'post'}
-                      class="needs-validation"
-                      novalidate
-                    >
-                      {/* Name Field */}
-                      <div class="mb-4">
-                        <Label for="name" text="Full Name" />
-                        <input
-                          class="form-control"
-                          type="text"
-                          name="name"
-                          id="name"
-                          placeholder="Enter user's first and last name"
-                          value={user().data[0].name}
-                          required
-                        />
-                      </div>
-
-                      {/* Age Field */}
-                      <div class="mb-4">
-                        <Label for="age" text="Age (1-120 years)" />
-                        <input
-                          type="hidden"
-                          name="id"
-                          value={user().data[0].id}
-                        />
-                        <input
-                          class="form-control"
-                          type="number"
-                          name="age"
-                          id="age"
-                          placeholder="Enter age"
-                          min="1"
-                          max="120"
-                          value={user().data[0].age ?? ''}
-                          required
-                        />
-                      </div>
-
-                      {/* Submit Button */}
-                      <div class="d-flex justify-content-end gap-2 pt-3 border-top">
-                        <Button
-                          type="button"
-                          variant="outline-secondary"
-                          onClick={() => window.history.back()}
-                        >
-                          <span class="icon icon-arrow-left icon-me-2"></span>
-                          Cancel
-                        </Button>
-                        <Button type="submit" variant="primary">
-                          <span class="icon icon-pencil icon-me-2"></span>
-                          Update User
-                        </Button>
-                      </div>
-                    </form>
-                  </div>
+            <div class="form-container">
+              <h1 class="form-title">Edit User</h1>
+              <p class="form-subtitle">
+                User: {user().data[0].name} (ID: {user().data[0].id})
+              </p>
+              <form
+                action={updateUser}
+                method={'post'}
+                novalidate
+              >
+                {/* Name Field */}
+                <div class="form-field">
+                  <Label for="name" text="Full Name" />
+                  <input
+                    class="form-input"
+                    type="text"
+                    name="name"
+                    id="name"
+                    placeholder="Enter user's first and last name"
+                    value={user().data[0].name}
+                    required
+                  />
                 </div>
-              </div>
+
+                {/* Age Field */}
+                <div class="form-field">
+                  <Label for="age" text="Age (1-120 years)" />
+                  <input
+                    type="hidden"
+                    name="id"
+                    value={user().data[0].id}
+                  />
+                  <input
+                    class="form-input"
+                    type="number"
+                    name="age"
+                    id="age"
+                    placeholder="Enter age"
+                    min="1"
+                    max="120"
+                    value={user().data[0].age ?? ''}
+                    required
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <div class="form-actions">
+                  <Button
+                    type="button"
+                    variant="outline-secondary"
+                    onClick={() => window.history.back()}
+                  >
+                    <span class="icon icon-arrow-left icon-me-2"></span>
+                    Cancel
+                  </Button>
+                  <Button type="submit" variant="primary">
+                    <span class="icon icon-pencil icon-me-2"></span>
+                    Update User
+                  </Button>
+                </div>
+              </form>
             </div>
           </Match>
         </Switch>

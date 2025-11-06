@@ -17,7 +17,6 @@ import FormTitle from '~/components/FormTitle'
 export default function ActionThrow() {
   return (
     <Component filename="errors/action-throw.tsx">
-      <Filename text="errors/action-throw.tsx"/>
       <PageTitle text="action>throw" />
       <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">

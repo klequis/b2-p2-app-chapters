@@ -14,7 +14,6 @@ export default function TodoEx() {
 
   return (
     <Component filename="actions/todo-ex.tsx">
-      <Filename text="actions/todo-ex.tsx"/>
       <section class="user-form">
       <header class="header">
         <PageTitle text="Add User" />

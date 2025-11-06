@@ -22,7 +22,6 @@ export default function ActionTryThrowCatchRethrow() {
 
   return (
     <Component filename="errors/action-try-throw-catch-rethrow.tsx">
-      <Filename text="errors/action-try-throw-catch-rethrow.tsx"/>
       <ErrorBoundary fallback={(err) => <Alert>Error occurred in component</Alert>}>
         <Suspense
           fallback={<h2 class="bg-danger text-white p-2">Getting Contact</h2>}
