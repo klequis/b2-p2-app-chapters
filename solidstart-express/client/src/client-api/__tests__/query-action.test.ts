@@ -47,8 +47,13 @@ vi.mock('../schemas', () => ({
   },
 }))
 
-vi.mock('~/utils/isArray', () => ({
-  assertIsArray: vi.fn(),
+vi.mock('~/utils/is-array', () => ({
+  assertIsArray: vi.fn((name: string, value: any) => {
+    // Mock implementation that mimics the real behavior for tests
+    if (!Array.isArray(value)) {
+      throw new Error(`${name} is not an array`)
+    }
+  }),
 }))
 
 vi.mock('~/routes/wait', () => ({

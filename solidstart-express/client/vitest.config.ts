@@ -4,10 +4,12 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    setupFiles: ['./vitest.setup.ts'],
   },
   resolve: {
     alias: {
       '~': new URL('./src', import.meta.url).pathname,
     },
+    conditions: ['browser'],
   },
 })

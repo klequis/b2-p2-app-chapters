@@ -10,7 +10,8 @@ import {
   UpdateCarSchema,
   DeleteCarSchema,
 } from './schemas'
-import { assertIsArray } from '~/utils/is-array'
+import { assertIsArray } from '~/utils/is-array.js'
+                            //  src/utils/is-array.ts
 import { wait } from '~/routes/wait'
 import { logFn, log, logResponse } from '~/utils'
 

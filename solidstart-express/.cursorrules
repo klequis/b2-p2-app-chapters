@@ -35,6 +35,9 @@
 - Follow the established pattern for error handling and logging
 - When iterating inside JSX, always use `<For>`
 
+## Client testing
+- Use @solidjs/testing-library
+
 ## Don't Do
 - ❌ **Use Bootstrap classes** (project is migrating away from Bootstrap)
 - ❌ **Create inline styles**
@@ -42,3 +45,4 @@
 - ❌ Modify core Tailwind configuration without asking
 - ❌ Use inline styles instead of CSS classes
 - ❌ Never use Array.map in the JSX
+- ❌ Use solid-testing-library
