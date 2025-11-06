@@ -1,15 +1,20 @@
 import express from "express";
-import { getItems, addItem, updateItem, deleteItem } from "../db/index.js";
+import {
+  getItems,
+  addItem,
+  updateItem,
+  deleteItem,
+  resetData,
+} from "../db/index.js";
 import { Car } from "../db/types.js";
 import { AddCarSchema, UpdateCarSchema, DeleteCarSchema } from "../schemas.js";
-import { log } from  "../utils/index.js";
+import { log } from "../utils/index.js";
 import { logFn } from "../utils/logFn.js";
 import { isArray } from "../utils/isArray.js";
 
 const modName = "routes/cars";
 
 const router = express.Router();
-
 
 /* GET cars listing. */
 router.get("/", async function (req, res, next) {
@@ -25,7 +30,7 @@ router.get("/:id", async (req, res, next) => {
   try {
     logFn(modName, "/cars/:id GET");
     const { id } = req.params;
-    
+
     // Validate id parameter
     const idValidation = DeleteCarSchema.safeParse({ id: Number(id) });
     if (!idValidation.success) {
@@ -34,10 +39,10 @@ router.get("/:id", async (req, res, next) => {
         success: false,
         error: "Invalid ID parameter",
         message: "ID must be a valid positive number",
-        details: idValidation.error.format()
+        details: idValidation.error.format(),
       });
     }
-    
+
     log("green", "params:", { id });
     const r = await getItems<Car>("cars");
     log("green", "", { r });
@@ -55,14 +60,13 @@ router.get("/:id", async (req, res, next) => {
     });
   }
 });
-
 //? Should this return something else?
 //TODO: See what happens if this fails to add the item to the db
 router.post("/", async (req, res) => {
   try {
     logFn(modName, "/cars POST");
     log("green", "Request body:", { body: req.body });
-    
+
     // Validate request body
     const validation = AddCarSchema.safeParse(req.body);
     if (!validation.success) {
@@ -71,13 +75,13 @@ router.post("/", async (req, res) => {
         success: false,
         error: "Validation failed",
         message: "Invalid car data provided",
-        details: validation.error.format()
+        details: validation.error.format(),
       });
     }
-    
+
     const validatedCar = validation.data;
     log("green", "Validated car data:", { validatedCar });
-    
+
     const r = await addItem<Car>("cars", validatedCar);
     log("green", "Add car result:", { r });
     res.status(201).json({ success: true, data: r });
@@ -101,7 +105,7 @@ router.patch("/:id", async (req, res) => {
 
     // Combine id from params with body data for validation
     const updateData = { id: Number(id), ...req.body };
-    
+
     // Validate the complete update data
     const validation = UpdateCarSchema.safeParse(updateData);
     if (!validation.success) {
@@ -110,7 +114,7 @@ router.patch("/:id", async (req, res) => {
         success: false,
         error: "Validation failed",
         message: "Invalid car data provided",
-        details: validation.error.format()
+        details: validation.error.format(),
       });
     }
 
@@ -147,7 +151,7 @@ router.delete("/:id", async (req, res) => {
         success: false,
         error: "Invalid ID parameter",
         message: "ID must be a valid positive number",
-        details: validation.error.format()
+        details: validation.error.format(),
       });
     }
 
@@ -165,9 +169,41 @@ router.delete("/:id", async (req, res) => {
   }
 });
 
+const cars: Car[] = [
+  { id: 1, make: "Aston Martin", model: "Vantage", year: 2021, miles: 8750 },
+  { id: 2, make: "BMW", model: "M3 Competition", year: 2022, miles: 15200 },
+  { id: 3, make: "Renault", model: "Mégane RS", year: 2020, miles: 22000 },
+  { id: 4, make: "Hyundai", model: "Kona Electric", year: 2021, miles: 18400 },
+  { id: 5, make: "Toyota", model: "GR Supra", year: 2022, miles: 9850 },
+  { id: 6, make: "Mazda", model: "MX-5 Miata", year: 2022, miles: 7500 },
+  { id: 7, make: "Audi", model: "A4", year: 2021, miles: 12300 },
+  { id: 8, make: "Subaru", model: "WRX STI", year: 2020, miles: 14750 },
+  { id: 9, make: "Hyundai", model: "Ioniq 5", year: 2022, miles: 11800 },
+  { id: 10, make: "Nissan", model: "Z", year: 2023, miles: 5200 },
+];
+
+router.post("/reset", async (req, res) => {
+  try {
+    logFn(modName, "/cars/reset POST");
+
+    // Populate with the cars array
+    await resetData("cars", cars);
+
+    log("green", "/cars/reset POST - reset successful");
+    res.json({ success: true });
+  } catch (error) {
+    log("red", "/cars/reset POST - error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
+  
+});
+
 // Catch-all route for unmatched paths
 router.use((req, res) => {
-
   logFn(modName, "catch-all route");
   log("red", "Unmatched route:", {
     method: req.method,

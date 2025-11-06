@@ -116,7 +116,6 @@ export default function SubPending() {
                     required
                   />
                 </div>
-                {/* <input type="submit" value="Submit Form"/> */}
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
                   <Button type="submit" variant="info">

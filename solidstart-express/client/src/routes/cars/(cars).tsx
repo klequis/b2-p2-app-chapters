@@ -6,7 +6,7 @@ import {
 } from '@solidjs/router'
 import { createEffect, For, Match, Switch, Suspense } from 'solid-js'
 import type { Car } from '~/types'
-import { getCars } from '~/client-api/query-action'
+import { getCars, resetCars } from '~/client-api/query-action'
 import { log, logFn } from '~/utils'
 // import Fatal from '~/components/fatal'
 import { DisplayCar } from '../../components/display-car'
@@ -32,6 +32,12 @@ export default function Cars() {
   return (
     <Component filename="cars/(cars).tsx">
       <PageTitle text="Cars" />
+      <form action={resetCars} method="post">
+          <button type="submit" class="btn btn-sm btn-outline-secondary mb-3">
+            <span class="icon icon-arrows-rotate icon-me-2"></span>
+            Reset Cars
+          </button>
+        </form>
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch
           fallback={

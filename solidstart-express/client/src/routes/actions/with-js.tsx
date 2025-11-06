@@ -7,20 +7,21 @@ import Button from '../../components/button'
 import Label from '../../components/label'
 
 
-
-
 export default function WithJs() {
   let formRef!: HTMLFormElement
   return (
     <Component filename="actions/with-js.tsx">
       <PageTitle text="With .js files" />
       <form
+        ref={formRef}
         action={addUserNoRedirect}
         method="post"
         class="result-form"
         onSubmit={(e) => {
-          // Let SolidJS handle the action - don't prevent unless validation fails
-          // For now, just allow the action to proceed
+          // Wait a tick and then reset the form
+          // Otherwise the form inputs are cleard too soon and
+          // the action receives empty values
+          setTimeout(() => {formRef.reset()}, 0)
         }}
       >
         <div class="mb-4">

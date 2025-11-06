@@ -52,6 +52,16 @@ export async function addItem<T>(path: string, data: T) {
   return res
 }
 
+export async function resetItems(path: string) {
+  logFn('db', 'AAAAAAAAAAAAAAAAAAAAAAAAAresetItems')
+  const urlFull = fullUrl(path)
+  log('blue', 'urlFull', { urlFull })
+  log('blue', '', { path, urlFull })
+  const res = await fetch(urlFull, _fetchOptions('POST'))
+  logResponse('db', res)
+  return res
+}
+
 /**
  * @path ex: /users/id
  * @data object to update

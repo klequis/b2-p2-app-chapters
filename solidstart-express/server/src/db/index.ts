@@ -360,8 +360,10 @@ export async function resetData<T extends DbEntity>(
   data: T[] | number
 ): Promise<void> {
   "use server";
+  logFn("db/index", "CCCCCCCCCCCCCCCCCCCCCresetData");
   try {
-    await storage.setItem(`${collection}:data`, data || "");
+    await storage.setItem(`${collection}:data`, data);
+    // await storage.setItem(`${collection}:data`, data || "");
   } catch (e) {
     handleError(e, "resetData");
   }

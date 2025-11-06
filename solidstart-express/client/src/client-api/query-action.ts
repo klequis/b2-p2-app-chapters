@@ -1,7 +1,7 @@
 import { action, query, json, redirect } from '@solidjs/router'
 import type { User, Car, QueryResponse, ActionResponse } from '~/types'
 //* Note: getItems is plural and the others are singular
-import { getItems, updateItem, addItem, deleteItem } from './express-data'
+import { getItems, updateItem, addItem, deleteItem, resetItems } from './express-data'
 import {
   AddUserSchema,
   UpdateUserSchema,
@@ -110,6 +110,25 @@ export const deleteCar = action(async (id: number): Promise<ActionResponse> => {
   }
   const res = await deleteItem(`/server/cars/${id}`)
 }, 'deleteCar')
+
+export const resetCars = action(async (): Promise<ActionResponse> => {
+  'use server'
+  const res = await resetItems(`/server/cars/reset`)
+  if (!res.ok) {
+    const jsonErr = await res.json()
+    log('red', 'resetCars|server error:', jsonErr)
+    return {
+      success: false,
+      data: [],
+      errors: jsonErr,
+    }
+  }
+  return {
+    success: true,
+    data: [],
+    errors: null,
+  }
+}, 'resetCars')
 
 //*-------------------------
 //* Users API

@@ -1,5 +1,10 @@
 # Project Rules for AI Assistant
 
+## Editing suggestions
+- **Always include matching closing syntax**: When suggesting opening parentheses `(`, brackets `[`, braces `{`, quotes `"` or `'`, JSX/HTML tags `<tag>`, always include the matching closing syntax `)`, `]`, `}`, `"` or `'`, `</tag>` in the same suggestion
+- All routes, i.e., files under /routes must have one `export default`.
+
+
 ## Code Style & Conventions
 - **Styling**: Use Tailwind CSS exclusively, avoid inline styles
 - **Custom Classes**: Extract long Tailwind class strings to `/src/custom.css` using `@apply`
@@ -15,6 +20,7 @@
 - Use absolute imports with `~/` prefix
 - Group related functionality in feature folders
 - Keep components in their respective files
+- all file names are lower case with kebab case
 
 ## Form Development
 - **Always use the `form-input` class for input fields**
