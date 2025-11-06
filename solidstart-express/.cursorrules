@@ -33,6 +33,7 @@
 - Always import custom components from their respective files
 - Use the existing Alert, Button, and Label components when available
 - Follow the established pattern for error handling and logging
+- When iterating inside JSX, always use `<For>`
 
 ## Don't Do
 - ❌ **Use Bootstrap classes** (project is migrating away from Bootstrap)
@@ -40,3 +41,4 @@
 - ❌ **Repeat long Tailwind class strings**
 - ❌ Modify core Tailwind configuration without asking
 - ❌ Use inline styles instead of CSS classes
+- ❌ Never use Array.map in the JSX
