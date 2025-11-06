@@ -34,6 +34,7 @@ export default function SubPending() {
   })
 
   createEffect(() => {
+    console.log('Effect triggered for sub.pending change')
     const timestamp = getTime()
     const value = sub.pending
     const previousValue = lastPendingValue()
@@ -115,10 +116,10 @@ export default function SubPending() {
                     required
                   />
                 </div>
-
+                {/* <input type="submit" value="Submit Form"/> */}
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
-                  <Button variant="info">
+                  <Button type="submit" variant="info">
                     <span class="icon icon-hourglass icon-me-2"></span>
                     Submit Form
                   </Button>
