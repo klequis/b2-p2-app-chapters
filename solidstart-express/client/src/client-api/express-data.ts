@@ -53,7 +53,7 @@ export async function addItem<T>(path: string, data: T) {
 }
 
 export async function resetItems(path: string) {
-  logFn('db', 'AAAAAAAAAAAAAAAAAAAAAAAAAresetItems')
+  logFn('db', 'resetItems')
   const urlFull = fullUrl(path)
   log('blue', 'urlFull', { urlFull })
   log('blue', '', { path, urlFull })

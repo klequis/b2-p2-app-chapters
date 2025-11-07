@@ -1,13 +1,18 @@
-export function OpenChevronRight() {
+export function OpenChevron(props: { isCollapsed?: boolean }) {
   return (
     <svg
-      class="w-5 h-5"
+      class="w-5 h-5 transition-transform"
+      classList={{ 'rotate-90': props.isCollapsed }}
       fill="none"
       stroke="currentColor"
-      stroke-width="2"
       viewBox="0 0 24 24"
     >
-      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M19 9l-7 7-7-7"
+      />
     </svg>
   )
 }

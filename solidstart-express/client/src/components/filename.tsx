@@ -1,5 +1,5 @@
 import { For, Show } from 'solid-js'
-import { OpenChevronRight } from '~/icons/open-chevron-right'
+import { OpenChevron } from '~/icons/open-chevron-right'
 
 function Segment(props: { segment: string; lastSegment: boolean }) {
   return (
@@ -10,7 +10,7 @@ function Segment(props: { segment: string; lastSegment: boolean }) {
     >
       {props.segment}
       <Show when={!props.lastSegment}>
-        <OpenChevronRight />
+        <OpenChevron />
       </Show>
     </div>
   )
@@ -37,8 +37,7 @@ export function Filename(props: { text: string }) {
   // Only change the text to look like breadcrumbs, keep original styling
   const segments = props.text.split('/').filter(Boolean)
   return (
-    <div>
-      <div class="filename text-white tracking-wide text-[1.1rem] flex items-center">
+      <div id="filename-01" class="filename text-white tracking-wide text-[1.1rem] flex items-center">
         <For each={segments}>
           {(segment, idx) => (
             <Segment
@@ -47,7 +46,6 @@ export function Filename(props: { text: string }) {
             />
           )}
         </For>
-      </div>
     </div>
   )
 }
