@@ -13,7 +13,7 @@ import { log, logFn } from '~/utils'
 import { DisplayUser } from '~/components/display-user'
 import { User } from '~/types'
 import { Alert } from "~/components/alert";
-import { Component } from "~/components/component";
+import { Component } from "~/components/xxcomponent";
 import { Filename } from "~/components/filename";
 import { PageTitle } from "~/components/page-title";
 

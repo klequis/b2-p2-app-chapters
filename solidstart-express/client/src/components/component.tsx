@@ -1,17 +1,19 @@
-import { JSX, createSignal, Show } from 'solid-js'
+import { ParentProps, Show, createSignal } from 'solid-js'
+import { OpenChevron } from '~/icons/open-chevron'
 import { Filename } from './filename'
-import { ParentProps } from 'solid-js'
-import { OpenChevron } from '~/icons/open-chevron-right'
 
-interface ComponentProps extends ParentProps {
-  filename: string
-  collapsible?: boolean
-  defaultCollapsed?: boolean
-}
+type DefaultCollapsed = 'open' | 'closed'
 
-export function Component(props: ComponentProps) {
+// props.defaultCollapsed ?? false
+export function Component(
+  props: {
+    filename: string
+    collapsible?: boolean
+    defaultCollapsed?: 'open' | 'closed'
+  } & ParentProps
+) {
   const [isCollapsed, setIsCollapsed] = createSignal(
-    props.defaultCollapsed ?? false
+    (props.defaultCollapsed ?? 'open') === 'closed'
   )
 
   const toggleCollapse = () => {
@@ -19,26 +21,35 @@ export function Component(props: ComponentProps) {
   }
 
   return (
-    <div id="component-01" class="component">
-      <div id="component-02" class="flex items-stretch">
-        <Show
-          when={props.collapsible}
-          fallback={<Filename text={props.filename} />}
-        >
-          <button
-            id="component-03"
-            type="button"
-            class="w-full px-3 m-0 bg-blue-500 text-white hover:bg-blue-600 transition-colors flex items-center justify-between"
-            onClick={toggleCollapse}
-            aria-label={isCollapsed() ? 'Expand' : 'Collapse'}
-          >
-            <Filename text={props.filename} />
-            <OpenChevron isCollapsed={isCollapsed()} />
-          </button>
-        </Show>
-      </div>
-      <Show when={!props.collapsible || !isCollapsed()}>
-        <div class="component-inner">{props.children}</div>
+    <div
+      onClick={() => props.collapsible && toggleCollapse()}
+      //   class="w-full text-white py-1 px-1 bg-blue-500 flex items-center justify-between"
+    >
+      {/* if is collapsed */}
+      <Show when={isCollapsed()}>
+        <Titlebar filename={props.filename} collapsible={!!props.collapsible} isCollapsed={isCollapsed()} />
+      </Show>
+      {/* if not collapsed */}
+      <Show when={!isCollapsed()}>
+        <div>
+          <Titlebar filename={props.filename} collapsible={!!props.collapsible} isCollapsed={isCollapsed()} />
+        </div>
+        <div>{props.children}</div>
+      </Show>
+    </div>
+  )
+}
+
+function Titlebar(props: {
+  filename: string
+  collapsible: boolean
+  isCollapsed: boolean
+}) {
+  return (
+    <div class="w-full text-white py-1 px-1 bg-blue-500 flex items-center justify-between">
+      <Filename text={props.filename} />
+      <Show when={props.collapsible}>
+        <OpenChevron direction={props.isCollapsed ? 'right' : 'down'} />
       </Show>
     </div>
   )
