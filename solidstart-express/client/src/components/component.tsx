@@ -49,7 +49,7 @@ function Titlebar(props: {
     <div class="w-full text-white py-1 px-1 bg-blue-500 flex items-center justify-between">
       <Filename text={props.filename} />
       <Show when={props.collapsible}>
-        <OpenChevron direction={props.isCollapsed ? 'right' : 'down'} />
+        <OpenChevron direction={props.isCollapsed ? 'left' : 'down'} />
       </Show>
     </div>
   )

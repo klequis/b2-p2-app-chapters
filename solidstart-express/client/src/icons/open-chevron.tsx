@@ -4,11 +4,12 @@ export function OpenChevron(props: {
   direction: Direction 
 }) {
   const getRotation = () => {
+    // rotate-270 does not work.
     const rotations = {
-      right: 'rotate-90',
-      down: 'rotate-180',
-      left: 'rotate-270',
-      up: 'rotate-0'
+      right: 'rotate-none',
+      down: 'rotate-90',
+      left: 'rotate-180',
+      up: '-rotate-90'
     }
     return rotations[props.direction]
   }

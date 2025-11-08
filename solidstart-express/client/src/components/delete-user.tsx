@@ -6,29 +6,17 @@ import Button from './button'
 // import { Alert } from './alert'
 
 export function DeleteUser(props: { id: number }) {
-  
   // createEffect(() => {
   //   log('blue', 'DeleteUser|props:', props)
   // })
   return (
-    <>
-      {/* <Switch>
-        <Match when={sub.pending}>
-          <Alert mode="danger">
-            <p>Deleting user {props.id}...</p>
-          </Alert>
-        </Match>
-      </Switch> */}
-      <form action={deleteUser.with(props.id)} method="post">
-        <Button 
-          type="submit" 
-          variant="outline-danger" 
-          size="sm"
-          title={`Delete user ${props.id}`}
-        >
-          <span class="icon icon-trash"></span>
-        </Button>
-      </form>
-    </>
+    <form id="user-delete" action={deleteUser.with(props.id)} method="post">
+      <Button
+        type="submit"
+      >
+        {/* <span class="icon icon-trash">Delete</span> */}
+        Delete
+      </Button>
+    </form>
   )
 }
