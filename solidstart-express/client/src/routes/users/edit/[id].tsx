@@ -13,7 +13,7 @@ import { logFn, log } from '~/utils'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
-import Button from '~/components/button'
+import { Button} from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -126,13 +126,13 @@ const user: () => QueryResponse<{
                 <div class="form-actions">
                   <Button
                     type="button"
-                    variant="outline-secondary"
+                    
                     onClick={() => window.history.back()}
                   >
                     <span class="icon icon-arrow-left icon-me-2"></span>
                     Cancel
                   </Button>
-                  <Button type="submit" variant="primary">
+                  <Button type="submit" >
                     <span class="icon icon-pencil icon-me-2"></span>
                     Update User
                   </Button>
@@ -207,10 +207,10 @@ return (
             </div>
           </div>
           <div class="d-flex justify-content-end gap-2 mt-3">
-                        <Button type="button" variant="secondary">
+                        <Button type="button" >
               Cancel
             </Button>
-            <Button type="submit" variant="primary">
+            <Button type="submit" >
               Update User
             </Button>
           </div>

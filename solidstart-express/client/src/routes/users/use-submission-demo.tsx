@@ -5,7 +5,7 @@ import StateSnapshot from '~/components/submission-demo/state-snapshot'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import { PageTitle } from '~/components/page-title'
-import Button from '~/components/button'
+import { Button} from '~/components/button'
 import Label from '../../components/label'
 
 /**
@@ -206,7 +206,7 @@ export default function NewComponent2() {
             <div class="d-flex gap-2">
               <Show when={typeof sub.clear === 'function'}>
                 <Button
-                  variant="outline-secondary"
+                  
                   size="sm"
                   onClick={clearHistory}
                   disabled={sub.pending}
@@ -281,23 +281,23 @@ export default function NewComponent2() {
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                   <Switch>
                     <Match when={sub.pending}>
-                      <Button type="button" variant="warning" disabled>
+                      <Button type="button"  disabled>
                         <span class="spinner-border spinner-border-sm me-2" role="status"></span>
                         Submitting...
                       </Button>
                     </Match>
                     <Match when={sub.error}>
-                      <Button type="submit" variant="danger">
+                      <Button type="submit" >
                         Try Again
                       </Button>
                     </Match>
                     <Match when={sub.result}>
-                      <Button type="submit" variant="success">
+                      <Button type="submit" >
                         Add Another User
                       </Button>
                     </Match>
                     <Match when={true}>
-                      <Button type="submit" variant="primary">
+                      <Button type="submit" >
                         Add User
                       </Button>
                     </Match>
@@ -361,7 +361,7 @@ export default function NewComponent2() {
               <div class="d-grid gap-2">
                 <Show when={typeof sub.clear === 'function'}>
                   <Button 
-                    variant="outline-secondary"
+                    
                     size="sm"
                     onClick={() => sub.clear()}
                     disabled={sub.pending}
@@ -372,7 +372,7 @@ export default function NewComponent2() {
                 
                 <Show when={typeof sub.retry === 'function' && sub.error}>
                   <Button 
-                    variant="outline-warning"
+                    
                     size="sm"
                     onClick={() => sub.retry()}
                     disabled={sub.pending}
@@ -394,7 +394,7 @@ export default function NewComponent2() {
             <small class="text-light">{submissionHistory().length} state transitions</small>
             <Show when={submissionHistory().length > 0}>
               <Button 
-                variant="outline-light"
+                
                 size="sm"
                 onClick={clearHistory}
                 title="Clear all submission history"
@@ -430,7 +430,6 @@ export default function NewComponent2() {
                     {/* Clickable Submission Header */}
                     <div class="submission-header bg-primary bg-opacity-10 p-3 rounded-top border">
                       <Button
-                        variant="link"
                         class="text-decoration-none p-0 d-flex justify-content-between align-items-center w-100 text-start"
                         type="button"
                         onClick={() => toggleSubmission(submission.submissionNumber)}

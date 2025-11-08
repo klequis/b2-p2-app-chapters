@@ -32,7 +32,7 @@ export default function WithJs() {
           <Label for="age" text="Age" />
           <input type="number" id="age" name="age" class="form-input" />
         </div>
-        <Button type="submit" variant="primary">
+        <Button type="submit" >
           Submit Form
         </Button>
       </form>

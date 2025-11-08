@@ -5,7 +5,7 @@ import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { log } from '~/utils'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
-import Button from '~/components/button'
+import { Button} from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -79,7 +79,7 @@ export default function SubInput() {
 
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
-                  <Button variant="primary">
+                  <Button >
                     <span class="icon icon-send icon-me-2"></span>
                     Submit Form
                   </Button>

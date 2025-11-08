@@ -1,5 +1,5 @@
 import { Component } from '~/components/component'
-import Button from '~/components/button'
+import { Button} from '~/components/button'
 import Label from '~/components/label'
 import { addUser } from '~/client-api/query-action'
 
@@ -37,13 +37,13 @@ export default function NoJSAction() {
           <div class="form-actions">
             <Button
               type="button"
-              variant="outline-secondary"
+              
               onClick={() => window.history.back()}
             >
               <span class="icon icon-arrow-left icon-me-2"></span>
               Cancel
             </Button>
-            <Button type="submit" variant="success">
+            <Button type="submit" >
               <span class="icon icon-person-plus icon-me-2"></span>
               Add User
             </Button>

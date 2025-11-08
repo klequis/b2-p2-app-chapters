@@ -8,7 +8,7 @@ import { createEffect, ErrorBoundary, Show } from 'solid-js'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
-import Button from '~/components/button'
+import { Button} from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -46,8 +46,8 @@ export default function SubResult() {
           <div>
             <Alert mode="danger">
               <p>Error: {sub.error.message}</p>
-              <Button variant="secondary" class="me-2" onClick={() => sub.clear()}>Clear</Button>
-              <Button variant="warning" onClick={async () => sub.retry()}>Retry</Button>
+              <Button  class="me-2" onClick={() => sub.clear()}>Clear</Button>
+              <Button  onClick={async () => sub.retry()}>Retry</Button>
             </Alert>
           </div>
         )}
@@ -91,7 +91,7 @@ export default function SubResult() {
 
                   {/* Submit Button */}
                   <div class="d-flex justify-content-center pt-3 border-top">
-                    <Button variant="danger">
+                    <Button >
                       <span class="icon icon-exclamation-octagon icon-me-2"></span>
                       Submit Form (Will Error)
                     </Button>

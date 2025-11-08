@@ -9,7 +9,7 @@ import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
 import { PageTitle } from '~/components/page-title'
-import Button from '~/components/button'
+import { Button} from '~/components/button'
 import Label from '~/components/label'
 
 /*
@@ -83,13 +83,13 @@ export default function AddUser() {
           <div class="form-actions">
             <Button
               type="button"
-              variant="outline-secondary"
+              
               onClick={() => window.history.back()}
             >
               <span class="icon icon-arrow-left icon-me-2"></span>
               Cancel
             </Button>
-            <Button type="submit" variant="success">
+            <Button type="submit" >
               <span class="icon icon-person-plus icon-me-2"></span>
               Add User
             </Button>

@@ -4,7 +4,7 @@ import { createEffect, createSignal, onMount, For } from 'solid-js'
 import { getTime } from '~/utils'
 import { Component } from '~/components/component'
 import { Filename } from '~/components/filename'
-import Button from '~/components/button'
+import { Button} from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -118,7 +118,7 @@ export default function SubPending() {
                 </div>
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
-                  <Button type="submit" variant="info">
+                  <Button type="submit" >
                     <span class="icon icon-hourglass icon-me-2"></span>
                     Submit Form
                   </Button>

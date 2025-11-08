@@ -13,6 +13,7 @@
 - **Naming**: Use snake_case for files, PascalCase for components
 - Maintain consistent indentation (2 spaces)
 - Use semantic commit messages
+- Use `export default` ONLY for /routes/**/*
 
 ## File Organization
 - **Custom CSS classes** → `/src/custom.css`
