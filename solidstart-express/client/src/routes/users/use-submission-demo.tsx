@@ -3,7 +3,7 @@ import { addUserNoRedirect } from '~/client-api/query-action'
 import { createEffect, createSignal, Show, Switch, Match, For } from 'solid-js'
 import StateSnapshot from '~/components/submission-demo/state-snapshot'
 import { Component } from '~/components/component'
-import { Filename } from '~/components/filename'
+
 import { PageTitle } from '~/components/page-title'
 import { Button} from '~/components/button'
 import Label from '../../components/label'

@@ -4,7 +4,7 @@ import { addItem } from '~/client-api/express-data'
 import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { log } from '~/utils'
 import { Component } from '~/components/component'
-import { Filename } from '~/components/filename'
+
 import { Button} from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'

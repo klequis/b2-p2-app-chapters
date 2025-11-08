@@ -1,5 +1,5 @@
 import { Component } from '~/components/component'
-import { Filename } from '~/components/filename'
+
 import { PageTitle } from '~/components/page-title'
 
 export default function Home() {

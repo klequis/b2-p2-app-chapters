@@ -1,6 +1,6 @@
 import { ParentProps, Show, createSignal } from 'solid-js'
 import { OpenChevron } from '~/icons/open-chevron'
-import { Filename } from './filename'
+
 
 type DefaultCollapsed = 'open' | 'closed'
 

@@ -4,7 +4,7 @@ import { useSubmission } from '@solidjs/router'
 import { createEffect } from 'solid-js'
 import { actionThrow } from '~/client-api/query-action'
 import { Component } from '~/components/component'
-import { Filename } from '~/components/filename'
+
 import { PageTitle } from '~/components/page-title'
 import { Button} from '~/components/button'
 import Label from '~/components/label'

@@ -5,7 +5,7 @@ import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
 import { log } from '~/utils'
 import { Component } from '~/components/component'
-import { Filename } from '~/components/filename'
+
 
 export const route = {
   preload({ params }) {

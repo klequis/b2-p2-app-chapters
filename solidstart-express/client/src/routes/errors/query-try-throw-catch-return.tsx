@@ -15,7 +15,7 @@ import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
 import { User } from '~/types'
 import { Component } from '~/components/component'
-import { Filename } from '~/components/filename'
+
 import { PageTitle } from '~/components/page-title'
 
 export default function QueryTryThrowCatchReturn() {
