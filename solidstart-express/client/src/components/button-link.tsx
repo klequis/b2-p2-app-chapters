@@ -1,36 +1,31 @@
-import { JSX, mergeProps, splitProps } from "solid-js"
-
+import { A } from '@solidjs/router'
 interface ButtonLinkProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Button text content */
   text: string
-  /** Optional href for link-like behavior (though this is still a button) */
-  href?: string
-  /** Additional CSS classes */
-  class?: string
+  href: string
 }
 
-export function ButtonLink(props: ButtonLinkProps) {
-  const merged = mergeProps({ 
-    type: 'button' as const 
-  }, props)
-  
-  const [local, others] = splitProps(merged, ['text', 'href', 'class'])
-  
-  // Build classes with Bootstrap link button styling
+export function ButtonLink(props: { text: string; href: string }) {
+
   const classes = () => {
-    let btnClasses = ['btn', 'btn-link', 'text-decoration-none', 'p-0', 'd-flex', 'justify-content-between', 'align-items-center', 'w-100', 'text-start']
+    // let btnClasses = [
+    //   'btn',
+    //   'btn-link',
+    //   'text-decoration-none',
+    //   'p-0',
+    //   'd-flex',
+    //   'justify-content-between',
+    //   'align-items-center',
+    //   'w-100',
+    //   'text-start',
+    // ]
     
-    if (local.class) {
-      btnClasses.push(local.class)
-    }
-    
-    return btnClasses.join(' ')
   }
+  const clx = `button text-decoration-none p-0 flex justify-between items-center w-full text-left`
 
   return (
-    <button class={classes()} {...others}>
-      {local.text}
-    </button>
+    <A class={clx} href={props.href}>
+      {props.text}
+    </A>
   )
 }
 

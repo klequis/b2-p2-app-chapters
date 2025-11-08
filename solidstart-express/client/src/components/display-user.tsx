@@ -44,6 +44,7 @@ const Box = (props: { height: string; color: string; type: string }) => {
 
 export function DisplayUser(props: { user: User }) {
   const s = `display: flex; align-items: center; border: 1px solid white;`
+
   return (
     <div style={s}>
       <Box height="h-40" color="red" type="text" />
