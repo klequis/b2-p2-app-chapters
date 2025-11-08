@@ -2,9 +2,9 @@ import type { User } from '~/types'
 import { A } from '@solidjs/router'
 // import { DeleteUser } from '~/components/delete-user'
 import { deleteUser } from '~/client-api/query-action'
-import { DeleteIcon } from '~/icons/delete-icon';
-import { EditIcon } from '~/icons/edit-icon';
-// import Button from './button'
+import { DeleteIcon } from '~/icons/delete-icon'
+import { EditIcon } from '~/icons/edit-icon'
+import { Button } from './button'
 // import { logFn, log } from '~/utils'
 // `display: flex; align-items: center; height: ${props.height}; background-color: ${props.color};`
 
@@ -50,9 +50,13 @@ export function DisplayUser(props: { user: User }) {
       <Box height="h-32" color="green" type="text" />
       <Box height="h-20" color="blue" type="button" />
       <TWButton size="xs" color="blue" text="Click me" />
-      <button class="bg-red-500 text-white font-bold hover:bg-red-700 rounded-sm"><DeleteIcon size="md" corners="round" cornerRadius="none" /></button>
-      <button class="bg-blue-500 text-white font-bold rounded hover:bg-blue-700"><EditIcon /></button>
-      
+      <button class="bg-red-500 text-white font-bold hover:bg-red-700 rounded-sm">
+        <DeleteIcon size="md" corners="round" cornerRadius="none" />
+      </button>
+      <button class="bg-blue-500 text-white font-bold rounded hover:bg-blue-700">
+        <EditIcon />
+      </button>
+      <Button size="md" type="submit"><EditIcon /></Button>
     </div>
   )
   // console.group('<DisplayUser>')
