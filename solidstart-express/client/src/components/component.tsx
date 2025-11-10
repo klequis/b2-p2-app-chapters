@@ -10,11 +10,12 @@ export function Component(
   props: {
     filename: string
     collapsible?: boolean
-    defaultCollapsed?: 'open' | 'closed'
+    defaultCollapsed?: 'open' | 'closed'  // Defaults to 'open' for all components except nav
+    level?: 'page' | 'component'
   } & ParentProps
 ) {
   const [isCollapsed, setIsCollapsed] = createSignal(
-    (props.defaultCollapsed ?? 'open') === 'closed'
+    props.defaultCollapsed === 'closed'  // Will be false (open) if defaultCollapsed is undefined
   )
 
   const toggleCollapse = () => {
@@ -22,18 +23,25 @@ export function Component(
   }
 
   return (
-    <div
-      onClick={() => props.collapsible && toggleCollapse()}
-      //   class="w-full text-white py-1 px-1 bg-blue-500 flex items-center justify-between"
-    >
+    <div class={props.level === 'page' ? 'max-w-5xl mx-auto px-4' : ''}>
       {/* if is collapsed */}
       <Show when={isCollapsed()}>
-        <Titlebar filename={props.filename} collapsible={!!props.collapsible} isCollapsed={isCollapsed()} />
+        <Titlebar 
+          filename={props.filename} 
+          collapsible={!!props.collapsible} 
+          isCollapsed={isCollapsed()} 
+          onCollapse={toggleCollapse}
+        />
       </Show>
       {/* if not collapsed */}
       <Show when={!isCollapsed()}>
         <div>
-          <Titlebar filename={props.filename} collapsible={!!props.collapsible} isCollapsed={isCollapsed()} />
+          <Titlebar 
+            filename={props.filename} 
+            collapsible={!!props.collapsible} 
+            isCollapsed={isCollapsed()} 
+            onCollapse={toggleCollapse}
+          />
         </div>
         <div>{props.children}</div>
       </Show>
@@ -45,6 +53,7 @@ function Titlebar(props: {
   filename: string
   collapsible: boolean
   isCollapsed: boolean
+  onCollapse: () => void
 }) {
   const [currentTime, setCurrentTime] = createSignal(getTime())
 
@@ -58,7 +67,16 @@ function Titlebar(props: {
   })
 
   return (
-    <div class="w-full text-white py-1 px-1 bg-blue-500 flex items-center justify-between">
+    <div 
+      class="w-full text-white py-1 px-1 bg-blue-500 flex items-center justify-between cursor-pointer"
+      onClick={(e) => {
+        e.stopPropagation() // Prevent event bubbling
+        if (props.collapsible) {
+          console.log('Titlebar clicked, trying to collapse')
+          props.onCollapse()
+        }
+      }}
+    >
       <div class="flex items-center gap-2">
         <Filename text={props.filename} />
         <span class="text-sm opacity-75">{currentTime()}</span>

@@ -32,7 +32,12 @@ export default function Cars() {
   // log('blue', '1. cars.data.length:', cars()?.data?.length)
 
   return (
-    <Component filename="cars/(cars).tsx" collapsible defaultCollapsed={true}>
+    <Component 
+      filename="cars/(cars).tsx" 
+      level="page"
+      collapsible={true} 
+      defaultCollapsed="open"
+    >
       <PageTitle text="Cars" />
       <form action={resetCars} method="post">
         <button type="submit" class="btn btn-sm btn-outline-secondary mb-3">

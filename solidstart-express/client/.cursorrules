@@ -8,6 +8,7 @@
 - **Styling**: Use Tailwind CSS exclusively, avoid inline styles
 - **Custom Classes**: Extract long Tailwind class strings to `/src/custom.css` using `@apply`
 - Use colors in /doc/colors.md 
+- Wrap all compoents in `<Component>`
 
 ## Code Style & Conventions
 - **TypeScript**: Use TypeScript for all new files
