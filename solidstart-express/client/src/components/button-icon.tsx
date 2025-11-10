@@ -6,12 +6,14 @@ export function ButtonIcon(props: {
   onClick?: () => void
   title?: string
   color?: ButtonColor
+  type?: 'button' | 'submit' | 'reset'
 }) {
   const { bg, hover, text } = getButtonColors(props.color)
+  const btnType = props.type ?? 'button'
 
   return (
     <button
-      type="button"
+      type={btnType}
       class={`inline-flex items-center justify-center p-1 rounded-md ${bg} ${hover} ${text}`}
       onClick={props.onClick}
       title={props.title}

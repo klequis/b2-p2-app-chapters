@@ -1,23 +1,19 @@
 import {
-  A,
   createAsyncStore,
   useNavigate,
   RouteDefinition,
   useSubmission,
 } from '@solidjs/router'
-import { createEffect, For, Show, Match, Switch, Suspense } from 'solid-js'
+import { createEffect, createSignal, onCleanup, For, Show, Match, Switch, Suspense } from 'solid-js'
 import type { User } from '~/types'
 import { getUsers, deleteUser } from '~/client-api/query-action'
-import { log, logFn } from '~/utils'
-// import Fatal from '~/components/fatal'
 import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
-import { logSubmission } from '~/utils/log-submission'
 import { Component } from '~/components/component'
-
 import { PageTitle } from '~/components/page-title'
-import { Button } from '~/components/me.button'
 import { resetData } from '~/client-api/query-action'
+import { logSubmission } from '~/utils/log-submission'
+import { log, logFn } from '~/utils'
 
 export const route = {
   preload() {
@@ -78,11 +74,35 @@ export default function Users() {
     navigate('/users/add')
   }
 
+  const [toast, setToast] = createSignal<{ message: string; type: 'success' | 'error' } | null>(null)
+  let toastTimer: number | undefined
+
+  onCleanup(() => {
+    if (toastTimer) clearTimeout(toastTimer)
+  })
+
   async function handleResetUsers() {
-    console.log('Reset Users button clicked')
-    const result = await resetData('users')
-    console.log('Reset Users result:', result)
-    window.location.reload()
+    const ok = window.confirm('Reset users to default? This will overwrite current users.')
+    if (!ok) return
+    try {
+      console.log('Reset Users button clicked')
+      const result = await resetData('users')
+      console.log('Reset Users result:', result)
+      if (result?.success) {
+        // refetch users
+        await getUsers()
+        setToast({ message: 'Users reset to default', type: 'success' })
+      } else {
+        setToast({ message: 'Failed to reset users', type: 'error' })
+      }
+    } catch (e) {
+      console.error('reset error', e)
+      setToast({ message: 'Error resetting users', type: 'error' })
+    }
+    // hide toast after 3s
+    if (toastTimer) clearTimeout(toastTimer)
+    // @ts-ignore - window.setTimeout returns number
+    toastTimer = window.setTimeout(() => setToast(null), 3000)
   }
 
   return (
@@ -90,6 +110,11 @@ export default function Users() {
       {/* Page Header with Actions */}
       <div class="flex justify-between items-center mb-4 gap-2">
         <PageTitle text="Users" />
+        <Show when={toast()}>
+          <div class={`fixed top-4 right-4 px-4 py-2 rounded shadow text-white ${toast()!.type === 'success' ? 'bg-green-600' : 'bg-red-600'}`}>
+            {toast()!.message}
+          </div>
+        </Show>
         <div class="flex gap-2">
           <button class="btn-success" onClick={handleAddUser}>
             <svg
@@ -107,28 +132,27 @@ export default function Users() {
             </svg>
             Add User
           </button>
-          <form action={resetData.with('users')} method="post" class="inline">
-            <button
-              class="btn-danger"
-              type="submit"
-              title="Reset users to default"
+          <button
+            class="btn-danger"
+            onClick={handleResetUsers}
+            type="button"
+            title="Reset users to default"
+          >
+            <svg
+              class="w-5 h-5 mr-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <svg
-                class="w-5 h-5 mr-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 4v16m16-16v16M4 12h16"
-                />
-              </svg>
-              Reset Users
-            </button>
-          </form>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 4v16m16-16v16M4 12h16"
+              />
+            </svg>
+            Reset Users
+          </button>
         </div>
       </div>
 

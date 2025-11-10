@@ -23,7 +23,7 @@ export function DisplayUser(props: { user: User }) {
             </ButtonIcon>
           </A>
           <form action={deleteUser.with(props.user.id)} method="post" class="inline">
-            <ButtonIcon color="red" title="Delete user">
+            <ButtonIcon type="submit" color="red" title="Delete user">
               <DeleteIcon />
             </ButtonIcon>
           </form>
