@@ -6,20 +6,20 @@ export function Alert(props: ParentProps & { mode?: Mode }) {
   const mode = props.mode || 'primary'
   
   const getAlertClasses = () => {
-    const baseClasses = 'px-4 py-3 rounded-md border mb-4'
+    const baseClasses = 'px-4 py-3 rounded-md border mb-4 font-medium'
     
     switch (mode) {
       case 'success':
-        return `${baseClasses} bg-green-50 border-green-200 text-green-800`
+        return `${baseClasses} bg-green-100 border-green-500 text-green-700`
       case 'warning':
-        return `${baseClasses} bg-yellow-50 border-yellow-200 text-yellow-800`
+        return `${baseClasses} bg-yellow-100 border-yellow-500 text-yellow-700`
       case 'danger':
-        return `${baseClasses} bg-red-50 border-red-200 text-red-800`
+        return `${baseClasses} bg-red-100 border-red-500 text-red-700`
       case 'info':
-        return `${baseClasses} bg-blue-50 border-blue-200 text-blue-800`
+        return `${baseClasses} bg-blue-100 border-blue-500 text-blue-700`
       case 'primary':
       default:
-        return `${baseClasses} bg-blue-50 border-blue-200 text-blue-800`
+        return `${baseClasses} bg-indigo-100 border-indigo-500 text-indigo-700`
     }
   }
   
