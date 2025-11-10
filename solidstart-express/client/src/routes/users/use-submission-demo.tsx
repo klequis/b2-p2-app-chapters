@@ -5,7 +5,7 @@ import StateSnapshot from '~/components/submission-demo/state-snapshot'
 import { Component } from '~/components/component'
 
 import { PageTitle } from '~/components/page-title'
-import { Button} from '~/components/button'
+import { Button} from '~/components/me.button'
 import Label from '../../components/label'
 
 /**

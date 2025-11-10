@@ -1,12 +1,10 @@
 import type { User } from '~/types'
 import { A } from '@solidjs/router'
-// import { DeleteUser } from '~/components/delete-user'
 import { deleteUser } from '~/client-api/query-action'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
-import { Button } from './button'
+import { Button } from './me.button'
 // import { logFn, log } from '~/utils'
-// `display: flex; align-items: center; height: ${props.height}; background-color: ${props.color};`
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg'
 
@@ -43,21 +41,31 @@ const Box = (props: { height: string; color: string; type: string }) => {
 }
 
 export function DisplayUser(props: { user: User }) {
-  const s = `display: flex; align-items: center; border: 1px solid white;`
-
   return (
-    <div style={s}>
-      <Box height="h-40" color="red" type="text" />
-      <Box height="h-32" color="green" type="text" />
-      <Box height="h-20" color="blue" type="button" />
-      <TWButton size="xs" color="blue" text="Click me" />
-      <button class="bg-red-500 text-white font-bold hover:bg-red-700 rounded-sm">
-        <DeleteIcon size="md" corners="round" cornerRadius="none" />
-      </button>
-      <button class="bg-blue-500 text-white font-bold rounded hover:bg-blue-700">
-        <EditIcon />
-      </button>
-      <Button size="md" type="submit"><EditIcon /></Button>
+    <div class="flex items-center gap-2 p-4 border border-gray-200 rounded-lg">
+      <div class="flex-1">
+        <span class="text-gray-700">{props.user.name}</span>
+      </div>
+      
+      {/* Using Button components for actions */}
+      <form action={deleteUser.with(props.user.id)} method="post" class="inline">
+        <Button 
+          size="sm" 
+          type="submit"
+          class="bg-red-500 hover:bg-red-600 text-white"
+        >
+          <DeleteIcon />
+        </Button>
+      </form>
+
+      <A href={`/users/edit/${props.user.id}`}>
+        <Button 
+          size="sm"
+          class="bg-blue-400 hover:bg-blue-500 text-white"
+        >
+          <EditIcon />
+        </Button>
+      </A>
     </div>
   )
   // console.group('<DisplayUser>')

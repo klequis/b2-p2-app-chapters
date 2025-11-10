@@ -1,5 +1,5 @@
-import { Button } from "~/components/button";
-import ButtonLink from "~/components/button-link";
+import { Button } from "~/components/me.button";
+import ButtonLink from "~/components/me.button-link";
 import { DeleteIcon } from "~/icons/delete-icon";
 import { EditIcon } from "~/icons/edit-icon";
 

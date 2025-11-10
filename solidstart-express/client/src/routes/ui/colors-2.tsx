@@ -415,8 +415,12 @@ function ColorGroup(props: { group: ColorGroup }) {
 }
 
 export default function Colors() {
+    // style={{backgroundColor:`${color}`}}
   return (
+
     <Component filename="src/routes/ui/colors-2.tsx">
+        
+        <div class="bg-red-300" style="border: 1px solid black; height: 200px; width: 200px;">Test</div>
       <div class="p-4">
         <div class="mb-8">
           <div class="text-sm font-medium mb-2">Special Colors</div>

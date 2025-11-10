@@ -6,7 +6,7 @@ import { actionThrow } from '~/client-api/query-action'
 import { Component } from '~/components/component'
 
 import { PageTitle } from '~/components/page-title'
-import { Button} from '~/components/button'
+import { Button} from '~/components/me.button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 

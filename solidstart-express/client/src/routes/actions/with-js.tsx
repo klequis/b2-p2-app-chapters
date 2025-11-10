@@ -2,7 +2,7 @@ import { addUserNoRedirect } from '~/client-api/query-action'
 import { Component } from '~/components/component'
 import { PageTitle } from '~/components/page-title'
 // ?? import { clientOnly } from '@solidjs/start'
-import { Button } from '../../components/button'
+import { Button } from '../../components/me.button'
 import Label from '../../components/label'
 
 export default function WithJs() {

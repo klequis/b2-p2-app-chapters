@@ -3,7 +3,7 @@ import { useSubmission } from '@solidjs/router'
 import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { Component } from '~/components/component'
 
-import { Button} from '~/components/button'
+import { Button} from '~/components/me.button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 

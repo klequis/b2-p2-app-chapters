@@ -16,7 +16,7 @@ import { logSubmission } from '~/utils/log-submission'
 import { Component } from '~/components/component'
 
 import { PageTitle } from '~/components/page-title'
-import { Button} from '~/components/button'
+import { Button} from '~/components/me.button'
 
 export const route = {
   preload() {

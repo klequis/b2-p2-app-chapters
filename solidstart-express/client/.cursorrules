@@ -14,6 +14,7 @@
 - Maintain consistent indentation (2 spaces)
 - Use semantic commit messages
 - Use `export default` ONLY for /routes/**/*
+- Use colors in /doc/colors.md 
 
 ## File Organization
 - **Custom CSS classes** → `/src/custom.css`
@@ -53,3 +54,6 @@
 - ❌ Use inline styles instead of CSS classes
 - ❌ Never use Array.map in the JSX
 - ❌ Use solid-testing-library
+
+## Additional info in /doc
+- color system: colors.md

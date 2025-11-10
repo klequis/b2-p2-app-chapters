@@ -1,5 +1,5 @@
 import { Component } from '~/components/component'
-import { Button} from '~/components/button'
+import { Button} from '~/components/me.button'
 import Label from '~/components/label'
 import { addUser } from '~/client-api/query-action'
 

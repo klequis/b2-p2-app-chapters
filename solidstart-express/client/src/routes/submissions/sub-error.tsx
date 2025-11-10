@@ -8,7 +8,7 @@ import { createEffect, ErrorBoundary, Show } from 'solid-js'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 
-import { Button} from '~/components/button'
+import { Button} from '~/components/me.button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
