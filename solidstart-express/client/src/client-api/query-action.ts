@@ -111,24 +111,28 @@ export const deleteCar = action(async (id: number): Promise<ActionResponse> => {
   const res = await deleteItem(`/server/cars/${id}`)
 }, 'deleteCar')
 
-export const resetCars = action(async (): Promise<ActionResponse> => {
-  'use server'
-  const res = await resetItems(`/server/cars/reset`)
-  if (!res.ok) {
-    const jsonErr = await res.json()
-    log('red', 'resetCars|server error:', jsonErr)
-    return {
-      success: false,
-      data: [],
-      errors: jsonErr,
+
+export const resetData = action(
+  async (type: 'users' | 'cars'): Promise<ActionResponse> => {
+    'use server'
+    const res = await resetItems(`/server/${type}/reset`)
+    if (!res.ok) {
+      const jsonErr = await res.json()
+      log('red', `resetData|server error:`, jsonErr)
+      return {
+        success: false,
+        data: [],
+        errors: jsonErr,
+      }
     }
-  }
-  return {
-    success: true,
-    data: [],
-    errors: null,
-  }
-}, 'resetCars')
+    return {
+      success: true,
+      data: [],
+      errors: null,
+    }
+  },
+  'resetData'
+)
 
 //*-------------------------
 //* Users API

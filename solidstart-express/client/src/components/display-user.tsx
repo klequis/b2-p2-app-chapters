@@ -3,70 +3,33 @@ import { A } from '@solidjs/router'
 import { deleteUser } from '~/client-api/query-action'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
-import { Button } from './me.button'
-// import { logFn, log } from '~/utils'
-
-type ButtonSize = 'xs' | 'sm' | 'md' | 'lg'
-
-function TWButton(props: { size: ButtonSize; color: string; text: string }) {
-  const size = {
-    xs: 'h-1',
-    sm: 'h-16',
-    md: 'h-24',
-    lg: 'h-32',
-  }
-  const s = `
-      flex
-      items-center
-      justify-center ${size[props.size]}
-      bg-${props.color}-500
-      text-white px-2
-      rounded
-      text-[0.6rem]
-      p-2
-    `
-  return <button class={s}>{props.text}</button>
-}
-
-const Box = (props: { height: string; color: string; type: string }) => {
-  // const s = `display: flex; align-items: center; height: ${props.height}; background-color: ${props.color};`
-
-  const st = `flex items-center h-2.5 bg-${props.color}-500 ${props.height}`
-  const sb = `flex items-center h-2.5 bg-${props.color}-500 ${props.height}`
-
-  if (props.type === 'text') {
-    return <div class={st}>A</div>
-  }
-  return <button class={sb}>B</button>
-}
+import { ButtonIcon } from './button-icon'
 
 export function DisplayUser(props: { user: User }) {
   return (
-    <div class="flex items-center gap-2 p-4 border border-gray-200 rounded-lg">
-      <div class="flex-1">
-        <span class="text-gray-700">{props.user.name}</span>
-      </div>
-      
-      {/* Using Button components for actions */}
-      <form action={deleteUser.with(props.user.id)} method="post" class="inline">
-        <Button 
-          size="sm" 
-          type="submit"
-          class="bg-red-500 hover:bg-red-600 text-white"
-        >
-          <DeleteIcon />
-        </Button>
-      </form>
-
-      <A href={`/users/edit/${props.user.id}`}>
-        <Button 
-          size="sm"
-          class="bg-blue-400 hover:bg-blue-500 text-white"
-        >
-          <EditIcon />
-        </Button>
-      </A>
-    </div>
+    <tr class="table-row">
+      <td class="table-cell">{props.user.id}</td>
+      <td class="table-cell">
+        <A href={`/users/view/${props.user.id}`} class="link-primary">
+          {props.user.name}
+        </A>
+      </td>
+      <td class="table-cell">{props.user.age}</td>
+      <td class="table-cell">
+        <div class="action-buttons">
+          <A href={`/users/edit/${props.user.id}`}>
+            <ButtonIcon color="blue" title="Edit user">
+              <EditIcon />
+            </ButtonIcon>
+          </A>
+          <form action={deleteUser.with(props.user.id)} method="post" class="inline">
+            <ButtonIcon color="red" title="Delete user">
+              <DeleteIcon />
+            </ButtonIcon>
+          </form>
+        </div>
+      </td>
+    </tr>
   )
   // console.group('<DisplayUser>')
   // log('blue', '', { user: props.user })

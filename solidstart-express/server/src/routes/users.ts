@@ -1,5 +1,5 @@
 import express from "express";
-import { getItems, addItem, updateItem, deleteItem } from "../db/index.js";
+import { getItems, addItem, updateItem, deleteItem, resetData } from "../db/index.js";
 import { User } from "../db/types.js";
 import { AddUserSchema, UpdateUserSchema, DeleteUserSchema } from "../schemas.js";
 import { log } from  "../utils/index.js";
@@ -10,6 +10,39 @@ const modName = "routes/users";
 
 const router = express.Router();
 
+const users: User[] = [
+  { id: 1, name: "Alice Johnson", age: 28, isadmin: false, isdefault: false },
+  { id: 2, name: "Bob Smith", age: 35, isadmin: true, isdefault: false },
+  { id: 3, name: "Carol Davis", age: 42, isadmin: false, isdefault: false },
+  { id: 4, name: "David Wilson", age: 31, isadmin: false, isdefault: false },
+  { id: 5, name: "Eve Brown", age: 29, isadmin: false, isdefault: false },
+  { id: 6, name: "Frank Miller", age: 38, isadmin: false, isdefault: false },
+  { id: 7, name: "Grace Taylor", age: 45, isadmin: false, isdefault: false },
+  { id: 8, name: "Henry Adams", age: 33, isadmin: false, isdefault: false }
+];
+
+
+
+/* Reset users to default state */
+router.post("/reset", async (req, res) => {
+  try {
+    logFn(modName, "/users/reset POST");
+    log("green", "Resetting users to default state");
+
+    // Populate with the users array
+    await resetData("users", users);
+
+    log("green", "/users/reset POST - reset successful");
+    res.json({ success: true });
+  } catch (error) {
+    log("red", "/users/reset POST - error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      message: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
+});
 
 /* GET users listing. */
 router.get("/", async function (req, res, next) {
@@ -185,6 +218,7 @@ router.use((req, res) => {
       "GET /users",
       "GET /users/:id",
       "POST /users",
+      "POST /users/reset",
       "PATCH /users/:id",
       "DELETE /users/:id",
     ],

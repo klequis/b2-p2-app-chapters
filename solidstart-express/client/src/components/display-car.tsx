@@ -3,8 +3,6 @@ import { A } from '@solidjs/router'
 // import { DeleteCar } from './delete-car'
 // import { logFn, log } from '~/utils'
 
-
-
 export function DisplayCar(props: { car: Car }) {
   return (
     <tr class="border-b border-gray-200 hover:bg-gray-50">

@@ -1,6 +1,6 @@
 import { A } from '@solidjs/router'
 import { Component } from './component'
-import { createSignal } from 'solid-js'
+import { createSignal, onCleanup } from 'solid-js'
 
 const navigationData = [
   {
@@ -71,21 +71,32 @@ interface NavGroupProps {
 }
 
 function NavGroup(props: NavGroupProps) {
+  let dropdownRef: HTMLDivElement | undefined;
+
   return (
-    <div class={`nav-group ${props.isCollapsed ? 'collapsed' : 'expanded'}`}>
-      <div
-        id="tmp"
-        class={`nav-group-header flex items-center justify-between py-2 ${props.isCollapsed ? 'collapsed' : 'expanded'}`}
+    <div class="inline-block relative">
+      <button
+        class="inline-flex items-center hover:text-blue-600 focus:outline-none"
         onClick={props.onToggle}
       >
-        <span class="flex-1">{props.displayName}</span>
-        <span class={`nav-group-toggle ${props.isCollapsed ? 'collapsed' : ''}`}>
-          {props.isCollapsed ? '▸' : '▾'}
-        </span>
-      </div>
-      <div class={`nav-links pt-0 ${props.isCollapsed ? 'hidden' : ''}`}>
+        <span>{props.displayName}</span>
+        <span class="ml-1">{props.isCollapsed ? '▼' : '▾'}</span>
+      </button>
+      <div 
+        ref={dropdownRef}
+        class={`absolute bg-white border shadow-lg mt-1 py-1 origin-top
+          transition-all duration-200 ease-in-out
+          ${props.isCollapsed 
+            ? 'opacity-0 scale-95 pointer-events-none' 
+            : 'opacity-100 scale-100 pointer-events-auto'}`}
+      >
         {props.links.map(link => (
-          <A href={link.href}>{link.text}</A>
+          <A 
+            href={link.href}
+            class="block px-4 py-1 hover:bg-gray-100"
+          >
+            {link.text}
+          </A>
         ))}
       </div>
     </div>
@@ -94,36 +105,49 @@ function NavGroup(props: NavGroupProps) {
 
 
 export function Nav() {
-  const [collapsedGroups, setCollapsedGroups] = createSignal<Set<string>>(
-    new Set(['users', 'cars', 'actions', 'submissions', 'errors'])
-  )
+  const [openGroup, setOpenGroup] = createSignal<string | null>(null)
+  let navRef: HTMLElement | undefined;
 
-  const toggleGroup = (groupName: string) => {
-    setCollapsedGroups(prev => {
-      const newSet = new Set(prev)
-      if (newSet.has(groupName)) {
-        newSet.delete(groupName)
-      } else {
-        newSet.add(groupName)
-      }
-      return newSet
+  // Handle click outside
+  const handleClickOutside = (event: MouseEvent) => {
+    if (navRef && !navRef.contains(event.target as Node)) {
+      setOpenGroup(null)
+    }
+  }
+
+  // Add and remove click listener
+  if (typeof window !== 'undefined') {
+    document.addEventListener('click', handleClickOutside)
+    onCleanup(() => {
+      document.removeEventListener('click', handleClickOutside)
     })
   }
 
-  const isCollapsed = (groupName: string) => collapsedGroups().has(groupName)
+  const toggleGroup = (groupName: string) => {
+    setOpenGroup(prev => prev === groupName ? null : groupName)
+  }
+
+  const isCollapsed = (groupName: string) => openGroup() !== groupName
 
   return (
     <Component filename="components/nav.tsx">
-      <nav class="nav-container">
-        {navigationData.map(group => (
-          <NavGroup
-            groupName={group.groupName}
-            displayName={group.displayName}
-            links={group.links}
-            isCollapsed={isCollapsed(group.groupName)}
-            onToggle={() => toggleGroup(group.groupName)}
-          />
-        ))}
+      <nav class="py-2" ref={navRef}>
+        <div class="flex items-center space-x-2">
+          {navigationData.map((group, index) => (
+            <>
+              <NavGroup
+                groupName={group.groupName}
+                displayName={group.displayName}
+                links={group.links}
+                isCollapsed={isCollapsed(group.groupName)}
+                onToggle={() => toggleGroup(group.groupName)}
+              />
+              {index < navigationData.length - 1 && (
+                <span class="text-gray-400">•</span>
+              )}
+            </>
+          ))}
+        </div>
       </nav>
     </Component>
   )

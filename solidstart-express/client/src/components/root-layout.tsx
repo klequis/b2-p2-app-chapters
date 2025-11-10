@@ -6,16 +6,16 @@ import { Component } from './component'
 
 export function RootLayout(props: RouteSectionProps) {
   return (
-    <Component filename="components/root-layout.tsx">
-      <Nav />
-      <div class="max-w-5xl mx-auto px-4">
+    <div class="max-w-5xl mx-auto px-4">
+      <Component filename="components/root-layout.tsx">
+        <Nav />
         <Suspense>
           {/*//TODO: re-enable ErrorBoundary */}
           {/* <ErrorBoundary fallback={<div>ErrorBoundary in RootLayout</div>}> */}
             {props.children}
           {/* </ErrorBoundary> */}
         </Suspense>
-      </div>
-    </Component>
+      </Component>
+    </div>
   )
 }

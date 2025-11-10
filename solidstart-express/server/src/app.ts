@@ -13,13 +13,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-app.use("/server/", indexRouter);
+app.use("/server", indexRouter);
 app.use("/server/users", usersRouter);
-app.use("/server/users/:id", usersRouter);
-app.use("/server/users/edit/:id", usersRouter);
 app.use("/server/cars", carsRouter);
-app.use("/server/cars/:id", carsRouter);
-app.use("/server/cars/edit/:id", carsRouter);
 
 // 404 handler for non-existent routes
 app.use((req, res, next) => {
