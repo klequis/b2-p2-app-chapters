@@ -1,11 +1,12 @@
-import { JSX, ParentProps } from 'solid-js'
+import { JSX } from 'solid-js'
+import { ButtonColor, getButtonColors } from './button-colors'
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg'
 
 export function Button(props: {
   size?: ButtonSize
   type?: 'button' | 'submit' | 'reset'
-  class?: string
+  color?: ButtonColor
   children: JSX.Element
   onClick?: () => void
 }) {
@@ -17,13 +18,13 @@ export function Button(props: {
   }
 
   const baseClasses = 'inline-flex items-center justify-center rounded-md'
-  const colorClasses = props.class ?? 'bg-blue-400 hover:bg-blue-500 text-white'
+  const { bg, hover, text } = getButtonColors(props.color)
   const sizeClass = sizeClasses[props.size ?? 'sm']
   
   return (
     <button
       type={props.type ?? 'button'}
-      class={`${baseClasses} ${colorClasses} ${sizeClass}`}
+      class={`${baseClasses} ${bg} ${hover} ${text} ${sizeClass}`}
       onClick={props.onClick}
     >
       {props.children}
