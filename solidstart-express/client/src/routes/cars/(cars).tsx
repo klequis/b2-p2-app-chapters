@@ -61,7 +61,21 @@ export default function Cars() {
             </Alert>
           </Match>
           <Match when={cars().data.length > 0}>
-            <For each={cars().data}>{(c: Car) => <DisplayCar car={c} />}</For>
+            <div class="overflow-x-auto">
+              <table class="w-full table-auto">
+                <thead>
+                  <tr class="text-left bg-gray-100">
+                    <th class="py-1 px-2">ID</th>
+                    <th class="py-1 px-2">Make/Model</th>
+                    <th class="py-1 px-2">Year</th>
+                    <th class="py-1 px-2">Miles</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <For each={cars().data}>{(c: Car) => <DisplayCar car={c} />}</For>
+                </tbody>
+              </table>
+            </div>
           </Match>
         </Switch>
       </Suspense>
