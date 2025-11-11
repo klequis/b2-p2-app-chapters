@@ -4,14 +4,7 @@ import {
   RouteDefinition,
   useSubmission,
 } from '@solidjs/router'
-import {
-  createEffect,
-  For,
-  Show,
-  Match,
-  Switch,
-  Suspense,
-} from 'solid-js'
+import { createEffect, For, Show, Match, Switch, Suspense } from 'solid-js'
 import type { User } from '~/types'
 import { getUsers, deleteUser } from '~/client-api/query-action'
 import { DisplayUser } from '~/components/display-user'
@@ -144,8 +137,8 @@ export default function Users() {
                   {users().data.length !== 1 ? 's' : ''}
                 </span>
               </div>
-              <div>
-                <table>
+              <div class="overflow-x-auto">
+                <table class="w-full table-auto">
                   <TableHead />
                   <tbody>
                     <For each={users().data}>
@@ -166,11 +159,13 @@ export default function Users() {
 function TableHead() {
   return (
     <thead>
-      <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Age</th>
-        <th>Actions</th>
+      {/* thead > tr */}
+      <tr class="text-left bg-gray-100">
+        {/* thead > tr > th */}
+        <th class="py-1 px-2">ID</th>
+        <th class="py-1 px-2">Name</th>
+        <th class="py-1 px-2">Age</th>
+        <th class="py-1 px-2">Actions</th>
       </tr>
     </thead>
   )
