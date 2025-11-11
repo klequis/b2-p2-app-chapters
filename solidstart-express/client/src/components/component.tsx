@@ -1,26 +1,23 @@
-import { ParentProps, Show, createSignal, createEffect } from 'solid-js'
+import { ParentProps, Show, createSignal } from 'solid-js'
 import { ComponentTitlebar } from '~/components/component-titlebar'
 
-type DefaultCollapsed = 'open' | 'closed'
-
 /**
- * 
  * @filename The filename to display in the title bar
  * @collapsible Whether the component is collapsible (default: true)
  * @defaultCollapsed The default collapsed state ('open' or 'closed', default: 'open')
- * @isRouteRoot Whether the component is the top-level route component. When true
+ * @isRouteRoot Set to `true` when the component is the top-level route component. When true
  * the component will be rendered inside a centered max-width container. Defaults to false.
  */
 export function Component(
   props: {
     filename: string
     collapsible?: boolean
-    defaultCollapsed?: 'open' | 'closed' // Defaults to 'open'
+    initialState?: 'open' | 'closed' // Defaults to 'open'
     isRouteRoot?: boolean
   } & ParentProps
 ) {
   const [isCollapsed, setIsCollapsed] = createSignal(
-    props.defaultCollapsed === 'closed'
+    props.initialState === 'closed'
   )
 
   const toggleCollapse = () => {
@@ -28,7 +25,9 @@ export function Component(
   }
 
   return (
-    <DivOuter isRouteRoot={props.isRouteRoot ?? false}>
+    <DivOuter
+      isRouteRoot={props.isRouteRoot ?? false}
+    >
       {/* if is collapsed */}
       <Show when={isCollapsed()}>
         <ComponentTitlebar
@@ -50,11 +49,14 @@ export function Component(
   )
 }
 
-function DivOuter(props: { isRouteRoot: boolean; children: any }) {
+function DivOuter(props: {
+  isRouteRoot: boolean
+  children: any
+}) {
   return (
-    <div class="shadow-lg m-2 border">
+    <div class={"shadow-lg m-2 border"}>
       {props.isRouteRoot ? (
-        <div class="max-w-5xl mx-auto px-4">{props.children}</div>
+        <div class={"max-w-5xl mx-auto"}>{props.children}</div>
       ) : (
         props.children
       )}

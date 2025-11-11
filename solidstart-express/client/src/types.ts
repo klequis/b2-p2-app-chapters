@@ -33,3 +33,5 @@ export const CarsSchema = z.object({
 })
 
 export type Car = z.infer<typeof CarsSchema>
+
+export type DataCollections = 'users' | 'cars'

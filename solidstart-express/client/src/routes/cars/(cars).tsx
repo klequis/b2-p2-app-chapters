@@ -8,12 +8,13 @@ import { For, Match, Switch, Suspense } from 'solid-js'
 // types
 import type { Car } from '~/types'
 // client api
-import { getCars, resetCars } from '~/client-api/query-action'
+import { getCars } from '~/client-api/query-action'
 // components
 import { DisplayCar } from '../../components/display-car'
 import { Alert } from '~/components/alert'
 import { PageTitle } from '~/components/page-title'
 import { Component } from '~/components/component'
+import { ResetData } from '~/components/reset-data'
 // tmp utils
 import { log, logFn } from '~/utils'
 
@@ -34,17 +35,12 @@ export default function Cars() {
   return (
     <Component 
       filename="cars/(cars).tsx" 
-      level="page"
+      isRouteRoot={true}
       collapsible={true} 
-      defaultCollapsed="open"
+      initialState="open"
     >
       <PageTitle text="Cars" />
-      <form action={resetCars} method="post">
-        <button type="submit" class="btn btn-sm btn-outline-secondary mb-3">
-          <span class="icon icon-arrows-rotate icon-me-2"></span>
-          Reset Cars
-        </button>
-      </form>
+      <ResetData dataset="cars" />
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch
           fallback={
@@ -88,43 +84,3 @@ export default function Cars() {
   )
 }
 
-/*
-<Component
-        filename="cars/(cars).tsx"
-        collapsible
-        defaultCollapsed={false}
-      >
-        <PageTitle text="Cars" />
-        <form action={resetCars} method="post">
-          <button type="submit" class="btn btn-sm btn-outline-secondary mb-3">
-            <span class="icon icon-arrows-rotate icon-me-2"></span>
-            Reset Cars
-          </button>
-        </form>
-        <Suspense fallback={<Alert>Loading cars...</Alert>}>
-          <Switch
-            fallback={
-              <Alert mode="danger">
-                <h2>Switch fallback: Case not covered by switch</h2>
-              </Alert>
-            }
-          >
-            <Match when={!cars().success}>
-              <Alert mode="danger">
-                <h2>`cars.success === false`</h2>
-                <p>{cars().error?.message}</p>
-                <p>Tip: {cars().error?.tip}</p>
-              </Alert>
-            </Match>
-            <Match when={cars().data.length === 0}>
-              <Alert mode="info">
-                <h2>No cars found</h2>
-              </Alert>
-            </Match>
-            <Match when={cars().data.length > 0}>
-              <For each={cars().data}>{(c: Car) => <DisplayCar car={c} />}</For>
-            </Match>
-          </Switch>
-        </Suspense>
-      </Component>
-*/

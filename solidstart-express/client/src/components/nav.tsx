@@ -130,7 +130,7 @@ export function Nav() {
   const isCollapsed = (groupName: string) => openGroup() !== groupName
 
   return (
-    <Component filename="components/nav.tsx" defaultCollapsed="open">
+    <Component filename="components/nav.tsx" initialState="open">
       <nav class="py-2" ref={navRef}>
         <div class="flex items-center space-x-2">
           {navigationData.map((group, index) => (

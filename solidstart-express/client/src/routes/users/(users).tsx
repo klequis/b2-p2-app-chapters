@@ -6,8 +6,6 @@ import {
 } from '@solidjs/router'
 import {
   createEffect,
-  createSignal,
-  onCleanup,
   For,
   Show,
   Match,
@@ -20,7 +18,8 @@ import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 import { PageTitle } from '~/components/page-title'
-import { resetData } from '~/client-api/query-action'
+import { ResetData } from '~/components/reset-data'
+// tmp utils
 import { logSubmission } from '~/utils/log-submission'
 import { log, logFn } from '~/utils'
 
@@ -75,31 +74,13 @@ export default function Users() {
     console.log('sub', sub.input?.[0])
   })
 
-  const handleAddUser = () => {
-    navigate('/users/add')
-  }
-
-  const handleAddFirstUser = () => {
-    navigate('/users/add')
-  }
-
-  const [toast, setToast] = createSignal<{
-    message: string
-    type: 'success' | 'error'
-  } | null>(null)
-  let toastTimer: number | undefined
-
-  onCleanup(() => {
-    if (toastTimer) clearTimeout(toastTimer)
-  })
-
   return (
     <Component filename="users/(users).tsx">
       <div class="flex justify-between items-center mb-4 gap-2">
         <PageTitle text="Users" />
 
         {/* //TODO: add user functionality */}
-        {/* //TODO: reset users functionality */}
+        <ResetData dataset="users" />
       </div>
 
       {/* Delete Status Alert */}
