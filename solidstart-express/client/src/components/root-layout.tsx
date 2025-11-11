@@ -7,7 +7,7 @@ import { Component } from './component'
 export function RootLayout(props: RouteSectionProps) {
   return (
     <div class="max-w-5xl mx-auto px-4">
-      <Component filename="components/root-layout.tsx">
+      <Component filename="components/root-layout.tsx" collapsible={false} isRouteRoot={true}>
         <Nav />
         <Suspense>
           {/*//TODO: re-enable ErrorBoundary */}

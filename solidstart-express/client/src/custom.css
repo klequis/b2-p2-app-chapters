@@ -16,13 +16,13 @@
   @apply py-2 px-3 text-left bg-gray-50 text-gray-700 font-medium;
 }
 
-.table-cell {
-  @apply py-2 px-3 border-b border-gray-200;
+/* .table-cell {
+  @apply py-3 px-3 border-b border-gray-200;
 }
 
 .table-row {
   @apply hover:bg-gray-50;
-}
+} */
 
 /* Link Styles */
 .link-primary {
@@ -30,18 +30,18 @@
 }
 
 /* Card Styles */
-.card {
+/* .card {
   @apply bg-white rounded-lg shadow;
-}
+} */
 
-.card-body {
+/* .card-body {
   @apply p-4;
-}
+} */
 
 /* Loading Animation */
-.spinner {
+/* .spinner {
   @apply animate-spin inline-block w-5 h-5 border-2 border-current border-t-transparent rounded-full;
-}
+} */
 
 /* Text Styles */
 .text-title {
@@ -54,5 +54,5 @@
 
 /* Action Button Groups */
 .action-buttons {
-  @apply flex items-center gap-2;
+  @apply flex items-center gap-3 flex-nowrap;
 }

@@ -55,7 +55,7 @@ export const addCar = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
 
-    await wait(2000)
+    // await wait(2000)
     logFn(modName, 'addCar')
     const newCarData = formDataToObject(formData)
     const validate = AddCarSchema.safeParse(newCarData)
@@ -145,7 +145,7 @@ export const getUsers = query(
 
     try {
       // throw new Error(`Test error from ${modName} | getUsers`)
-      await wait(1000)
+      // await wait(1000)
       const path = id ? `/server/users/${id}` : '/server/users'
 
       const res: Response = await getItems(path)
@@ -173,7 +173,7 @@ export const addUser = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
 
-    await wait(2000)
+    // await wait(2000)
     logFn(modName, 'addUser')
     const newUserData = formDataToObject(formData)
     log('blue', 'addUser|formDataToObject:', newUserData)
@@ -219,7 +219,7 @@ export const addUser = action(
 export const addUserNoRedirect = action(
   async (formData: FormData): Promise<ActionResponse> => {
     'use server'
-    await wait(2000)
+    // await wait(2000)
     logFn(modName, 'addUserNoRedirect')
     const newUserData = formDataToObject(formData)
     log('blue', 'addUserNoRedirect|formDataToObject:', newUserData)
@@ -340,7 +340,7 @@ export const addUserThrow = action(
     'use server'
     throw new Error('Test error thrown from addUserThrow action')
     try {
-      await wait(2000)
+      // await wait(2000)
       logFn(modName, 'addUserNoRedirect')
       // throw new Error('Test error thrown from addUserThrow action')
     } catch (e: unknown) {
@@ -405,7 +405,7 @@ export const deleteUser = action(
   async (id: number): Promise<ActionResponse> => {
     'use server'
     // logFn(modName, 'deleteUser')
-    await wait(3000)
+    // await wait(3000)f
     const validate = DeleteUserSchema.safeParse({ id })
     // log('blue', 'deleteUser|validate:', validate)
     if (!validate.success) {

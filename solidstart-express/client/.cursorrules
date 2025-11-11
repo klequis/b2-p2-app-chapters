@@ -65,6 +65,8 @@
 - ❌ Use inline styles instead of CSS classes
 - ❌ Never use Array.map in the JSX
 - ❌ Use solid-testing-library
+- ❌ Don't make changes to or use as a reference/exampl any file with the prefex 'xx.' or 'zz', or any file inside a folder with the 'xx.' or 'zz.' prefix.
+- ❌ Never destructure component props.
 
 ## Additional info in /doc
 - color system: colors.md
