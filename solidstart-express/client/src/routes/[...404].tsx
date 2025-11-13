@@ -1,6 +1,6 @@
 import { Title } from '@solidjs/meta'
 import { HttpStatusCode } from '@solidjs/start'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { PageTitle } from '~/components/page-title'
 

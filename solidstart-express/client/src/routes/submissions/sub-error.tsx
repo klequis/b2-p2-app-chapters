@@ -6,7 +6,7 @@ import {
 import { useSubmission } from '@solidjs/router'
 import { createEffect, ErrorBoundary, Show } from 'solid-js'
 import { Alert } from '~/components/alert'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { Button } from '~/components/buttons/button'
 import Label from '~/components/label'

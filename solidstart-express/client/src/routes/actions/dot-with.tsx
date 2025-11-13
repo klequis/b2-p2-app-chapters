@@ -1,6 +1,6 @@
 import { log } from '~/utils'
 import { deleteCar } from '~/client-api/query-action'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 import { Button } from '~/components/buttons/button'
 import { createSignal } from 'solid-js'
 

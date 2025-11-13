@@ -2,7 +2,7 @@ import { useSubmission } from '@solidjs/router'
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { createEffect, createSignal, Show, Switch, Match, For } from 'solid-js'
 import StateSnapshot from '~/components/submission-demo/state-snapshot'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { PageTitle } from '~/components/page-title'
 import { Button} from '~/components/buttons/button'

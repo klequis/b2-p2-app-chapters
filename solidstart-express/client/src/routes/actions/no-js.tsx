@@ -1,4 +1,4 @@
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 import { Button} from '~/components/buttons/button'
 import Label from '~/components/label'
 import { addUser } from '~/client-api/query-action'

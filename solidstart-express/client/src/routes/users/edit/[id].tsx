@@ -11,7 +11,7 @@ import type { User } from '~/types'
 import { getUsers, updateUser } from '~/client-api/query-action'
 import { logFn, log } from '~/utils'
 import { Alert } from '~/components/alert'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { Button} from '~/components/buttons/button'
 import Label from '~/components/label'

@@ -1,5 +1,5 @@
 import { For } from 'solid-js'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
 import { A } from '@solidjs/router'

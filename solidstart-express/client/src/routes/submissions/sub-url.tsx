@@ -1,7 +1,7 @@
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { useSubmission } from '@solidjs/router'
 import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { Button} from '~/components/buttons/button'
 import Label from '~/components/label'

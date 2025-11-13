@@ -3,7 +3,7 @@ import { createEffect, Show } from 'solid-js'
 import { createAsync, RouteDefinition, useParams } from '@solidjs/router'
 import type { Car } from '~/types'
 import { getCars } from '~/client-api/query-action'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 // tmp utils
 import { log } from '~/utils'
 

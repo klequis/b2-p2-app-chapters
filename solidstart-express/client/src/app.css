@@ -5,11 +5,47 @@
 @tailwind utilities;
 
 /* Custom component styles */
-@layer base {
+
+/** nice idea but added extra padding to buttons where it wasn't desired */
+/* @layer base { */
   /* Default button styling - applies to all <button> elements without classes */
-  button {
+  /* button {
     @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-500 text-white h-10 px-4 py-2 text-base;
-  }
+  } */
+/* } */
+
+/** Selectors */
+html,
+body {
+  @apply bg-transparent; /* Tailwind's gray-100 */
+}
+
+/* OLD MENU STYLES - COMMENTED OUT */
+/* .link {
+  color: #0d6efd;
+  color: inherit;
+  appearance: button;
+  border: 2px solid #0d6efd;
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  line-height: 1.5em;
+  padding: 0.25em 0.5em;
+  transition-duration: 0.15s 0.15s 0.15s 0.15s;
+  transition-property: color background-color border-color box-shadow;
+  transition-timing-function: ease-in-out ease-in-out ease-in-out ease-in-out;
+  text-decoration: none;
+} */
+
+/* 
+   class name: button-outline-blue
+   border: blue
+   background-color: white
+   has shadow: true
+
+*/
+.button-outline-blue {
+  @apply inline-flex items-center justify-center rounded-md bg-white border-2 border-blue-500 text-blue-500 hover:bg-blue-50 h-10 px-4 py-2 text-base shadow;
 }
 
 @layer components {
@@ -18,81 +54,159 @@
   /* sizes: xs, sm, md, lg */
 
   /* blue */
-  .btn-blue-xs { @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-6 px-2 py-1 text-xs; }
-  .btn-blue-sm { @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-8 px-3 py-1.5 text-sm; }
-  .btn-blue-md { @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-10 px-4 py-2 text-base; }
-  .btn-blue-lg { @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-12 px-6 py-2.5 text-lg; }
+  .btn-blue-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-6 px-2 py-1 text-xs;
+  }
+  .btn-blue-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-blue-md {
+    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-10 px-4 py-2 text-base;
+  }
+  .btn-blue-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-12 px-6 py-2.5 text-lg;
+  }
 
   /* red */
-  .btn-red-xs { @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-6 px-2 py-1 text-xs; }
-  .btn-red-sm { @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-8 px-3 py-1.5 text-sm; }
-  .btn-red-md { @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-10 px-4 py-2 text-base; }
-  .btn-red-lg { @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-12 px-6 py-2.5 text-lg; }
+  .btn-red-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-6 px-2 py-1 text-xs;
+  }
+  .btn-red-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-red-md {
+    @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-10 px-4 py-2 text-base;
+  }
+  .btn-red-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-12 px-6 py-2.5 text-lg;
+  }
 
   /* green */
-  .btn-green-xs { @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-6 px-2 py-1 text-xs; }
-  .btn-green-sm { @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-8 px-3 py-1.5 text-sm; }
-  .btn-green-md { @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-10 px-4 py-2 text-base; }
-  .btn-green-lg { @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-12 px-6 py-2.5 text-lg; }
+  .btn-green-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-6 px-2 py-1 text-xs;
+  }
+  .btn-green-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-green-md {
+    @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-10 px-4 py-2 text-base;
+  }
+  .btn-green-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-12 px-6 py-2.5 text-lg;
+  }
 
   /* yellow */
-  .btn-yellow-xs { @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-6 px-2 py-1 text-xs; }
-  .btn-yellow-sm { @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-8 px-3 py-1.5 text-sm; }
-  .btn-yellow-md { @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-10 px-4 py-2 text-base; }
-  .btn-yellow-lg { @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-12 px-6 py-2.5 text-lg; }
+  .btn-yellow-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-6 px-2 py-1 text-xs;
+  }
+  .btn-yellow-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-yellow-md {
+    @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-10 px-4 py-2 text-base;
+  }
+  .btn-yellow-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-12 px-6 py-2.5 text-lg;
+  }
 
   /* gray */
-  .btn-gray-xs { @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-6 px-2 py-1 text-xs; }
-  .btn-gray-sm { @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-8 px-3 py-1.5 text-sm; }
-  .btn-gray-md { @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-10 px-4 py-2 text-base; }
-  .btn-gray-lg { @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-12 px-6 py-2.5 text-lg; }
+  .btn-gray-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-6 px-2 py-1 text-xs;
+  }
+  .btn-gray-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-gray-md {
+    @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-10 px-4 py-2 text-base;
+  }
+  .btn-gray-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-12 px-6 py-2.5 text-lg;
+  }
 
   /* indigo */
-  .btn-indigo-xs { @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-6 px-2 py-1 text-xs; }
-  .btn-indigo-sm { @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-8 px-3 py-1.5 text-sm; }
-  .btn-indigo-md { @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-10 px-4 py-2 text-base; }
-  .btn-indigo-lg { @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-12 px-6 py-2.5 text-lg; }
+  .btn-indigo-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-6 px-2 py-1 text-xs;
+  }
+  .btn-indigo-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-indigo-md {
+    @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-10 px-4 py-2 text-base;
+  }
+  .btn-indigo-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-12 px-6 py-2.5 text-lg;
+  }
 
   /* cyan */
-  .btn-cyan-xs { @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-6 px-2 py-1 text-xs; }
-  .btn-cyan-sm { @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-8 px-3 py-1.5 text-sm; }
-  .btn-cyan-md { @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-10 px-4 py-2 text-base; }
-  .btn-cyan-lg { @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-12 px-6 py-2.5 text-lg; }
+  .btn-cyan-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-6 px-2 py-1 text-xs;
+  }
+  .btn-cyan-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-cyan-md {
+    @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-10 px-4 py-2 text-base;
+  }
+  .btn-cyan-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-12 px-6 py-2.5 text-lg;
+  }
 
   /* purple */
-  .btn-purple-xs { @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-6 px-2 py-1 text-xs; }
-  .btn-purple-sm { @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-8 px-3 py-1.5 text-sm; }
-  .btn-purple-md { @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-10 px-4 py-2 text-base; }
-  .btn-purple-lg { @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-12 px-6 py-2.5 text-lg; }
+  .btn-purple-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-6 px-2 py-1 text-xs;
+  }
+  .btn-purple-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-purple-md {
+    @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-10 px-4 py-2 text-base;
+  }
+  .btn-purple-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-12 px-6 py-2.5 text-lg;
+  }
 
   /* pink */
-  .btn-pink-xs { @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-6 px-2 py-1 text-xs; }
-  .btn-pink-sm { @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-8 px-3 py-1.5 text-sm; }
-  .btn-pink-md { @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-10 px-4 py-2 text-base; }
-  .btn-pink-lg { @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-12 px-6 py-2.5 text-lg; }
+  .btn-pink-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-6 px-2 py-1 text-xs;
+  }
+  .btn-pink-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-pink-md {
+    @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-10 px-4 py-2 text-base;
+  }
+  .btn-pink-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-12 px-6 py-2.5 text-lg;
+  }
 
   /* emerald */
-  .btn-emerald-xs { @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-6 px-2 py-1 text-xs; }
-  .btn-emerald-sm { @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-8 px-3 py-1.5 text-sm; }
-  .btn-emerald-md { @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-10 px-4 py-2 text-base; }
-  .btn-emerald-lg { @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-12 px-6 py-2.5 text-lg; }
+  .btn-emerald-xs {
+    @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-6 px-2 py-1 text-xs;
+  }
+  .btn-emerald-sm {
+    @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-8 px-3 py-1.5 text-sm;
+  }
+  .btn-emerald-md {
+    @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-10 px-4 py-2 text-base;
+  }
+  .btn-emerald-lg {
+    @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-12 px-6 py-2.5 text-lg;
+  }
 
+  /* component */
+  .component {
+    @apply rounded shadow-lg p-3 mb-3 bg-white;
+  }
+  .component-inner {
+    @apply max-w-5xl mx-auto;
+  }
+
+  .component-header {
+    @apply flex justify-between items-center mb-2;
+  }
 
   .form-input {
     @apply mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400;
-  }
-
-  .component {
-    @apply m-2 border border-blue-500 shadow-lg;
-    /* box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1); */
-  }
-
-  .component-titlebar {
-    @apply w-full text-white py-1 px-1 bg-blue-500 flex items-center justify-between cursor-pointer;
-  }
-
-  .component-inner {
-    @apply p-2;
   }
 
   .filename {
@@ -121,8 +235,33 @@
     @apply text-gray-600 text-center mb-8;
   }
 
-  /* Navigation Styling */
-  .nav-container {
+  /* Navigation Styling - NEW */
+  /* Menu button - collapsed state */
+  .nav-menu-button {
+    @apply inline-flex items-center px-2 py-0.5 border-2 border-blue-500 bg-white text-blue-500 rounded-md cursor-pointer transition-all duration-200 whitespace-nowrap text-sm;
+  }
+
+  .nav-menu-button:hover {
+    @apply bg-blue-500 bg-opacity-90 text-white shadow-md;
+  }
+
+  /* Menu button - expanded/active state */
+  .nav-menu-button.active {
+    @apply bg-blue-500 text-white;
+  }
+
+  /* Dropdown menu container */
+  .nav-dropdown {
+    @apply absolute bg-white border border-gray-300 shadow-lg mt-1 py-1 rounded-md min-w-[200px] z-50;
+  }
+
+  /* Dropdown menu links */
+  .nav-dropdown a {
+    @apply block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 text-sm;
+  }
+
+  /* OLD NAVIGATION STYLES - COMMENTED OUT */
+  /* .nav-container {
     @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4 items-start;
   }
 
@@ -172,7 +311,7 @@
 
   .nav-group a {
     @apply block py-1 px-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded text-sm;
-  }
+  } */
 
   /* table styling */
   /* table {
@@ -184,15 +323,11 @@
   td {
     @apply border border-gray-300 px-2 py-2;
   } */
-  
+
   td .btn-cell {
     @apply flex flex-nowrap justify-start w-20 flex items-center gap-2;
-    
   }
 }
-
-
-
 
 .main-nav {
   @apply flex items-center justify-between flex-wrap bg-gray-800 p-4;
@@ -304,10 +439,24 @@ h1 {
   outline: 0;
 }
 
-code, pre {
+code,
+pre {
   font-family: 'Ubuntu', monospace;
 }
 
 html {
   font-family: 'Ubuntu', sans-serif;
+}
+
+.app {
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
+  padding: 15px;
+  margin: 5px;
+  background-color: white;
+}
+
+.root-layout {
+  background-color: #ebebeb;
+  color: rgb(83, 83, 83);
 }

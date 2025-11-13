@@ -9,7 +9,7 @@ import type { User } from '~/types'
 import { getUsers, deleteUser } from '~/client-api/query-action'
 import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 import { PageTitle } from '~/components/page-title'
 import { ResetData } from '~/components/reset-data'
 // tmp utils

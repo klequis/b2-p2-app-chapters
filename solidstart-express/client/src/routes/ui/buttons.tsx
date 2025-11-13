@@ -1,4 +1,4 @@
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 import { Button } from '~/components/buttons/button'
 import { ButtonLink } from '~/components/buttons/button-link'
 import { ButtonIcon } from '~/components/buttons/button-icon'

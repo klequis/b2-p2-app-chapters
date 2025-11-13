@@ -4,7 +4,7 @@ import { actionTryThrowCatchRethrow } from '~/client-api/handle-error'
 
 // import { logSubmission } from '~/utils/log-submission'
 import { Alert } from '~/components/alert'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { Button} from '~/components/buttons/button'
 import Label from '~/components/label'

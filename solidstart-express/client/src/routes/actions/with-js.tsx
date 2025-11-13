@@ -1,5 +1,5 @@
 import { addUserNoRedirect } from '~/client-api/query-action'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 import { PageTitle } from '~/components/page-title'
 // ?? import { clientOnly } from '@solidjs/start'
 import { Button } from '~/components/buttons/button'

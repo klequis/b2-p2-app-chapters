@@ -1,5 +1,5 @@
 import { Alert } from '~/components/alert'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 export default function Alerts() {
   return (

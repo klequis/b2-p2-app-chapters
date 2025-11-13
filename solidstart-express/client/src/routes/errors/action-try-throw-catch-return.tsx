@@ -2,7 +2,7 @@ import { throwActonTryCatchReturn } from '~/client-api/handle-error'
 import { Alert } from '~/components/alert'
 import { useSubmission } from '@solidjs/router'
 import { createEffect } from 'solid-js'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { Button } from '~/components/buttons/button'
 import Label from '~/components/label'

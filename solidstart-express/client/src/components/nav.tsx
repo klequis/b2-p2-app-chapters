@@ -1,6 +1,6 @@
 import { A } from '@solidjs/router'
-import { Component } from './component'
-import { createSignal, onCleanup } from 'solid-js'
+import { Component } from './component/component'
+import { createSignal, onCleanup, For } from 'solid-js'
 
 const navigationData = [
   {
@@ -76,28 +76,28 @@ function NavGroup(props: NavGroupProps) {
   return (
     <div class="inline-block relative">
       <button
-        class="inline-flex items-center hover:text-blue-600 focus:outline-none"
+        class={`nav-menu-button ${!props.isCollapsed ? 'active' : ''}`}
         onClick={props.onToggle}
       >
         <span>{props.displayName}</span>
-        <span class="ml-1">{props.isCollapsed ? '▼' : '▾'}</span>
+        <span class="ml-2 text-xs">{props.isCollapsed ? '▼' : '▲'}</span>
       </button>
       <div 
         ref={dropdownRef}
-        class={`absolute bg-white border shadow-lg mt-1 py-1 origin-top
-          transition-all duration-200 ease-in-out
+        class={`nav-dropdown origin-top transition-all duration-200 ease-in-out
           ${props.isCollapsed 
             ? 'opacity-0 scale-95 pointer-events-none' 
             : 'opacity-100 scale-100 pointer-events-auto'}`}
       >
-        {props.links.map(link => (
-          <A 
-            href={link.href}
-            class="block px-4 py-1 hover:bg-gray-100"
-          >
-            {link.text}
-          </A>
-        ))}
+        <For each={props.links}>
+          {(link) => (
+            <A 
+              href={link.href}
+            >
+              {link.text}
+            </A>
+          )}
+        </For>
       </div>
     </div>
   );
@@ -132,7 +132,7 @@ export function Nav() {
   return (
     <Component filename="components/nav.tsx" initialState="open">
       <nav class="py-2" ref={navRef}>
-        <div class="flex items-center space-x-2">
+        <div class="flex items-center flex-wrap gap-2">
           {navigationData.map((group, index) => (
             <>
               <NavGroup

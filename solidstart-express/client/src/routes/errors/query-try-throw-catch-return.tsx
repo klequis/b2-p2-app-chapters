@@ -14,7 +14,7 @@ import { log, logFn } from '~/utils'
 import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
 import { User } from '~/types'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { PageTitle } from '~/components/page-title'
 

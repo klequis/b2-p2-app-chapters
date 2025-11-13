@@ -9,7 +9,7 @@ import { getCars } from '~/client-api/query-action'
 import { DisplayCar } from '../../components/display-car'
 import { Alert } from '~/components/alert'
 import { PageTitle } from '~/components/page-title'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 import { ResetData } from '~/components/reset-data'
 // tmp utils
 import { log, logFn } from '~/utils'

@@ -1,7 +1,7 @@
 import { For } from 'solid-js'
 import { addUserNoRedirect } from '~/client-api/query-action'
 import { useSubmissions } from '@solidjs/router'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { PageTitle } from '~/components/page-title'
 

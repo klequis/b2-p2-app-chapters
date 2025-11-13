@@ -6,7 +6,7 @@ import { createEffect } from 'solid-js'
 import { logSubmission } from '~/utils/log-submission'
 import { logSubmissionProxy } from '~/utils/log-submission-proxy'
 import { logSubmissionInput } from '~/utils/log-submission-input'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 import { PageTitle } from '~/components/page-title'
 import { Button} from '~/components/buttons/button'

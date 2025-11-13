@@ -4,7 +4,7 @@ import { createAsync, RouteDefinition, useParams } from '@solidjs/router'
 import type { User } from '~/types'
 import { getUsers } from '~/client-api/query-action'
 import { log } from '~/utils'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 
 export const route = {

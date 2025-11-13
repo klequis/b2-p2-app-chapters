@@ -1,5 +1,5 @@
 import { ParentProps, Show, createSignal } from 'solid-js'
-import { ComponentTitlebar } from '~/components/component-titlebar'
+import { ComponentTitlebar } from '~/components/component/component-titlebar'
 
 /**
  * @filename The filename to display in the title bar
@@ -25,9 +25,7 @@ export function Component(
   }
 
   return (
-    <DivOuter
-      isRouteRoot={props.isRouteRoot ?? false}
-    >
+    <DivOuter isRouteRoot={props.isRouteRoot ?? false}>
       {/* if is collapsed */}
       <Show when={isCollapsed()}>
         <ComponentTitlebar
@@ -49,14 +47,12 @@ export function Component(
   )
 }
 
-function DivOuter(props: {
-  isRouteRoot: boolean
-  children: any
-}) {
+function DivOuter(props: { isRouteRoot: boolean; children: any }) {
   return (
-    <div class={"shadow-lg m-2 border"}>
+    // <div class="component-outer">
+    <div class="component-outer">
       {props.isRouteRoot ? (
-        <div class={"max-w-5xl mx-auto"}>{props.children}</div>
+        <div class="component-inner">{props.children}</div>
       ) : (
         props.children
       )}

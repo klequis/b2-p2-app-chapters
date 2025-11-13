@@ -1,5 +1,5 @@
 import { For } from 'solid-js'
-import { Component } from '~/components/component'
+import { Component } from '~/components/component/component'
 
 type Color = {
   name: string
