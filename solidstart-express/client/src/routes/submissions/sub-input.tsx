@@ -5,7 +5,7 @@ import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { log } from '~/utils'
 import { Component } from '~/components/component'
 
-import { Button} from '~/components/button'
+import { Button} from '~/components/buttons/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 

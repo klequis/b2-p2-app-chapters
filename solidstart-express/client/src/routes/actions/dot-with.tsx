@@ -1,7 +1,7 @@
 import { log } from '~/utils'
 import { deleteCar } from '~/client-api/query-action'
 import { Component } from '~/components/component'
-import { Button } from '~/components/button'
+import { Button } from '~/components/buttons/button'
 import { createSignal } from 'solid-js'
 
 //! just say we already have one and go to delete-user.tsx

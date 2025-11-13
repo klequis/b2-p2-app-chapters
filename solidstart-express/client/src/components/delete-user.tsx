@@ -1,7 +1,7 @@
 import { deleteUser } from '~/client-api/query-action'
 import { log } from '~/utils'
 import { createEffect, Match, Switch } from 'solid-js'
-import { Button} from '~/components/button'
+import { Button} from '~/components/buttons/button'
 // import { useSubmission } from '@solidjs/router'
 // import { Alert } from './alert'
 

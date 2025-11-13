@@ -9,7 +9,7 @@ import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component'
 
 import { PageTitle } from '~/components/page-title'
-import { Button} from '~/components/button'
+import { Button} from '~/components/buttons/button'
 import Label from '~/components/label'
 
 /*

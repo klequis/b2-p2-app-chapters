@@ -405,7 +405,7 @@ export const deleteUser = action(
   async (id: number): Promise<ActionResponse> => {
     'use server'
     // logFn(modName, 'deleteUser')
-    // await wait(3000)f
+    await wait(3000)
     const validate = DeleteUserSchema.safeParse({ id })
     // log('blue', 'deleteUser|validate:', validate)
     if (!validate.success) {

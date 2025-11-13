@@ -15,7 +15,7 @@ import { ResetData } from '~/components/reset-data'
 // tmp utils
 import { logSubmission } from '~/utils/log-submission'
 import { log, logFn } from '~/utils'
-import { ButtonLink } from '~/components/me.button-link'
+import { ButtonLink } from '~/components/buttons/button-link'
 
 export const route = {
   preload() {

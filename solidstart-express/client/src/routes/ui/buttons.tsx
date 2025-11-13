@@ -1,10 +1,10 @@
 import { Component } from '~/components/component'
-import { Button } from '~/components/button'
-import { ButtonLink } from '~/components/button-link'
-import { ButtonIcon } from '~/components/button-icon'
+import { Button } from '~/components/buttons/button'
+import { ButtonLink } from '~/components/buttons/button-link'
+import { ButtonIcon } from '~/components/buttons/button-icon'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
-import { getAllButtonColors } from '~/components/buttons'
+import { getAllButtonColors } from '~/components/buttons/buttons'
 
 
 
