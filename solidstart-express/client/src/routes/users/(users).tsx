@@ -74,6 +74,7 @@ export default function Users() {
 
         {/* //TODO: add user functionality */}
         <ButtonLink href="/users/add" text="Add User" color="green" />
+        <button class="btn">Red</button>
         <ResetData dataset="users" />
       </div>
 
