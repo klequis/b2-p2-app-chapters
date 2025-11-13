@@ -9,7 +9,7 @@ import './app.css'
 export default function App() {
   return (
     <MetaProvider>
-      <div class="app">
+      <main class="app">
 
         <Title>simple-intro</Title>
         <Link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,7 +25,7 @@ export default function App() {
         <Router root={RootLayout}>
           <FileRoutes />
         </Router>
-      </div>
+      </main>
     </MetaProvider>
   )
 }

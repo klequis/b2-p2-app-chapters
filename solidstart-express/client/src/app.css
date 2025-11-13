@@ -8,8 +8,8 @@
 
 /** nice idea but added extra padding to buttons where it wasn't desired */
 /* @layer base { */
-  /* Default button styling - applies to all <button> elements without classes */
-  /* button {
+/* Default button styling - applies to all <button> elements without classes */
+/* button {
     @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-500 text-white h-10 px-4 py-2 text-base;
   } */
 /* } */
@@ -191,18 +191,6 @@ body {
   }
   .btn-emerald-lg {
     @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-12 px-6 py-2.5 text-lg;
-  }
-
-  /* component */
-  .component {
-    @apply rounded shadow-lg p-3 mb-3 bg-white;
-  }
-  .component-inner {
-    @apply max-w-5xl mx-auto;
-  }
-
-  .component-header {
-    @apply flex justify-between items-center mb-2;
   }
 
   .form-input {
@@ -448,12 +436,30 @@ html {
   font-family: 'Ubuntu', sans-serif;
 }
 
-.app {
+main {
   border-radius: 5px;
   box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
   padding: 15px;
   margin: 5px;
   background-color: white;
+}
+
+/** component */
+/* .component {
+  @apply rounded shadow-lg p-3 mb-3 bg-white;
+} */
+
+.component-inner {
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: white;
+}
+
+
+.component-header {
+  @apply flex justify-between items-center mb-2;
 }
 
 .root-layout {
