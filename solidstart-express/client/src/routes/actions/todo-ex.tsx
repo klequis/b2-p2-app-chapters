@@ -1,71 +1,69 @@
-import { addUserNoRedirect } from "~/client-api/query-action";
+import { addUserNoRedirect } from '~/client-api/query-action'
 import { Show, For, Suspense, createResource } from 'solid-js'
 import { A, createAsync, useLocation, useSubmission } from '@solidjs/router'
 import { Component } from '~/components/component'
 
 import { PageTitle } from '~/components/page-title'
-import { Button} from '~/components/me.button'
+import { Button } from '~/components/button'
 import Label from '../../components/label'
 
 export default function TodoEx() {
-  let nameInputRef!: HTMLInputElement;
-  let ageInputRef!: HTMLInputElement;
-  let formRef!: HTMLFormElement;
+  let nameInputRef!: HTMLInputElement
+  let ageInputRef!: HTMLInputElement
+  let formRef!: HTMLFormElement
 
   return (
     <Component filename="actions/todo-ex.tsx">
       <section class="user-form">
-      <header class="header">
-        <PageTitle text="Add User" />
-        
-        <form
-          ref={formRef}
-          action={addUserNoRedirect}
-          method="post"
-          onSubmit={(e) => {
-            // Prevent submission if name is empty
-            if (!nameInputRef.value.trim()) {
-              e.preventDefault();
-              return;
-            }
-            
-            // Clear form after a short delay to show the submission
-            setTimeout(() => {
-              nameInputRef.value = "";
-              ageInputRef.value = "";
-            }, 100);
-          }}
-        >
-          <div class="mb-4">
-            <Label for="name" text="Name" />
-            <input
-              name="name"
-              id="name"
-              type="text"
-              class="form-input"
-              placeholder="Enter user name"
-              ref={nameInputRef}
-              autofocus
-            />
-          </div>
+        <header class="header">
+          <PageTitle text="Add User" />
 
-          <div class="mb-4">
-            <Label for="age" text="Age" />
-            <input
-              name="age"
-              id="age"
-              type="number"
-              class="form-input"
-              placeholder="Enter user age"
-              ref={ageInputRef}
-            />
-          </div>
-          <Button type="submit" >
-            Add Todo
-          </Button>
-        </form>
-      </header>
-    </section>
+          <form
+            ref={formRef}
+            action={addUserNoRedirect}
+            method="post"
+            onSubmit={(e) => {
+              // Prevent submission if name is empty
+              if (!nameInputRef.value.trim()) {
+                e.preventDefault()
+                return
+              }
+
+              // Clear form after a short delay to show the submission
+              setTimeout(() => {
+                nameInputRef.value = ''
+                ageInputRef.value = ''
+              }, 100)
+            }}
+          >
+            <div class="mb-4">
+              <Label for="name" text="Name" />
+              <input
+                name="name"
+                id="name"
+                type="text"
+                class="form-input"
+                placeholder="Enter user name"
+                ref={nameInputRef}
+                autofocus
+              />
+            </div>
+
+            <div class="mb-4">
+              <Label for="age" text="Age" />
+              <input
+                name="age"
+                id="age"
+                type="number"
+                class="form-input"
+                placeholder="Enter user age"
+                ref={ageInputRef}
+              />
+            </div>
+            <Button type="submit" text="Add Todo" />
+          </form>
+        </header>
+      </section>
     </Component>
-  );
+  )
 }

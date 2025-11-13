@@ -13,7 +13,7 @@ import { logFn, log } from '~/utils'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component'
 
-import { Button} from '~/components/me.button'
+import { Button} from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 

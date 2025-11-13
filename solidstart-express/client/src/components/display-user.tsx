@@ -17,12 +17,13 @@ export function DisplayUser(props: { user: User }) {
       </td>
       <td class="py-1 px-2">{props.user.age}</td>
       <td class="py-1 px-2">
+        {/* Constrain actions column width and keep buttons compact */}
         <div class="btn-cell">
-          <ButtonIcon color="blue" title="Edit user" size="xs">
+          <ButtonIcon color="blue" text="Edit user" size="xs">
             <EditIcon />
           </ButtonIcon>
           <form action={deleteUser.with(props.user.id)} method="post">
-            <ButtonIcon type="submit" color="red" title="Delete user" size="xs">
+            <ButtonIcon type="submit" color="red" size="xs">
               <DeleteIcon />
             </ButtonIcon>
           </form>

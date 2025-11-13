@@ -1,10 +1,10 @@
 import { throwActonTryCatchReturn } from '~/client-api/handle-error'
-import { Alert } from "~/components/alert";
+import { Alert } from '~/components/alert'
 import { useSubmission } from '@solidjs/router'
 import { createEffect } from 'solid-js'
 import { Component } from '~/components/component'
 
-import { Button} from '~/components/me.button'
+import { Button } from '~/components/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -20,26 +20,28 @@ export default function ActionTryThrowCatchReturn() {
           <div class="card shadow-sm border-info">
             <div class="card-body">
               <FormTitle text="Try-Catch-Return Test" />
-              <form action={throwActonTryCatchReturn} method={'post'} class="needs-validation" novalidate>
+              <form
+                action={throwActonTryCatchReturn}
+                method={'post'}
+                class="needs-validation"
+                novalidate
+              >
                 {/* Name Field */}
                 <div class="mb-4">
                   <Label for="name" text="Name" />
-                  <input 
-                    class="form-control" 
-                    type="text" 
-                    name="name" 
-                    id="name" 
+                  <input
+                    class="form-control"
+                    type="text"
+                    name="name"
+                    id="name"
                     placeholder="Enter name (test try-catch-return)"
-                    required 
+                    required
                   />
                 </div>
 
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
-                  <Button type="submit" >
-                    <span class="icon icon-arrow-return-left icon-me-2"></span>
-                    Test Try-Catch-Return
-                  </Button>
+                  <Button type="submit" text="Test Try-Catch-Return" />
                 </div>
               </form>
             </div>

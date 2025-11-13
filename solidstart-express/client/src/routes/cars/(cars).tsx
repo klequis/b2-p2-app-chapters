@@ -1,9 +1,5 @@
 // solid
-import {
-  createAsyncStore,
-  useNavigate,
-  RouteDefinition,
-} from '@solidjs/router'
+import { createAsyncStore, useNavigate, RouteDefinition } from '@solidjs/router'
 import { For, Match, Switch, Suspense } from 'solid-js'
 // types
 import type { Car } from '~/types'
@@ -33,14 +29,16 @@ export default function Cars() {
   // log('blue', '1. cars.data.length:', cars()?.data?.length)
 
   return (
-    <Component 
-      filename="cars/(cars).tsx" 
+    <Component
+      filename="cars/(cars).tsx"
       isRouteRoot={true}
-      collapsible={true} 
+      collapsible={true}
       initialState="open"
     >
-      <PageTitle text="Cars" />
-      <ResetData dataset="cars" />
+      <div class="flex justify-between items-center mb-4 gap-2">
+        <PageTitle text="Cars" />
+        <ResetData dataset="cars" />
+      </div>
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch
           fallback={
@@ -73,7 +71,9 @@ export default function Cars() {
                   </tr>
                 </thead>
                 <tbody>
-                  <For each={cars().data}>{(c: Car) => <DisplayCar car={c} />}</For>
+                  <For each={cars().data}>
+                    {(c: Car) => <DisplayCar car={c} />}
+                  </For>
                 </tbody>
               </table>
             </div>
@@ -83,4 +83,3 @@ export default function Cars() {
     </Component>
   )
 }
-

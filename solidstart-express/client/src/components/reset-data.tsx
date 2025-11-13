@@ -1,13 +1,11 @@
 import { resetData } from '~/client-api/query-action';
 import type {DataCollections} from '~/types';
+import { Button } from './button';
 
 export function ResetData(props: { dataset: DataCollections }) {
   return (
     <form action={resetData.with(props.dataset)} method="post">
-      <button type="submit" class="btn btn-sm btn-outline-secondary mb-3">
-        <span class="icon icon-arrows-rotate icon-me-2"></span>
-        Reset {props.dataset.charAt(0).toUpperCase() + props.dataset.slice(1)}
-      </button>
+      <Button type="submit" color="red" size="xs" text={`Reset ${props.dataset.charAt(0).toUpperCase() + props.dataset.slice(1)}`} />
     </form>
   )
 }

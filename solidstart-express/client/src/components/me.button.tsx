@@ -9,14 +9,6 @@ interface ButtonProps extends ParentProps {
   onClick?: () => void
 }
 
-// const sizeMap: Record<ButtonSize, string> = {
-//   xs: 'w-2 h-2',
-//   sm: 'w-3 h-3',
-//   md: 'w-4 h-4',
-//   lg: 'w-5 h-5',
-// }
-
-//! remove width class
 const sizeMap: Record<ButtonSize, string> = {
   xs: 'h-2 text-xs',
   sm: 'h-3 text-sm',

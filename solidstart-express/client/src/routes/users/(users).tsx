@@ -15,6 +15,7 @@ import { ResetData } from '~/components/reset-data'
 // tmp utils
 import { logSubmission } from '~/utils/log-submission'
 import { log, logFn } from '~/utils'
+import { ButtonLink } from '~/components/me.button-link'
 
 export const route = {
   preload() {
@@ -60,7 +61,6 @@ export default function Users() {
     //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as User[], error: null },
   })
-  const navigate = useNavigate()
   const sub = useSubmission(deleteUser)
 
   createEffect(() => {
@@ -73,6 +73,7 @@ export default function Users() {
         <PageTitle text="Users" />
 
         {/* //TODO: add user functionality */}
+        <ButtonLink href="/users/add" text="Add User" color="green" />
         <ResetData dataset="users" />
       </div>
 
@@ -124,19 +125,9 @@ export default function Users() {
               <h3 class="text-gray-600 text-lg font-medium mb-2">
                 No users found
               </h3>
-              <p class="text-gray-500 mb-4">
-                Get started by adding your first user
-              </p>
-              {/* //TODO: add first user button? */}
             </Match>
 
             <Match when={users().data.length > 0}>
-              <div class="mb-3">
-                <span class="text-sm text-gray-500">
-                  Showing {users().data.length} user
-                  {users().data.length !== 1 ? 's' : ''}
-                </span>
-              </div>
               <div class="overflow-x-auto">
                 <table class="w-full table-auto">
                   <TableHead />

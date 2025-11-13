@@ -2,8 +2,8 @@ import { addUserNoRedirect } from '~/client-api/query-action'
 import { Component } from '~/components/component'
 import { PageTitle } from '~/components/page-title'
 // ?? import { clientOnly } from '@solidjs/start'
-import { Button } from '../../components/me.button'
-import Label from '../../components/label'
+import { Button } from '~/components/button'
+import Label from '../../csomponents/label'
 
 export default function WithJs() {
   let formRef!: HTMLFormElement
@@ -32,9 +32,7 @@ export default function WithJs() {
           <Label for="age" text="Age" />
           <input type="number" id="age" name="age" class="form-input" />
         </div>
-        <Button type="submit" >
-          Submit Form
-        </Button>
+        <Button type="submit" text="Submit Form" />
       </form>
     </Component>
   )

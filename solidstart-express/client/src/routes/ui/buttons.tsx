@@ -4,20 +4,10 @@ import { ButtonLink } from '~/components/button-link'
 import { ButtonIcon } from '~/components/button-icon'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
-import type { ButtonColor } from '~/components/button-colors'
+import { getAllButtonColors } from '~/components/buttons'
 
-const colors: ButtonColor[] = [
-  'blue',
-  'red',
-  'green',
-  'yellow',
-  'gray',
-  'indigo',
-  'cyan',
-  'purple',
-  'pink',
-  'emerald'
-]
+
+
 
 export default function Buttons() {
   return (
@@ -26,11 +16,9 @@ export default function Buttons() {
         {/* Regular Buttons */}
         <section>
           <h2 class="text-xl font-semibold mb-4">Regular Buttons</h2>
-          <div class="flex flex-wrap gap-4">
-            {colors.map(color => (
-              <Button color={color}>
-                {color} button
-              </Button>
+            <div class="flex flex-wrap gap-4">
+            {getAllButtonColors().map((color) => (
+              <Button type="button" color={color} text={`${color} button`} />
             ))}
           </div>
         </section>
@@ -39,7 +27,7 @@ export default function Buttons() {
         <section>
           <h2 class="text-xl font-semibold mb-4">Link Buttons</h2>
           <div class="flex flex-wrap gap-4">
-            {colors.map(color => (
+            {getAllButtonColors().map(color => (
               <ButtonLink
                 color={color}
                 href="#"
@@ -52,11 +40,12 @@ export default function Buttons() {
         {/* Icon Buttons */}
         <section>
           <h2 class="text-xl font-semibold mb-4">Icon Buttons</h2>
-          <div class="flex flex-wrap gap-4 mb-4">
-            {colors.map(color => (
+            <div class="flex flex-wrap gap-4 mb-4">
+            {getAllButtonColors().map(color => (
               <ButtonIcon
+                type="button"
                 color={color}
-                title={`${color} delete icon button`}
+                text={`${color} delete icon button`}
               >
                 <DeleteIcon />
               </ButtonIcon>
@@ -65,10 +54,11 @@ export default function Buttons() {
 
           {/* Edit icon row */}
           <div class="flex flex-wrap gap-4">
-            {colors.map(color => (
+            {getAllButtonColors().map(color => (
               <ButtonIcon
+                type="button"
                 color={color}
-                title={`${color} edit icon button`}
+                text={`${color} edit icon button`}
               >
                 <EditIcon />
               </ButtonIcon>
@@ -80,10 +70,10 @@ export default function Buttons() {
         <section>
           <h2 class="text-xl font-semibold mb-4">Button Sizes</h2>
           <div class="flex flex-wrap items-end gap-4">
-            <Button size="xs">Extra Small</Button>
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
+            <Button type="button" size="xs" text="Extra Small" />
+            <Button type="button" size="sm" text="Small" />
+            <Button type="button" size="md" text="Medium" />
+            <Button type="button" size="lg" text="Large" />
           </div>
         </section>
 
@@ -91,10 +81,10 @@ export default function Buttons() {
         <section>
           <h2 class="text-xl font-semibold mb-4">Icon Button Sizes</h2>
           <div class="flex flex-wrap items-center gap-4">
-            <ButtonIcon size="xs" color="gray" title="Edit xs"><EditIcon /></ButtonIcon>
-            <ButtonIcon size="sm" color="gray" title="Edit sm"><EditIcon /></ButtonIcon>
-            <ButtonIcon size="md" color="gray" title="Edit md"><EditIcon /></ButtonIcon>
-            <ButtonIcon size="lg" color="gray" title="Edit lg"><EditIcon /></ButtonIcon>
+            <ButtonIcon type="button" size="xs" color="gray" text="Edit xs"><EditIcon /></ButtonIcon>
+            <ButtonIcon type="button" size="sm" color="gray" text="Edit sm"><EditIcon /></ButtonIcon>
+            <ButtonIcon type="button" size="md" color="gray" text="Edit md"><EditIcon /></ButtonIcon>
+            <ButtonIcon type="button" size="lg" color="gray" text="Edit lg"><EditIcon /></ButtonIcon>
           </div>
         </section>
       </div>
