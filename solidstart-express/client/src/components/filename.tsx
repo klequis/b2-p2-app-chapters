@@ -10,7 +10,8 @@ function Segment(props: { segment: string; lastSegment: boolean }) {
     >
       {props.segment}
       <Show when={!props.lastSegment}>
-        <OpenChevron direction="right" />
+        {/* <OpenChevron direction="right" /> */}
+        <span>&nbsp;&gt;&nbsp;</span>
       </Show>
     </div>
   )
