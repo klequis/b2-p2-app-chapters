@@ -27,40 +27,40 @@ import { navData } from './nav-data'
       - has light blue background and dark blue text
 */
 
-function NavGroup(props: NavGroupProps) {
+function GroupTitle(props: { title: string }) {
+  return (
+    <div class="bg-blue-100 border border-blue-900 p-2 m-2">{props.title}</div>
+  )
+}
+
+function GroupItem(props: { text: string; href: string }) {
+  return (
+    <A href={props.href} class="border border-blue-600 p-1 m-1">
+      {props.text}
+    </A>
+  )
+}
+
+type NavGroup = {
+  groupName: string
+  links: Array<{ text: string; href: string }>
+}
+
+function NavGroup(props: { group: NavGroup }) {
   const [isOpen, setIsOpen] = createSignal(true)
   const toggleIsOpen = () => {
     setIsOpen((prev) => !prev)
   }
   return (
     <>
-      
       <Show when={isOpen()}>
-        <div
-          class="bg-blue-100 border border-blue-900 p-2 m-2"
-          onClick={toggleIsOpen}
-        >
-          {props.group.groupName} - open
-        </div>
-        <div class="flex flex-col p-2 m-2 bg-blue-100 border border-blue-900">
-          <For each={props.group.links}>
-            {(link) => (
-              <A href={link.href} class="border border-blue-600 p-1 m-1">
-                {link.text}
-              </A>
-            )}
-          </For>
-        </div>
+        <GroupTitle title={props.group.groupName} />
+        <For each={props.group.links}>
+          {(link) => <GroupItem text={link.text} href={link.href} />}
+        </For>
       </Show>
       <Show when={!isOpen()}>
-        <div class="bg-red-200 border border-red-900">
-          <div
-            class="bg-blue-100 border border-blue-900 p-2 m-2"
-            onClick={toggleIsOpen}
-          >
-            {props.group.groupName} - closed
-          </div>
-        </div>
+        <GroupTitle title={props.group.groupName} />
       </Show>
     </>
   )
