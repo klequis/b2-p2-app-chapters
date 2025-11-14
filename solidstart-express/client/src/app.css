@@ -1,196 +1,72 @@
+@import './app.buttons.css';
+
 @tailwind base;
 
 @tailwind components;
 
 @tailwind utilities;
 
-/* Custom component styles */
-
-/** nice idea but added extra padding to buttons where it wasn't desired */
-/* @layer base { */
-/* Default button styling - applies to all <button> elements without classes */
-/* button {
-    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-500 text-white h-10 px-4 py-2 text-base;
-  } */
-/* } */
-
-/** Selectors */
-html,
-body {
-  @apply bg-transparent; /* Tailwind's gray-100 */
-}
-
-/* OLD MENU STYLES - COMMENTED OUT */
-/* .link {
-  color: #0d6efd;
-  color: inherit;
-  appearance: button;
-  border: 2px solid #0d6efd;
-  background-color: rgba(0, 0, 0, 0);
-  border-radius: 0.25rem;
-  cursor: pointer;
-  line-height: 1.5em;
-  padding: 0.25em 0.5em;
-  transition-duration: 0.15s 0.15s 0.15s 0.15s;
-  transition-property: color background-color border-color box-shadow;
-  transition-timing-function: ease-in-out ease-in-out ease-in-out ease-in-out;
-  text-decoration: none;
-} */
-
-/* 
-   class name: button-outline-blue
-   border: blue
-   background-color: white
-   has shadow: true
-
-*/
-.button-outline-blue {
-  @apply inline-flex items-center justify-center rounded-md bg-white border-2 border-blue-500 text-blue-500 hover:bg-blue-50 h-10 px-4 py-2 text-base shadow;
+@layer base {
+  html,
+  body {
+    @apply bg-white;
+  }
+  body {
+    line-height: normal;
+    font-family: 'Ubuntu', sans-serif;
+  }
+  h1 {
+    @apply text-xl font-semibold;
+  }
+  main {
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
+    padding: 15px;
+    margin: 5px;
+    background-color: white;
+  }
+  nav {
+    @apply flex items-start bg-gray-100 gap-1 p-1 w-fit;
+  }
+  code,
+  pre {
+    font-family: 'Ubuntu', monospace;
+  }
 }
 
 @layer components {
-  /* Generated shorthand button classes: .btn-{color}-{size} */
-
-  /* sizes: xs, sm, md, lg */
-
-  /* blue */
-  .btn-blue-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-6 px-2 py-1 text-xs;
-  }
-  .btn-blue-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-blue-md {
-    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-10 px-4 py-2 text-base;
-  }
-  .btn-blue-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-blue-400 hover:bg-blue-600 text-white h-12 px-6 py-2.5 text-lg;
+  td .btn-cell {
+    @apply flex flex-nowrap justify-start w-20 flex items-center gap-2;
   }
 
-  /* red */
-  .btn-red-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-6 px-2 py-1 text-xs;
-  }
-  .btn-red-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-red-md {
-    @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-10 px-4 py-2 text-base;
-  }
-  .btn-red-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-red-500 hover:bg-red-600 text-white h-12 px-6 py-2.5 text-lg;
+  /* .main-nav {
+    @apply flex items-center justify-between flex-wrap bg-gray-800 p-4;
+  } */
+
+  /* .main-logo {
+    @apply block flex items-center flex-shrink-0 text-white;
+  } */
+
+  /* .menu-item {
+    @apply no-underline block p-4 text-gray-600;
+  } */
+
+  /* px-2 py-2 */
+  .component-inner {
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: white;
   }
 
-  /* green */
-  .btn-green-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-6 px-2 py-1 text-xs;
-  }
-  .btn-green-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-green-md {
-    @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-10 px-4 py-2 text-base;
-  }
-  .btn-green-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-green-400 hover:bg-green-600 text-white h-12 px-6 py-2.5 text-lg;
-  }
+  /* .component-header {
+    @apply flex justify-between items-center mb-2;
+  } */
 
-  /* yellow */
-  .btn-yellow-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-6 px-2 py-1 text-xs;
-  }
-  .btn-yellow-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-yellow-md {
-    @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-10 px-4 py-2 text-base;
-  }
-  .btn-yellow-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-12 px-6 py-2.5 text-lg;
-  }
-
-  /* gray */
-  .btn-gray-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-6 px-2 py-1 text-xs;
-  }
-  .btn-gray-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-gray-md {
-    @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-10 px-4 py-2 text-base;
-  }
-  .btn-gray-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-12 px-6 py-2.5 text-lg;
-  }
-
-  /* indigo */
-  .btn-indigo-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-6 px-2 py-1 text-xs;
-  }
-  .btn-indigo-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-indigo-md {
-    @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-10 px-4 py-2 text-base;
-  }
-  .btn-indigo-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-indigo-400 hover:bg-indigo-600 text-white h-12 px-6 py-2.5 text-lg;
-  }
-
-  /* cyan */
-  .btn-cyan-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-6 px-2 py-1 text-xs;
-  }
-  .btn-cyan-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-cyan-md {
-    @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-10 px-4 py-2 text-base;
-  }
-  .btn-cyan-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-12 px-6 py-2.5 text-lg;
-  }
-
-  /* purple */
-  .btn-purple-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-6 px-2 py-1 text-xs;
-  }
-  .btn-purple-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-purple-md {
-    @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-10 px-4 py-2 text-base;
-  }
-  .btn-purple-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-purple-400 hover:bg-purple-500 text-white h-12 px-6 py-2.5 text-lg;
-  }
-
-  /* pink */
-  .btn-pink-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-6 px-2 py-1 text-xs;
-  }
-  .btn-pink-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-pink-md {
-    @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-10 px-4 py-2 text-base;
-  }
-  .btn-pink-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-pink-400 hover:bg-pink-500 text-white h-12 px-6 py-2.5 text-lg;
-  }
-
-  /* emerald */
-  .btn-emerald-xs {
-    @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-6 px-2 py-1 text-xs;
-  }
-  .btn-emerald-sm {
-    @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-8 px-3 py-1.5 text-sm;
-  }
-  .btn-emerald-md {
-    @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-10 px-4 py-2 text-base;
-  }
-  .btn-emerald-lg {
-    @apply inline-flex items-center justify-center rounded-md bg-emerald-400 hover:bg-emerald-500 text-white h-12 px-6 py-2.5 text-lg;
+  .root-layout {
+    background-color: #ebebeb;
+    color: rgb(83, 83, 83);
   }
 
   .form-input {
@@ -223,125 +99,35 @@ body {
     @apply text-gray-600 text-center mb-8;
   }
 
-  
   /* Navigation Styles */
-  nav {
-    @apply border border-green-300
-  }
+
   .nav-group {
     /* @apply shadow border border-gray-300 bg-white w-fit; */
-    @apply bg-red-100
+    @apply flex flex-col m-4 p-2 border border-gray-300 rounded-md shadow-sm bg-red-100;
   }
-  
+
   .nav-group-title {
     @apply whitespace-nowrap font-bold text-blue-600 p-3;
   }
-  
-  .nav-group-items {
+
+  /* .nav-group-items {
     @apply flex flex-col overflow-hidden transition-all duration-200;
-  }
-  
-  .nav-group-items.collapsed {
+  } */
+
+  /* .nav-group-items.collapsed {
     @apply max-h-0 p-0;
-  }
-  
-  .nav-group-items.expanded {
+  } */
+
+  /* .nav-group-items.expanded {
     @apply max-h-96 px-3 pb-3;
-  }
-  
-  .nav-group-item {
+  } */
+
+  /* .nav-group-item {
     @apply whitespace-nowrap text-blue-600;
-  }
-
-  /* OLD NAVIGATION STYLES - COMMENTED OUT */
-  /* .nav-container {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4 items-start;
-  }
-
-  .nav-group {
-    @apply border border-gray-300 rounded-lg bg-gray-50;
-  }
-
-  .nav-group.expanded {
-    @apply p-3;
-  }
-
-  .nav-group.collapsed {
-    @apply p-0;
-  }
-
-  .nav-group-header {
-    @apply flex justify-between items-center p-3 bg-gray-50 border-b cursor-pointer hover:bg-gray-100;
-  }
-
-  .nav-group-header.expanded {
-    @apply mb-2;
-  }
-
-  .nav-group-header.collapsed {
-    @apply p-3 border-b-0;
-  }
-
-  .nav-group-toggle {
-    @apply text-gray-500 hover:text-gray-700 transition-transform duration-200;
-  }
-
-  .nav-group-toggle:hover {
-    @apply text-gray-700;
-  }
-
-  .nav-group-toggle.collapsed {
-    @apply rotate-180;
-  }
-
-  .nav-links {
-    @apply grid grid-cols-2 gap-2;
-  }
-
-  .nav-links.hidden {
-    display: none;
-  }
-
-  .nav-group a {
-    @apply block py-1 px-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded text-sm;
   } */
-
-  /* table styling */
-  /* table {
-    @apply border-collapse border border-gray-400 min-w-[372px] ;
-  }
-  th {
-    @apply border border-gray-300;
-  }
-  td {
-    @apply border border-gray-300 px-2 py-2;
-  } */
-
-  td .btn-cell {
-    @apply flex flex-nowrap justify-start w-20 flex items-center gap-2;
-  }
 }
 
-.main-nav {
-  @apply flex items-center justify-between flex-wrap bg-gray-800 p-4;
-}
-
-.main-logo {
-  @apply block flex items-center flex-shrink-0 text-white;
-}
-
-.menu-item {
-  @apply no-underline block p-4 text-gray-600;
-}
-
-html {
-  line-height: normal;
-}
-h1 {
-  @apply text-xl font-semibold;
-}
-
-/* ###### Modal ###### */
+/** ###### Modal ###### */
 
 .modal-wrapper {
   position: fixed;
@@ -432,42 +218,91 @@ h1 {
   outline: 0;
 }
 
-code,
-pre {
-  font-family: 'Ubuntu', monospace;
-}
-
-html {
-  font-family: 'Ubuntu', sans-serif;
-}
-
-main {
-  border-radius: 5px;
-  box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
-  padding: 15px;
-  margin: 5px;
-  background-color: white;
-}
-
-/** component */
-/* .component {
-  @apply rounded shadow-lg p-3 mb-3 bg-white;
+/*! OLD MENU STYLES - COMMENTED OUT */
+/* .link {
+  color: #0d6efd;
+  color: inherit;
+  appearance: button;
+  border: 2px solid #0d6efd;
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  line-height: 1.5em;
+  padding: 0.25em 0.5em;
+  transition-duration: 0.15s 0.15s 0.15s 0.15s;
+  transition-property: color background-color border-color box-shadow;
+  transition-timing-function: ease-in-out ease-in-out ease-in-out ease-in-out;
+  text-decoration: none;
 } */
 
-.component-inner {
-  border-radius: 5px;
-  box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
-  padding: 10px;
-  margin-bottom: 15px;
-  background-color: white;
-}
+/* 
+   class name: button-outline-blue
+   border: blue
+   background-color: white
+   has shadow: true
 
+*/
 
-.component-header {
-  @apply flex justify-between items-center mb-2;
-}
+/*! OLD NAVIGATION STYLES - COMMENTED OUT */
+/* .nav-container {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4 items-start;
+  }
 
-.root-layout {
-  background-color: #ebebeb;
-  color: rgb(83, 83, 83);
-}
+  .nav-group {
+    @apply border border-gray-300 rounded-lg bg-gray-50;
+  }
+
+  .nav-group.expanded {
+    @apply p-3;
+  }
+
+  .nav-group.collapsed {
+    @apply p-0;
+  }
+
+  .nav-group-header {
+    @apply flex justify-between items-center p-3 bg-gray-50 border-b cursor-pointer hover:bg-gray-100;
+  }
+
+  .nav-group-header.expanded {
+    @apply mb-2;
+  }
+
+  .nav-group-header.collapsed {
+    @apply p-3 border-b-0;
+  }
+
+  .nav-group-toggle {
+    @apply text-gray-500 hover:text-gray-700 transition-transform duration-200;
+  }
+
+  .nav-group-toggle:hover {
+    @apply text-gray-700;
+  }
+
+  .nav-group-toggle.collapsed {
+    @apply rotate-180;
+  }
+
+  .nav-links {
+    @apply grid grid-cols-2 gap-2;
+  }
+
+  .nav-links.hidden {
+    display: none;
+  }
+
+  .nav-group a {
+    @apply block py-1 px-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded text-sm;
+  } */
+
+/* table styling */
+/* table {
+    @apply border-collapse border border-gray-400 min-w-[372px] ;
+  }
+  th {
+    @apply border border-gray-300;
+  }
+  td {
+    @apply border border-gray-300 px-2 py-2;
+  } */

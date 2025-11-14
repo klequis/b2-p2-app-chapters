@@ -54,22 +54,29 @@ function NavGroup(props: { group: NavGroup }) {
   return (
     <>
       <Show when={isOpen()}>
-        <GroupTitle title={props.group.groupName} />
-        <For each={props.group.links}>
-          {(link) => <GroupItem text={link.text} href={link.href} />}
-        </For>
+        <div id={props.group.groupName} class="nav-group">
+          {/* <GroupTitle title={props.group.groupName} onClick={toggleIsOpen} /> */}
+          <div class="nav-group-title" onClick={toggleIsOpen}>{props.group.groupName}</div>
+          <For each={props.group.links}>
+            {(link) => <GroupItem text={link.text} href={link.href} />}
+          </For>
+        </div>
       </Show>
       <Show when={!isOpen()}>
-        <GroupTitle title={props.group.groupName} />
+        {/* <div id={props.group.groupName} class="flex flex-col m-4 p-2 border border-gray-300 rounded-md shadow-sm"> */}
+        <div id={props.group.groupName} class="nav-group">
+          <div class="nav-group-title" onClick={toggleIsOpen}>{props.group.groupName}</div>
+        </div>
       </Show>
     </>
   )
 }
 
+// <nav class="display flex flex-row py-2 bg-red-100">
 export function Nav() {
   return (
     <Component filename="components/nav.tsx" initialState="open">
-      <nav class="display flex flex-row py-2 bg-red-100">
+      <nav>
         <For each={navData}>{(group) => <NavGroup group={group} />}</For>
       </nav>
     </Component>
