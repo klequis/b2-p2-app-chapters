@@ -247,6 +247,22 @@ body {
   .nav-dropdown a {
     @apply block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 text-sm;
   }
+  /* Navigation Styles */
+  .nav-group {
+    @apply shadow border border-gray-300 bg-white w-fit p-3;
+  }
+  
+  .nav-group-title {
+    @apply whitespace-nowrap font-bold text-blue-600;
+  }
+  
+  .nav-group-items {
+    @apply flex flex-col overflow-hidden transition-all duration-200;
+  }
+  
+  .nav-group-item {
+    @apply whitespace-nowrap text-blue-600;
+  }
 
   /* OLD NAVIGATION STYLES - COMMENTED OUT */
   /* .nav-container {

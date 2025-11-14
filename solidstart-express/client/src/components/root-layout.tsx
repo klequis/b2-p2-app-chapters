@@ -1,5 +1,5 @@
 import { ErrorBoundary, Suspense } from 'solid-js'
-import { Nav } from './nav'
+import { Nav } from './nav/nav'
 import type { RouteSectionProps } from '@solidjs/router'
 import { Component } from './component/component'
 

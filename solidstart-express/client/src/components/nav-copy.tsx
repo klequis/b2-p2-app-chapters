@@ -86,6 +86,34 @@ interface NavGroupProps {
   onToggle: () => void;
 }
 
+/*
+
+  - an active nav-group-item is one having a href that matches the current path in the browser's address bar
+  - an inactive nav-group-item is one not matching the current path
+  - when hovered 
+
+
+  - nav-group
+    - is a div
+  - nav-group-title
+    - is a div in nav-group
+  - nav-group-items
+    is a div in nav-group
+  - nav-group-item
+    - is a link in nav-group-items
+    - has 3 states: active, inactive, hovered
+    - inactive state:
+      - has white background and blue text
+    - active state:
+      - has blue background and white text
+    - hovered state:
+      - has light blue background and dark blue text
+
+  
+  
+*/
+
+
 function NavGroup(props: NavGroupProps) {
   return (
     <div class="relative">
@@ -97,10 +125,12 @@ function NavGroup(props: NavGroupProps) {
         <span class="ml-2 text-xs">{props.isCollapsed ? '▼' : '▲'}</span>
       </button>
       <div 
-        class={`absolute top-full left-0 mt-1 overflow-hidden transition-all duration-200 ease-in-out bg-white border border-gray-200 rounded-md shadow-sm z-10
-          ${props.isCollapsed 
-            ? 'max-h-0 opacity-0 border-0' 
-            : 'max-h-96 opacity-100'}`}
+        class={`bg-white rounded-md border border-gray-200`}
+        // class={`absolute top-full left-0 mt-1 overflow-hidden transition-all duration-200 ease-in-out bg-white border 
+        // border-gray-200 rounded-md shadow-sm z-10
+        //   ${props.isCollapsed 
+        //     ? 'max-h-0 opacity-0 border-0' 
+        //     : 'max-h-96 opacity-100'}`}
       >
         <div class="flex flex-col gap-1 p-2 min-w-max">
           <For each={props.links}>
