@@ -1,6 +1,6 @@
 import { A } from '@solidjs/router'
 import { Component } from '../component/component'
-import { createSignal, For } from 'solid-js'
+import { createSignal, For, Show } from 'solid-js'
 import { navData } from './nav-data'
 
 /*
@@ -27,47 +27,50 @@ import { navData } from './nav-data'
       - has light blue background and dark blue text
 */
 
-
-
-export function Nav() {
-  const [isExpanded, setIsExpanded] = createSignal(true)
-  const [isExpanded2, setIsExpanded2] = createSignal(true)
-
-  const toggleGroup = () => {
-    setIsExpanded((prev) => !prev)
+function NavGroup(props: NavGroupProps) {
+  const [isOpen, setIsOpen] = createSignal(true)
+  const toggleIsOpen = () => {
+    setIsOpen((prev) => !prev)
   }
-
-  const toggleGroup2 = () => {
-    setIsExpanded2((prev) => !prev)
-  }
-
   return (
-    <Component filename="components/nav.tsx" initialState="open">
-      <nav class="py-2">
-        <div class="flex gap-4">
-          <div id="nav-group-1" class="nav-group">
-            <div class="nav-group-title cursor-pointer" onClick={toggleGroup}>
-              Group One
-            </div>
-            <div id="nav-group-items" class={`nav-group-items ${isExpanded() ? 'max-h-96' : 'max-h-0'}`}>
-              <A href="#" class="nav-group-item">Item 1</A>
-              <A href="#" class="nav-group-item">Item 2</A>
-              <A href="#" class="nav-group-item">Item 3</A>
-              <A href="#" class="nav-group-item">Item 4</A>
-            </div>
-          </div>
-          <div id="nav-group-2" class="nav-group">
-            <div class="nav-group-title cursor-pointer" onClick={toggleGroup2}>
-              Group Two
-            </div>
-            <div id="nav-group-items" class={`nav-group-items ${isExpanded2() ? 'max-h-96' : 'max-h-0'}`}>
-              <A href="#" class="nav-group-item">Item 1</A>
-              <A href="#" class="nav-group-item">Item 2</A>
-              <A href="#" class="nav-group-item">Item 3</A>
-              <A href="#" class="nav-group-item">Item 4</A>
-            </div>
+    <>
+      
+      <Show when={isOpen()}>
+        <div
+          class="bg-blue-100 border border-blue-900 p-2 m-2"
+          onClick={toggleIsOpen}
+        >
+          {props.group.groupName} - open
+        </div>
+        <div class="flex flex-col p-2 m-2 bg-blue-100 border border-blue-900">
+          <For each={props.group.links}>
+            {(link) => (
+              <A href={link.href} class="border border-blue-600 p-1 m-1">
+                {link.text}
+              </A>
+            )}
+          </For>
+        </div>
+      </Show>
+      <Show when={!isOpen()}>
+        <div class="bg-red-200 border border-red-900">
+          <div
+            class="bg-blue-100 border border-blue-900 p-2 m-2"
+            onClick={toggleIsOpen}
+          >
+            {props.group.groupName} - closed
           </div>
         </div>
+      </Show>
+    </>
+  )
+}
+
+export function Nav() {
+  return (
+    <Component filename="components/nav.tsx" initialState="open">
+      <nav class="display flex flex-row py-2 bg-red-100">
+        <For each={navData}>{(group) => <NavGroup group={group} />}</For>
       </nav>
     </Component>
   )

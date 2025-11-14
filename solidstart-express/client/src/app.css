@@ -223,41 +223,30 @@ body {
     @apply text-gray-600 text-center mb-8;
   }
 
-  /* Navigation Styling - NEW */
-  /* Menu button - collapsed state */
-  .nav-menu-button {
-    @apply inline-flex items-center px-2 py-0.5 border-2 border-blue-500 bg-white text-blue-500 rounded-md cursor-pointer transition-all duration-200 whitespace-nowrap text-sm;
-  }
-
-  .nav-menu-button:hover {
-    @apply bg-blue-500 bg-opacity-90 text-white shadow-md;
-  }
-
-  /* Menu button - expanded/active state */
-  .nav-menu-button.active {
-    @apply bg-blue-500 text-white;
-  }
-
-  /* Dropdown menu container */
-  .nav-dropdown {
-    @apply absolute bg-white border border-gray-300 shadow-lg mt-1 py-1 rounded-md min-w-[200px] z-50;
-  }
-
-  /* Dropdown menu links */
-  .nav-dropdown a {
-    @apply block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 text-sm;
-  }
+  
   /* Navigation Styles */
+  nav {
+    @apply border border-green-300
+  }
   .nav-group {
-    @apply shadow border border-gray-300 bg-white w-fit p-3;
+    /* @apply shadow border border-gray-300 bg-white w-fit; */
+    @apply bg-red-100
   }
   
   .nav-group-title {
-    @apply whitespace-nowrap font-bold text-blue-600;
+    @apply whitespace-nowrap font-bold text-blue-600 p-3;
   }
   
   .nav-group-items {
     @apply flex flex-col overflow-hidden transition-all duration-200;
+  }
+  
+  .nav-group-items.collapsed {
+    @apply max-h-0 p-0;
+  }
+  
+  .nav-group-items.expanded {
+    @apply max-h-96 px-3 pb-3;
   }
   
   .nav-group-item {
