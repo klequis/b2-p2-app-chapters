@@ -1,3 +1,4 @@
+import { Title } from '@solidjs/meta'
 import { For } from 'solid-js'
 import { Component } from '~/components/component/component'
 
@@ -43,6 +44,7 @@ export default function Colors() {
   const s = 'flex flex-wrap border border-white'
   return (
     <Component filename="src/routes/ui/colors.tsx">
+      <Title>Colors</Title>
       {/* <For each={Object.keys(colors)}>{(color) => <Swatch colorClass={color} name={color} />}</For> */}
       <div class={s}>
         <For each={colors}>{(color) => <Swatch color={color} />}</For>

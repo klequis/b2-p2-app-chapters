@@ -4,11 +4,13 @@ import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
 import { A } from '@solidjs/router'
 import { getAllButtonColors, type ButtonColors } from '~/components/buttons/buttons'
+import { Title } from '@solidjs/meta'
 
 export default function Buttons2() {
 
   return (
     <Component filename="src/routes/ui/buttons-2.tsx">
+      <Title>Buttons 2</Title>
       <div class="p-8 space-y-8">
         {/* Regular Buttons (shorthand classes: btn-{color}-{size}) */}
         <section>

@@ -1,6 +1,7 @@
 import type { User } from '~/types'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
+import { Title } from '@solidjs/meta'
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg'
 
@@ -41,6 +42,7 @@ export function DisplayUser(props: { user: User }) {
 
   return (
     <div style={s}>
+      <Title>Flex Row Example</Title>
       <Box height="h-40" color="red" type="text" />
       <Box height="h-32" color="green" type="text" />
       <Box height="h-20" color="blue" type="button" />

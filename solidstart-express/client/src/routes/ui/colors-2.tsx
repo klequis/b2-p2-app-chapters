@@ -1,5 +1,6 @@
 import { For } from 'solid-js'
 import { Component } from '~/components/component/component'
+import { Title } from '@solidjs/meta'
 
 type Color = {
   name: string
@@ -34,7 +35,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-red-800' },
       { name: '900', value: 'bg-red-900' },
       { name: '950', value: 'bg-red-950' },
-    ]
+    ],
   },
   {
     name: 'Orange',
@@ -50,7 +51,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-orange-800' },
       { name: '900', value: 'bg-orange-900' },
       { name: '950', value: 'bg-orange-950' },
-    ]
+    ],
   },
   {
     name: 'Amber',
@@ -66,7 +67,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-amber-800' },
       { name: '900', value: 'bg-amber-900' },
       { name: '950', value: 'bg-amber-950' },
-    ]
+    ],
   },
   {
     name: 'Yellow',
@@ -82,7 +83,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-yellow-800' },
       { name: '900', value: 'bg-yellow-900' },
       { name: '950', value: 'bg-yellow-950' },
-    ]
+    ],
   },
   {
     name: 'Lime',
@@ -98,7 +99,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-lime-800' },
       { name: '900', value: 'bg-lime-900' },
       { name: '950', value: 'bg-lime-950' },
-    ]
+    ],
   },
   {
     name: 'Green',
@@ -114,7 +115,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-green-800' },
       { name: '900', value: 'bg-green-900' },
       { name: '950', value: 'bg-green-950' },
-    ]
+    ],
   },
   {
     name: 'Emerald',
@@ -130,7 +131,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-emerald-800' },
       { name: '900', value: 'bg-emerald-900' },
       { name: '950', value: 'bg-emerald-950' },
-    ]
+    ],
   },
   {
     name: 'Teal',
@@ -146,7 +147,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-teal-800' },
       { name: '900', value: 'bg-teal-900' },
       { name: '950', value: 'bg-teal-950' },
-    ]
+    ],
   },
   {
     name: 'Cyan',
@@ -162,7 +163,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-cyan-800' },
       { name: '900', value: 'bg-cyan-900' },
       { name: '950', value: 'bg-cyan-950' },
-    ]
+    ],
   },
   {
     name: 'Sky',
@@ -178,7 +179,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-sky-800' },
       { name: '900', value: 'bg-sky-900' },
       { name: '950', value: 'bg-sky-950' },
-    ]
+    ],
   },
   {
     name: 'Blue',
@@ -194,7 +195,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-blue-800' },
       { name: '900', value: 'bg-blue-900' },
       { name: '950', value: 'bg-blue-950' },
-    ]
+    ],
   },
   {
     name: 'Indigo',
@@ -210,7 +211,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-indigo-800' },
       { name: '900', value: 'bg-indigo-900' },
       { name: '950', value: 'bg-indigo-950' },
-    ]
+    ],
   },
   {
     name: 'Violet',
@@ -226,7 +227,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-violet-800' },
       { name: '900', value: 'bg-violet-900' },
       { name: '950', value: 'bg-violet-950' },
-    ]
+    ],
   },
   {
     name: 'Purple',
@@ -242,7 +243,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-purple-800' },
       { name: '900', value: 'bg-purple-900' },
       { name: '950', value: 'bg-purple-950' },
-    ]
+    ],
   },
   {
     name: 'Fuchsia',
@@ -258,7 +259,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-fuchsia-800' },
       { name: '900', value: 'bg-fuchsia-900' },
       { name: '950', value: 'bg-fuchsia-950' },
-    ]
+    ],
   },
   {
     name: 'Pink',
@@ -274,7 +275,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-pink-800' },
       { name: '900', value: 'bg-pink-900' },
       { name: '950', value: 'bg-pink-950' },
-    ]
+    ],
   },
   {
     name: 'Rose',
@@ -290,7 +291,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-rose-800' },
       { name: '900', value: 'bg-rose-900' },
       { name: '950', value: 'bg-rose-950' },
-    ]
+    ],
   },
   {
     name: 'Slate',
@@ -306,7 +307,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-slate-800' },
       { name: '900', value: 'bg-slate-900' },
       { name: '950', value: 'bg-slate-950' },
-    ]
+    ],
   },
   {
     name: 'Gray',
@@ -322,7 +323,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-gray-800' },
       { name: '900', value: 'bg-gray-900' },
       { name: '950', value: 'bg-gray-950' },
-    ]
+    ],
   },
   {
     name: 'Zinc',
@@ -338,7 +339,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-zinc-800' },
       { name: '900', value: 'bg-zinc-900' },
       { name: '950', value: 'bg-zinc-950' },
-    ]
+    ],
   },
   {
     name: 'Neutral',
@@ -354,7 +355,7 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-neutral-800' },
       { name: '900', value: 'bg-neutral-900' },
       { name: '950', value: 'bg-neutral-950' },
-    ]
+    ],
   },
   {
     name: 'Stone',
@@ -370,19 +371,21 @@ const colorGroups: ColorGroup[] = [
       { name: '800', value: 'bg-stone-800' },
       { name: '900', value: 'bg-stone-900' },
       { name: '950', value: 'bg-stone-950' },
-    ]
+    ],
   },
 ]
 
 function Swatch(props: { color: Color }) {
-  const textColor = props.color.name.startsWith('50') || 
-                   props.color.name.startsWith('100') || 
-                   props.color.name.startsWith('200') || 
-                   props.color.name.startsWith('300') ||
-                   props.color.name === 'white' ||
-                   props.color.name === 'transparent'
-                   ? 'text-gray-900' : 'text-white'
-  
+  const textColor =
+    props.color.name.startsWith('50') ||
+    props.color.name.startsWith('100') ||
+    props.color.name.startsWith('200') ||
+    props.color.name.startsWith('300') ||
+    props.color.name === 'white' ||
+    props.color.name === 'transparent'
+      ? 'text-gray-900'
+      : 'text-white'
+
   const c = `${props.color.value} w-12 h-8 text-xs ${textColor} font-medium flex items-center justify-center px-2 px-1`
   return (
     <div class={c}>
@@ -392,9 +395,11 @@ function Swatch(props: { color: Color }) {
 }
 
 function SpecialSwatch(props: { color: Color }) {
-  const textColor = props.color.name === 'white' || props.color.name === 'transparent'
-    ? 'text-gray-900' : 'text-white'
-  
+  const textColor =
+    props.color.name === 'white' || props.color.name === 'transparent'
+      ? 'text-gray-900'
+      : 'text-white'
+
   const c = `${props.color.value} w-24 h-8 text-xs ${textColor} font-medium flex items-center justify-center border border-gray-200`
   return (
     <div class={c}>
@@ -408,24 +413,26 @@ function ColorGroup(props: { group: ColorGroup }) {
     <div class="mb-6">
       <div class="text-sm font-medium mb-2">{props.group.name}</div>
       <div class="flex flex-wrap gap-1">
-        <For each={props.group.colors}>{(color) => <Swatch color={color} />}</For>
+        <For each={props.group.colors}>
+          {(color) => <Swatch color={color} />}
+        </For>
       </div>
     </div>
   )
 }
 
 export default function Colors() {
-    // style={{backgroundColor:`${color}`}}
+  // style={{backgroundColor:`${color}`}}
   return (
-
     <Component filename="src/routes/ui/colors-2.tsx">
-        
-        <div class="bg-red-300" style="border: 1px solid black; height: 200px; width: 200px;">Test</div>
+      <Title>Colors 2</Title>
       <div class="p-4">
         <div class="mb-8">
           <div class="text-sm font-medium mb-2">Special Colors</div>
           <div class="flex flex-wrap gap-1">
-            <For each={specialColors}>{(color) => <SpecialSwatch color={color} />}</For>
+            <For each={specialColors}>
+              {(color) => <SpecialSwatch color={color} />}
+            </For>
           </div>
         </div>
         <For each={colorGroups}>{(group) => <ColorGroup group={group} />}</For>

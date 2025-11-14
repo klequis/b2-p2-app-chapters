@@ -1,6 +1,6 @@
 import { A } from '@solidjs/router'
 import { Component } from './component/component'
-import { createSignal, onCleanup, For } from 'solid-js'
+import { createSignal, For } from 'solid-js'
 
 const navigationData = [
   {
@@ -62,6 +62,22 @@ const navigationData = [
   }
 ]
 
+interface NavItemProps {
+  text: string;
+  href: string;
+}
+
+function NavItem(props: NavItemProps) {
+  return (
+    <A 
+      href={props.href}
+      class="text-sm text-blue-600 hover:text-blue-800 hover:underline whitespace-nowrap"
+    >
+      {props.text}
+    </A>
+  );
+}
+
 interface NavGroupProps {
   groupName: string;
   displayName: string;
@@ -71,10 +87,8 @@ interface NavGroupProps {
 }
 
 function NavGroup(props: NavGroupProps) {
-  let dropdownRef: HTMLDivElement | undefined;
-
   return (
-    <div class="inline-block relative">
+    <div class="relative">
       <button
         class={`nav-menu-button ${!props.isCollapsed ? 'active' : ''}`}
         onClick={props.onToggle}
@@ -83,21 +97,16 @@ function NavGroup(props: NavGroupProps) {
         <span class="ml-2 text-xs">{props.isCollapsed ? '▼' : '▲'}</span>
       </button>
       <div 
-        ref={dropdownRef}
-        class={`nav-dropdown origin-top transition-all duration-200 ease-in-out
+        class={`absolute top-full left-0 mt-1 overflow-hidden transition-all duration-200 ease-in-out bg-white border border-gray-200 rounded-md shadow-sm z-10
           ${props.isCollapsed 
-            ? 'opacity-0 scale-95 pointer-events-none' 
-            : 'opacity-100 scale-100 pointer-events-auto'}`}
+            ? 'max-h-0 opacity-0 border-0' 
+            : 'max-h-96 opacity-100'}`}
       >
-        <For each={props.links}>
-          {(link) => (
-            <A 
-              href={link.href}
-            >
-              {link.text}
-            </A>
-          )}
-        </For>
+        <div class="flex flex-col gap-1 p-2 min-w-max">
+          <For each={props.links}>
+            {(link) => <NavItem text={link.text} href={link.href} />}
+          </For>
+        </div>
       </div>
     </div>
   );
@@ -106,22 +115,6 @@ function NavGroup(props: NavGroupProps) {
 
 export function Nav() {
   const [openGroup, setOpenGroup] = createSignal<string | null>(null)
-  let navRef: HTMLElement | undefined;
-
-  // Handle click outside
-  const handleClickOutside = (event: MouseEvent) => {
-    if (navRef && !navRef.contains(event.target as Node)) {
-      setOpenGroup(null)
-    }
-  }
-
-  // Add and remove click listener
-  if (typeof window !== 'undefined') {
-    document.addEventListener('click', handleClickOutside)
-    onCleanup(() => {
-      document.removeEventListener('click', handleClickOutside)
-    })
-  }
 
   const toggleGroup = (groupName: string) => {
     setOpenGroup(prev => prev === groupName ? null : groupName)
@@ -131,21 +124,16 @@ export function Nav() {
 
   return (
     <Component filename="components/nav.tsx" initialState="open">
-      <nav class="py-2" ref={navRef}>
-        <div class="flex items-center flex-wrap gap-2">
-          {navigationData.map((group, index) => (
-            <>
-              <NavGroup
-                groupName={group.groupName}
-                displayName={group.displayName}
-                links={group.links}
-                isCollapsed={isCollapsed(group.groupName)}
-                onToggle={() => toggleGroup(group.groupName)}
-              />
-              {index < navigationData.length - 1 && (
-                <span class="text-gray-400">•</span>
-              )}
-            </>
+      <nav class="py-2">
+        <div class="flex flex-wrap gap-4">
+          {navigationData.map((group) => (
+            <NavGroup
+              groupName={group.groupName}
+              displayName={group.displayName}
+              links={group.links}
+              isCollapsed={isCollapsed(group.groupName)}
+              onToggle={() => toggleGroup(group.groupName)}
+            />
           ))}
         </div>
       </nav>
