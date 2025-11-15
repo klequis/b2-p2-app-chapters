@@ -26,7 +26,7 @@
     background-color: white;
   }
   nav {
-    @apply flex items-start bg-gray-100 gap-1 p-1 w-fit;
+    @apply flex flex-row items-start;
   }
   code,
   pre {
@@ -38,18 +38,6 @@
   td .btn-cell {
     @apply flex flex-nowrap justify-start w-20 flex items-center gap-2;
   }
-
-  /* .main-nav {
-    @apply flex items-center justify-between flex-wrap bg-gray-800 p-4;
-  } */
-
-  /* .main-logo {
-    @apply block flex items-center flex-shrink-0 text-white;
-  } */
-
-  /* .menu-item {
-    @apply no-underline block p-4 text-gray-600;
-  } */
 
   /* px-2 py-2 */
   .component-inner {
@@ -102,12 +90,23 @@
   /* Navigation Styles */
 
   .nav-group {
-    /* @apply shadow border border-gray-300 bg-white w-fit; */
-    @apply flex flex-col m-4 p-2 border border-gray-300 rounded-md shadow-sm bg-red-100;
+    /* @apply shadow-lg border px-2 border-gray-300 bg-white w-fit; */
+    /* @apply flex flex-col m-4 p-2 border border-gray-300 rounded-md shadow-sm bg-red-100; */
   }
-
+  .nav-spacer {
+    @apply w-4 bg-blue-500 h-[4rem];
+    @apply bg-gray-700 ;
+  }
   .nav-group-title {
-    @apply whitespace-nowrap font-bold text-blue-600 p-3;
+    /* @apply  border border-green-500   text-base align-middle; */
+    @apply flex items-center;
+    @apply whitespace-nowrap font-bold text-white text-base;
+    @apply h-[4rem];
+    @apply bg-gray-700;
+  }
+  .nav-group-item {
+    @apply my-1 text-sm bg-white;
+    /* @apply my-1 border text-sm border-gray-300; */
   }
 
   /* .nav-group-items {
@@ -120,10 +119,6 @@
 
   /* .nav-group-items.expanded {
     @apply max-h-96 px-3 pb-3;
-  } */
-
-  /* .nav-group-item {
-    @apply whitespace-nowrap text-blue-600;
   } */
 }
 

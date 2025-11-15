@@ -1,10 +1,12 @@
-export const navData = [
+//* Menus will be stacked horizontally
+//* in their order in navGroups array
+export const navGroups = [
   {
     groupName: 'main',
     displayName: 'Main',
     links: [
-      { text: 'Home', href: '/' },
-      { text: 'About', href: '/about' }
+      { text: '/', href: '/' },
+      { text: '/about', href: '/about' }
     ]
   },
   {

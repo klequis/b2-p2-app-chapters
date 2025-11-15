@@ -63,9 +63,9 @@ export default function Users() {
   })
   const sub = useSubmission(deleteUser)
 
-  createEffect(() => {
-    console.log('sub', sub.input?.[0])
-  })
+  // createEffect(() => {
+  //   console.log('sub', sub.input?.[0])
+  // })
 
   return (
     <Component filename="users/(users).tsx">

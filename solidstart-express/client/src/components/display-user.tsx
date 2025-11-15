@@ -15,12 +15,12 @@ export function DisplayUser(props: { user: User }) {
   const [deleting, setDeleting] = createSignal(sub.pending && props.user.id === sub.input[0] as number)
 
 
-  createEffect(() => {
-    console.log('sub.pending:', sub.pending)
-    console.log('sub.input:', sub.input)
-    // const y = sub.input[0].get('id')
+  // createEffect(() => {
+  //   console.log('sub.pending:', sub.pending)
+  //   console.log('sub.input:', sub.input)
+  //   // const y = sub.input[0].get('id')
     
-  })
+  // })
 
   // const isDeleting = () =>  sub.pending && props.user.id === sub.input[0] as number
   
