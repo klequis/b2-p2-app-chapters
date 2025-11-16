@@ -74,37 +74,12 @@ function Title(props: { idx: number }) {
 }
 
 function Items(props: { idx: number }) {
-  const navigate = useNavigate()
-  const location = useLocation()
-  
-  const handleSelectChange = (e: Event) => {
-    const target = e.target as HTMLSelectElement
-    if (target.value) {
-      navigate(target.value)
-    }
-  }
-
   return (
     <>
-      {/* Desktop: 2-column grid */}
-      <div class="hidden md:grid grid-cols-2 gap-2 mt-3 pb-3">
+      <div class="grid grid-cols-2 gap-2 mt-3 pb-3">
         <For each={store.groups[props.idx].links}>
           {(link) => <Item text={link.text} href={link.href} />}
         </For>
-      </div>
-      
-      {/* Mobile: Select dropdown */}
-      <div class="block md:hidden mt-3 pb-3">
-        <select 
-          class="px-2 py-1 border border-gray-300 rounded text-xs bg-gray-600 text-white w-auto min-w-fit"
-          onChange={handleSelectChange}
-          value={location.pathname}
-        >
-          <option value="">Select page...</option>
-          <For each={store.groups[props.idx].links}>
-            {(link) => <option value={link.href}>{link.text}</option>}
-          </For>
-        </select>
       </div>
     </>
   )
@@ -122,7 +97,7 @@ function Link(props: { href: string; text: string }) {
   return (
     <A
       href={props.href}
-      class={`${clsItm}`}
+      class={`${clsItm} text-orange-500 sm:text-red-500 md:text-green-500 lg:text-blue-500 xl:text-purple-500`}
       inactiveClass={`${clsItemInactive}`}
       activeClass={`${clsItemActive}`}
       end
