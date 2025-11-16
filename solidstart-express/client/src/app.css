@@ -25,9 +25,9 @@
     margin: 5px;
     background-color: white;
   }
-  nav {
+  /* nav {
     @apply flex flex-row items-start;
-  }
+  } */
   code,
   pre {
     font-family: 'Ubuntu', monospace;
@@ -89,25 +89,26 @@
 
   /* Navigation Styles */
 
-  .nav-group {
-    /* @apply shadow-lg border px-2 border-gray-300 bg-white w-fit; */
-    /* @apply flex flex-col m-4 p-2 border border-gray-300 rounded-md shadow-sm bg-red-100; */
-  }
-  .nav-spacer {
-    @apply w-4 bg-blue-500 h-[4rem];
-    @apply bg-gray-700 ;
-  }
-  .nav-group-title {
-    /* @apply  border border-green-500   text-base align-middle; */
+  /* .nav-group {
+    // @apply shadow-lg border px-2 border-gray-300 bg-white w-fit;
+    @apply flex flex-col m-4 p-2 border border-gray-300 rounded-md shadow-sm bg-red-100;
+    @apply pl-4
+  } */
+  /* .nav-spacer {
+    @apply w-4 bg-blue-500 h-[2rem];
+    @apply bg-gray-700
+    // @apply border border-gray-800;
+  } */
+  /* .nav-group-title {
     @apply flex items-center;
     @apply whitespace-nowrap font-bold text-white text-base;
-    @apply h-[4rem];
-    @apply bg-gray-700;
-  }
-  .nav-group-item {
-    @apply my-1 text-sm bg-white;
-    /* @apply my-1 border text-sm border-gray-300; */
-  }
+    @apply h-[2rem];
+    @apply bg-gray-700 
+  } */
+  /* .nav-group-item {
+    // @apply my-1 text-sm bg-white;
+    @apply my-1 border text-sm border-gray-300;
+  } */
 
   /* .nav-group-items {
     @apply flex flex-col overflow-hidden transition-all duration-200;
