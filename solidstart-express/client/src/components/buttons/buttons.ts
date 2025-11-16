@@ -19,9 +19,20 @@ export function getButtonClasses(
   size: ButtonSizes,
   color: ButtonColors
 ): string {
-  const { bg, hover, text } = colors[color]
+  const { bg, hover, border, textColor } = colors[color]
   const sizeClass = buttonSizes[size]
-  return `${commonClasses} ${bg} ${hover} ${text} ${sizeClass}`
+  // console.log('getButtonClasses:', {
+    // size,
+    // color,
+    // border,
+    // bg,
+    // hover,
+    // text,
+    // sizeClass,
+  // })
+  const r = `${commonClasses} ${textColor} ${border} ${bg} ${hover} ${sizeClass}`
+  console.log('r:', r)
+  return r
 }
 
 // Return the canonical list of supported button colors (for UI iteration)
@@ -38,61 +49,72 @@ const buttonSizes: Record<ButtonSizes, string> = {
 }
 
 type Color = {
+  border: string
+  textColor: string,
   bg: string
   hover: string
-  text: string
 }
 
 // Convert ButtonColor to {bg, hover, text}
 const colors: Record<ButtonColors, Color> = {
   blue: {
-    bg: 'bg-blue-400',
+    border: 'border border-blue-700',
+    textColor: 'text-blue-700',
+    bg: "bg-white",
     hover: 'hover:bg-blue-500',
-    text: 'text-white',
   },
   red: {
+    border: 'border border-red-700',
+    textColor: 'text-red-700',
     bg: 'bg-red-500',
     hover: 'hover:bg-red-600',
-    text: 'text-white',
   },
   green: {
+    border: 'border border-green-700',
+    textColor: 'text-green-700',
     bg: 'bg-green-400',
     hover: 'hover:bg-green-500',
-    text: 'text-white',
   },
   yellow: {
+    border: 'border border-yellow-700',
+    textColor: 'text-yellow-700',
     bg: 'bg-yellow-400',
     hover: 'hover:bg-yellow-500',
-    text: 'text-gray-900', // Dark text for light background
   },
   gray: {
+    border: 'border border-gray-700',
+    textColor: 'text-gray-700',
     bg: 'bg-gray-200',
     hover: 'hover:bg-gray-300',
-    text: 'text-gray-800',
   },
   indigo: {
+    border: 'border border-indigo-700',
+    textColor: 'text-indigo-700',
     bg: 'bg-indigo-400',
     hover: 'hover:bg-indigo-500',
-    text: 'text-white',
   },
   cyan: {
+    border: 'border border-cyan-700',
+    textColor: 'text-cyan-700',
     bg: 'bg-cyan-400',
     hover: 'hover:bg-cyan-500',
-    text: 'text-gray-900', // Dark text for light background
   },
   purple: {
+    border: 'border border-purple-700',
+    textColor: 'text-purple-700',
     bg: 'bg-purple-400',
     hover: 'hover:bg-purple-500',
-    text: 'text-white',
   },
   pink: {
+    border: 'border border-pink-700',
+    textColor: 'text-pink-700',
     bg: 'bg-pink-400',
     hover: 'hover:bg-pink-500',
-    text: 'text-white',
   },
   emerald: {
+    border: 'border border-emerald-700',
+    textColor: 'text-emerald-700',
     bg: 'bg-emerald-400',
     hover: 'hover:bg-emerald-500',
-    text: 'text-white',
   },
 }

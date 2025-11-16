@@ -1,5 +1,6 @@
 import { A } from '@solidjs/router'
 import { getButtonClasses, ButtonSizes, ButtonColors } from './buttons'
+import { createEffect } from 'solid-js'
 
 export function ButtonLink(props: {
   size?: ButtonSizes
@@ -18,11 +19,18 @@ export function ButtonLink(props: {
   // }
   // const sizeClass = sizeMap[props.size ?? 'sm']
 
+  // const cls = getButtonClasses(props.size ?? 'sm', props.color ?? 'blue')
+  const cls = getButtonClasses('xs', 'blue')
+
+  createEffect(() => {
+    console.log('ButtonLink props:', props)
+    console.log('ButtonLink classes:', cls)
+  })
   //? do I need to add justify-center here?
   return (
     <A
       href={props.href}
-      class={getButtonClasses(props.size ?? 'sm', props.color ?? 'blue')}
+      class={cls}
     >
       {props.text}
     </A>
