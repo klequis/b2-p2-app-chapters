@@ -100,6 +100,7 @@ function Link(props: { href: string; text: string }) {
       class={`${clsItm}`}
       inactiveClass={`${clsItemInactive}`}
       activeClass={`${clsItemActive}`}
+      end
     >
       {props.text}
     </A>
