@@ -36,7 +36,7 @@ function getCurrentItem(path: string = '/') {
   console.log('path:', path)
   const idx = items.findIndex((item) => item.href === path)
   const r = items[idx]
-  console.log('r:', r)
+  // console.log('r:', r)
   return r
 }
 
@@ -45,16 +45,16 @@ export default function NavGroup() {
   // const [activeIdx, setActiveIdx] = createSignal(getActiveItem())
   // const [activeItem, setActiveItem] = createSignal(items[activeIdx()])
   // const location = useLocation()
-  const [currentItem, setCurrentItem] = createSignal(
-    getCurrentItem(loc.pathname)
-  )
+  const [currentItem, setCurrentItem] = createSignal(getCurrentItem(loc.pathname))
+  
   // const [pathname, setPathname] = createSignal(loc.pathname)
   const [showAll, setShowAll] = createSignal(false)
 
   createEffect(() => {
-    console.log('prev:', currentItem())
+    // console.log('prev:', currentItem())
     setCurrentItem(getCurrentItem(loc.pathname))
-    console.log('new:', currentItem())
+    console.log('currentItem:', currentItem())
+    // console.log('new:', currentItem())
 
   })
 
@@ -80,7 +80,8 @@ export default function NavGroup() {
             <ButtonLink
               size="xs"
               href={currentItem().href}
-              text={currentItem().text}
+              // text={currentItem().text}
+              text="hi"
             />
           </div>
         </Show>

@@ -3,7 +3,8 @@ import { Component } from '~/components/component/component'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
 import { A } from '@solidjs/router'
-import { getAllButtonColors, type ButtonColors } from '~/components/buttons/buttons'
+import { getAllButtonColors, type ButtonColors, type ButtonSizes } from '~/components/buttons/buttons'
+import { Button } from '~/components/buttons/button'
 import { Title } from '@solidjs/meta'
 
 export default function Buttons2() {
@@ -14,21 +15,17 @@ export default function Buttons2() {
       <div class="p-8 space-y-8">
         {/* Regular Buttons (shorthand classes: btn-{color}-{size}) */}
         <section>
-          {/* <button class="btn-red-sm">Red button test</button>
-          <button class="btn-green-sm">Red button test</button> */}
-          <h2 class="text-xl font-semibold mb-4">Regular Buttons (shorthand)</h2>
+          <h2 class="text-xl font-semibold mb-4">Regular Buttons</h2>
           <div class="flex flex-wrap gap-4">
-            
             <For each={getAllButtonColors()}>
-              {(color: ButtonColors) => {
-                // console.log('button color:', color)
-                console.log('button class:', `btn-${color}-sm`)
-                return (
-                  <button class={`btn-${color}-sm`}>
-                    {color} button
-                  </button>
-                )
-              }}
+              {(color: ButtonColors) => (
+                <Button
+                  type="button"
+                  text={`${color} button`}
+                  size="sm"
+                  color={color}
+                />
+              )}
             </For>
           </div>
         </section>
@@ -77,12 +74,12 @@ export default function Buttons2() {
 
         {/* Button Sizes Example */}
         <section>
-          <h2 class="text-xl font-semibold mb-4">Button Sizes (shorthand)</h2>
+          <h2 class="text-xl font-semibold mb-4">Button Sizes</h2>
           <div class="flex flex-wrap items-end gap-4">
-            <button class="btn-blue-xs">Extra Small</button>
-            <button class="btn-blue-sm">Small</button>
-            <button class="btn-blue-md">Medium</button>
-            <button class="btn-blue-lg">Large</button>
+            <Button type="button" text="Extra Small" size="xs" color="blue" />
+            <Button type="button" text="Small" size="sm" color="blue" />
+            <Button type="button" text="Medium" size="md" color="blue" />
+            <Button type="button" text="Large" size="lg" color="blue" />
           </div>
         </section>
 
