@@ -31,7 +31,7 @@ export function getButtonClasses(
     // sizeClass,
   // })
   const r = `${commonClasses} ${textColor} ${border} ${bg} ${hover} ${sizeClass}`
-  console.log('r:', r)
+  // console.log('r:', r)
   return r
 }
 

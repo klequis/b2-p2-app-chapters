@@ -22,10 +22,10 @@ export function ButtonLink(props: {
   // const cls = getButtonClasses(props.size ?? 'sm', props.color ?? 'blue')
   const cls = getButtonClasses('xs', 'blue')
 
-  createEffect(() => {
-    console.log('ButtonLink props:', props)
-    console.log('ButtonLink classes:', cls)
-  })
+  // createEffect(() => {
+  //   console.log('ButtonLink props:', props)
+  //   console.log('ButtonLink classes:', cls)
+  // })
   //? do I need to add justify-center here?
   return (
     <A

@@ -3,7 +3,13 @@ import { createSignal, For, Show, createEffect } from 'solid-js'
 import { useLocation } from '@solidjs/router'
 import { ButtonLink } from '~/components/buttons/button-link'
 
-const items = [
+type Item = {
+  active: boolean
+  text: string
+  href: string
+}
+
+const items: Item[] = [
   {
     active: true,
     text: 'home',
@@ -26,10 +32,12 @@ const items = [
   },
 ]
 
-function getActiveItem(pathname: string = '/') {
-  console.log('getActiveItem pathname:', pathname)
-  const idx = items.findIndex((item) => item.href === pathname)
-  return items[idx]
+function getCurrentItem(path: string = '/') {
+  console.log('path:', path)
+  const idx = items.findIndex((item) => item.href === path)
+  const r = items[idx]
+  console.log('r:', r)
+  return r
 }
 
 export default function NavGroup() {
@@ -38,13 +46,16 @@ export default function NavGroup() {
   // const [activeItem, setActiveItem] = createSignal(items[activeIdx()])
   // const location = useLocation()
   const [currentItem, setCurrentItem] = createSignal(
-    getActiveItem(loc.pathname)
+    getCurrentItem(loc.pathname)
   )
   // const [pathname, setPathname] = createSignal(loc.pathname)
   const [showAll, setShowAll] = createSignal(false)
 
   createEffect(() => {
-    setCurrentItem(getActiveItem(loc.pathname))
+    console.log('prev:', currentItem())
+    setCurrentItem(getCurrentItem(loc.pathname))
+    console.log('new:', currentItem())
+
   })
 
   return (
