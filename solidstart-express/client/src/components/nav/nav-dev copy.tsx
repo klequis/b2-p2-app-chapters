@@ -1,5 +1,5 @@
 import { A } from '@solidjs/router'
-import { createSignal, For, Show, createEffect } from 'solid-js'
+import { createSignal, For, Show, createEffect, createReaction } from 'solid-js'
 import { useLocation } from '@solidjs/router'
 import { ButtonLink } from '~/components/buttons/button-link'
 
@@ -7,6 +7,29 @@ type Item = {
   active: boolean
   text: string
   href: string
+}
+
+const group = {
+  groupName: 'group1',
+  groupDisplayName: 'Group 1',
+  open: true,
+  links: [
+    {
+      text: 'home',
+      href: '/',
+      active: false,
+    },
+    {
+      text: 'about',
+      href: '/about',
+      active: false,
+    },
+    {
+      text: 'users',
+      href: '/users',
+      active: false,
+    },
+  ],
 }
 
 const items: Item[] = [
@@ -41,31 +64,36 @@ function getCurrentItem(path: string = '/') {
 }
 
 export default function NavGroup() {
-  const loc = useLocation()
-  // const [activeIdx, setActiveIdx] = createSignal(getActiveItem())
-  // const [activeItem, setActiveItem] = createSignal(items[activeIdx()])
-  // const location = useLocation()
-  const [currentItem, setCurrentItem] = createSignal(getCurrentItem(loc.pathname))
-  
-  // const [pathname, setPathname] = createSignal(loc.pathname)
-  const [showAll, setShowAll] = createSignal(false)
+  const location = useLocation()
+  const [pathName, setPathname] = createSignal('/')
+  // const [showAll, setShowAll] = createSignal(false)
+  const [buttons, setButtons] = createSignal<Item[]>([])
+
+  const createButtons = () => {
+    
+  }
+    
 
   createEffect(() => {
+    setPathname(location.pathname)
+    console.log('pathname:', pathName())
+    createButtons()
+    // console.log('locReaction:', locReaction())
     // console.log('prev:', currentItem())
-    setCurrentItem(getCurrentItem(loc.pathname))
-    console.log('currentItem:', currentItem())
+    // setCurrentItem(getCurrentItem(loc.pathname))
+    // console.log('currentItem:', currentItem())
     // console.log('new:', currentItem())
-
   })
 
   return (
-    <div class="w-fit border border-gray-300 rounded shadow bg-white overflow-hidden">
+    <div class="w-fit border border-gray-300 rounded shadow bg-white overflow-hidden bg-gray-500">
       <div class="px-2 py-1.5 border-b border-gray-200">
-        <Title />
+        <Title title={pathName()} />
       </div>
 
       <div class="p-2">
-        <Show when={showAll()}>
+        <h1>nav dev</h1>
+        {/* <Show when={showAll()}>
           <div class="flex flex-col gap-1 mb-2">
             <For each={items}>
               {(item, idx) => (
@@ -84,7 +112,7 @@ export default function NavGroup() {
               text="hi"
             />
           </div>
-        </Show>
+        </Show> */}
       </div>
 
       <button
@@ -112,6 +140,6 @@ export default function NavGroup() {
   )
 }
 
-function Title() {
-  return <div class="text-sm font-semibold text-gray-700">Nav Group Title</div>
+function Title(props: { title?: string }) {
+  return <div class="text-sm font-semibold text-gray-700">{props.title}</div>
 }

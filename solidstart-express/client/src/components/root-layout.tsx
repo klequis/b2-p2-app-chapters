@@ -1,21 +1,24 @@
 import { ErrorBoundary, Suspense } from 'solid-js'
-import { Nav } from './nav/nav'
-import type { RouteSectionProps } from '@solidjs/router'
+import type { RouteSectionProps, A } from '@solidjs/router'
 import { Component } from './component/component'
-import NavDev from '~/routes/ui/nav-dev'
-
+// import { Nav } from './nav/nav'
+import NavDev from '~/components/nav/nav-dev'
 
 export function RootLayout(props: RouteSectionProps) {
   return (
     // <div class="max-w-5xl mx-auto px-4">
     <div class="root-layout">
-      <Component filename="components/root-layout.tsx" collapsible={false} isRouteRoot={true}>
+      <Component
+        filename="components/root-layout.tsx"
+        collapsible={false}
+        isRouteRoot={true}
+      >
         {/* <Nav /> */}
         <NavDev />
         <Suspense>
           {/*//TODO: re-enable ErrorBoundary */}
           {/* <ErrorBoundary fallback={<div>ErrorBoundary in RootLayout</div>}> */}
-            {props.children}
+          {props.children}
           {/* </ErrorBoundary> */}
         </Suspense>
       </Component>

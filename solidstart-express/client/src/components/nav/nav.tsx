@@ -108,11 +108,12 @@ function Link(props: { href: string; text: string }) {
 }
 
 export function Nav() {
-  // createEffect(() => {
-  //   console.log('navData:', navStoreData())
-  //   const len = Array.from(navData.groups).length
-  //   console.log('navData groups length:', len)
-  // })
+  createEffect(() => {
+    // console.log('navData:', navStoreData())
+    // const len = Array.from(navData.groups).length
+    // console.log('navData groups length:', len)
+    console.log('store:', store)
+  })
   // const clsNav = `flex flex-row items-start gap-1`
   const clsNav = `flex flex-row items-start gap-1 transition-all duration-700 ease-in-out`
   return (
