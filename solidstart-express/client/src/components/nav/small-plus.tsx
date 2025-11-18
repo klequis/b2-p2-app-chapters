@@ -66,7 +66,7 @@ export function SmallPlus() {
         <div class="bg-gray-300 border border-gray-200 border-t-0 rounded-b p-2 inline-block">
           <div 
             class={`grid ${colNum() === 3 ? 'gap-x-1 gap-y-1' : 'gap-x-2 gap-y-1'}`}
-            style={{ "grid-template-columns": `repeat(${colNum()}, minmax(0, 1fr))` }}
+            style={{ "grid-template-columns": `repeat(${colNum()}, minmax(max-content, 1fr))` }}
           >
             <For each={store.groups[store.openGroup].links}>
               {(link) => (
