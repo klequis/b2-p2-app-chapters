@@ -25,7 +25,7 @@ export function Component(
   }
 
   return (
-    <div class="component" isRouteRoot={props.isRouteRoot ?? false}>
+    <div class="component">
       {/* if is collapsed */}
       <Show when={isCollapsed()}>
         <ComponentTitlebar
@@ -36,11 +36,13 @@ export function Component(
       </Show>
       {/* if not collapsed */}
       <Show when={!isCollapsed()}>
-        <ComponentTitlebar
-          filename={props.filename}
-          isCollapsed={isCollapsed()}
-          toggleCollapse={toggleCollapse}
-        />
+        <Show when={props.isRouteRoot}>
+          <ComponentTitlebar
+            filename={props.filename}
+            isCollapsed={isCollapsed()}
+            toggleCollapse={toggleCollapse}
+          />
+        </Show>
         {props.children}
         {/* <DivInner>{props.children}</DivInner> */}
       </Show>
@@ -58,11 +60,7 @@ function DivOuter(props: { isRouteRoot: boolean; children: any }) {
   return (
     // <div class="component-outer">
     <div class="component">
-      {props.isRouteRoot ? (
-        props.children
-      ) : (
-        props.children
-      )}
+      {props.isRouteRoot ? props.children : props.children}
     </div>
   )
 }

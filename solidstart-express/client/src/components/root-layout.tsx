@@ -19,7 +19,6 @@ export function RootLayout(props: RouteSectionProps) {
       <Component
         filename="components/root-layout.tsx"
         collapsible={false}
-        isRouteRoot={true}
       >
         <Nav />
         {/* <NavDev /> */}

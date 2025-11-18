@@ -68,7 +68,7 @@ export default function Users() {
   // })
 
   return (
-    <Component filename="users/(users).tsx">
+    <Component filename="users/(users).tsx" isRouteRoot>
       <div class="flex justify-between items-center mb-4 gap-2">
         <PageTitle text="Users" />
 
