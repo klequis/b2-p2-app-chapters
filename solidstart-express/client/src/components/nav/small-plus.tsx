@@ -63,7 +63,7 @@ export function SmallPlus() {
       </nav>
       
       <Show when={store.openGroup >= 0}>
-        <div class="bg-slate-600 rounded-b p-2 inline-block">
+        <div id="tmp" class="bg-slate-600 rounded-b p-2 inline-block">
           <div 
             class={`grid ${colNum() === 3 ? 'gap-x-1 gap-y-1' : 'gap-x-2 gap-y-1'}`}
             style={{ "grid-template-columns": `repeat(${colNum()}, minmax(max-content, 1fr))` }}
@@ -72,7 +72,7 @@ export function SmallPlus() {
               {(link) => (
                 <A
                   href={link.href}
-                  class="block px-3 py-1.5 text-xs rounded whitespace-nowrap"
+                  class="block px-2 py-1.5 text-xs rounded whitespace-nowrap border border-slate-700"
                   inactiveClass="text-slate-100 hover:bg-slate-500 hover:text-white"
                   activeClass="text-slate-900 bg-white hover:bg-slate-100"
                   end
