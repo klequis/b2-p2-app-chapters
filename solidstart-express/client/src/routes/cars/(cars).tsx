@@ -10,8 +10,10 @@ import { DisplayCar } from '../../components/display-car'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component/component'
 import { ResetData } from '~/components/reset-data'
+import { ButtonBar } from '~/components/button-bar'
 // tmp utils
 import { log, logFn } from '~/utils'
+import { ButtonLink } from '~/components/buttons/button-link'
 
 export const route = {
   preload() {
@@ -35,9 +37,8 @@ export default function Cars() {
       initialState="open"
       title="Cars List"
     >
-      <div class="flex justify-between items-center mb-4 gap-2">
-        <ResetData dataset="cars" />
-      </div>
+      <ButtonBar right={<ResetData dataset="cars" />} />
+
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch
           fallback={
