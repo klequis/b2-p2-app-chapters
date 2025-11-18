@@ -57,7 +57,7 @@ export function SmallPlus() {
   })
   
   return (
-    <div class="inline-block">
+    <div>
       <nav class="flex flex-row bg-slate-700">
         <For each={navGroups}>{(group, idx) => <Group index={idx()} />}</For>
       </nav>

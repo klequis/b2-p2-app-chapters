@@ -1,6 +1,6 @@
 import { isServer } from 'solid-js/web'
 
-export function getTime(name?: string) {
+export function getTime(name?: string, showIsServer: boolean = false): string {
   const d = new Date()
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
   const month = months[d.getMonth()]
@@ -11,5 +11,11 @@ export function getTime(name?: string) {
   const milliseconds = String(d.getMilliseconds()).padStart(3, '0')
   const formattedTime = `${month} ${day} ${hours}:${minutes}:${seconds}.${milliseconds}`
   const server = isServer ? 'Server' : 'Client'
-  return name ? `${name} | ${server} | ${formattedTime}` : `${server} | ${formattedTime}`
+  return name 
+    ? showIsServer 
+      ? `${name} | ${server} | ${formattedTime}` 
+      : `${name} | ${formattedTime}`
+    : showIsServer
+      ? `${server} | ${formattedTime}`
+      : formattedTime
 }

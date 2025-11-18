@@ -1,6 +1,6 @@
 export { arrayInsertObj } from './array-insert-obj'
 export { arrayReplaceObj } from './array-replace-obj'
-export { getTime } from './get-time'
+export { getTime as getTime } from './get-time'
 export { logTable } from './log-table'
 export { log } from './log'
 export { logFn } from './log-fn'
