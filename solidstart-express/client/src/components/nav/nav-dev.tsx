@@ -69,20 +69,19 @@ function InactiveLinks(props: { idx: number }) {
 
 export default function NavGroup() {
   const [active, setActive] = createSignal(0)
-  const [showAll, setShowAll] = createSignal(false)
+  const [showAll, setShowAll] = createSignal(true)
 
   // createEffect(() => {
   //   console.log('active', active())
   // })
 
   return (
-    <>
+    <div id="tmp" class="bg-orange-200 sm:bg-red-200 md:bg-green-200 lg:bg-blue-200 xl:bg-purple-200 p-4">
       <ActiveLinks idx={active()} />
       <Show when={showAll()}>
         <InactiveLinks idx={active()} />
       </Show>
-      <button onClick={() => setShowAll(!showAll())}>ALL</button>
-    </>
+    </div>
   )
 }
 
