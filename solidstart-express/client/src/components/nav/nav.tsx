@@ -1,18 +1,15 @@
-import { Component } from '../component/component'
 import { Small } from './small'
 import { SmallPlus } from './small-plus'
 
 export function Nav() {
   return (
-    <Component filename="components/nav.tsx" initialState="open" isRouteRoot={false} title="Navigation">
-      <div>
-        <div class="sm:hidden">
-          <Small />
-        </div>
-        <div class="hidden sm:block">
-          <SmallPlus />
-        </div>
+    <div class="rounded-md px-2 py-1.5 mb-4 bg-blue-300 shadow">
+      <div class="sm:hidden">
+        <Small />
       </div>
-    </Component>
+      <div class="hidden sm:block">
+        <SmallPlus />
+      </div>
+    </div>
   )
 }
