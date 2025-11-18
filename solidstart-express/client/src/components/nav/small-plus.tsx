@@ -1,5 +1,5 @@
 import { createEffect, createSignal, For, Show } from 'solid-js'
-import { A } from '@solidjs/router'
+import { A, useLocation } from '@solidjs/router'
 import { createStore } from 'solid-js/store'
 import { navGroups } from './nav-groups'
 
@@ -27,6 +27,13 @@ function setOpen(index: number) {
   }
 }
 
+//* Check if a group contains the active route
+function findGroupWithActiveRoute(pathname: string) {
+  return navGroups.findIndex(group => 
+    group.links.some(link => link.href === pathname)
+  )
+}
+
 function Group(props: { index: number }) {
   const isOpen = () => props.index === store.openGroup
   
@@ -48,6 +55,15 @@ function Group(props: { index: number }) {
 
 export function SmallPlus() {
   const [colNum, setColNum] = createSignal(3)
+  const location = useLocation()
+  
+  // Keep dropdown open if it contains the active route
+  createEffect(() => {
+    const activeGroupIndex = findGroupWithActiveRoute(location.pathname)
+    if (activeGroupIndex !== -1) {
+      setStore('openGroup', activeGroupIndex)
+    }
+  })
   
   createEffect(() => {
     const grp = store.groups[store.openGroup]
