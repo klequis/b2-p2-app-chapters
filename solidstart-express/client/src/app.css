@@ -51,7 +51,7 @@
   }
 
   .component {
-    @apply rounded-md p-3 mb-4 bg-blue-300 shadow;
+    @apply rounded-md p-3 bg-blue-300 shadow;
   }
 
   .root-layout {
