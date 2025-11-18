@@ -1,6 +1,9 @@
 import { For, Show, createSignal, onCleanup, createEffect } from 'solid-js'
 import { A, useLocation } from '@solidjs/router'
 import { navGroups } from './nav-groups'
+import { HamburgerIcon } from '~/icons/hamburger-icon'
+import { DropdownChevron } from '~/icons/dropdown-chevron'
+import { BreadcrumbChevron } from '~/icons/breadcrumb-chevron'
 
 function HamburgerButton(props: { isOpen: boolean; onClick: () => void }) {
   return (
@@ -9,31 +12,7 @@ function HamburgerButton(props: { isOpen: boolean; onClick: () => void }) {
       class="p-2 text-slate-100 hover:bg-slate-600 rounded-md"
       aria-label="Toggle menu"
     >
-      <svg
-        class="w-6 h-6"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <Show
-          when={!props.isOpen}
-          fallback={
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          }
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          />
-        </Show>
-      </svg>
+      <HamburgerIcon isOpen={props.isOpen} />
     </button>
   )
 }
@@ -57,9 +36,7 @@ export function Small() {
         return (
           <>
             {group.displayName}
-            <svg class="w-4 h-4 mx-1 inline" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M9 5l7 7-7 7V5z"/>
-            </svg>
+            <BreadcrumbChevron />
             {activeLink.text}
           </>
         )
@@ -91,31 +68,7 @@ export function Small() {
         class="p-2 text-slate-100 hover:bg-slate-600 rounded-md flex items-center gap-2"
         aria-label="Toggle menu"
       >
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <Show
-            when={!isOpen()}
-            fallback={
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            }
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"
-            />
-          </Show>
-        </svg>
+        <HamburgerIcon isOpen={isOpen()} />
         <span class="text-sm font-medium">{getActiveBreadcrumb()}</span>
       </button>
 
@@ -132,21 +85,7 @@ export function Small() {
                     class="w-full flex justify-between items-center py-1 px-2 text-sm font-semibold text-slate-100 hover:bg-slate-500 rounded"
                   >
                     <span>{group.groupName}</span>
-                    <svg
-                      class={`w-4 h-4 transition-transform ${
-                        activeGroup() === idx() ? 'rotate-180' : ''
-                      }`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
+                    <DropdownChevron isOpen={activeGroup() === idx()} />
                   </button>
 
                   {/* Group Links */}
