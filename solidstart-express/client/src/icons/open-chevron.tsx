@@ -16,18 +16,12 @@ export function OpenChevron(props: {
 
   return (
     <svg
-      class="w-5 h-5 transition-transform"
+      class="w-4 h-4 transition-transform"
       classList={{ [getRotation()]: true }}
-      fill="none"
-      stroke="currentColor"
+      fill="currentColor"
       viewBox="0 0 24 24"
     >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M9 5l7 7-7 7"
-      />
+      <path d="M9 5l7 7-7 7V5z"/>
     </svg>
   )
 }

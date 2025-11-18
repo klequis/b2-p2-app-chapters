@@ -27,7 +27,9 @@ export function ComponentTitlebar(props: {
         <Filename text={props.filename} />
         <span class="text-sm text-gray-600">{currentTime()}</span>
       </div>
-      <OpenChevron direction={props.isCollapsed ? 'left' : 'down'} />
+      <div class="text-white">
+        <OpenChevron direction={props.isCollapsed ? 'left' : 'down'} />
+      </div>
     </div>
   )
 }
