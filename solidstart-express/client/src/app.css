@@ -40,17 +40,19 @@
   }
 
   /* px-2 py-2 */
-  .component-inner {
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(5, 5, 5, 0.4);
-    padding: 10px;
-    margin-bottom: 15px;
-    background-color: white;
+  /*  bg-slate-600 text-gray-900 flex justify-between items-center whitespace-nowrap */
+  .component-outer {
+    @apply bg-green-300 text-gray-900;
   }
 
-  /* .component-header {
-    @apply flex justify-between items-center mb-2;
-  } */
+  /* box-shadow: 0 0 10px rgba(5, 5, 5, 0.4); */
+  .component-inner {
+    @apply rounded-md p-3 mb-4 bg-blue-300 shadow;
+  }
+
+  .component {
+    @apply rounded-md p-3 mb-4 bg-blue-300 shadow;
+  }
 
   .root-layout {
     background-color: #ebebeb;

@@ -19,6 +19,9 @@ export default {
       screens: {
         'sm': '480px',
       },
+      boxShadow: {
+        'DEFAULT': '0 0 10px rgba(5, 5, 5, 0.4)',
+      },
     },
   },
   plugins: [],

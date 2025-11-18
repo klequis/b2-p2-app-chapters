@@ -25,7 +25,7 @@ export function Component(
   }
 
   return (
-    <DivOuter isRouteRoot={props.isRouteRoot ?? false}>
+    <div class="component" isRouteRoot={props.isRouteRoot ?? false}>
       {/* if is collapsed */}
       <Show when={isCollapsed()}>
         <ComponentTitlebar
@@ -41,18 +41,25 @@ export function Component(
           isCollapsed={isCollapsed()}
           toggleCollapse={toggleCollapse}
         />
-        <DivInner>{props.children}</DivInner>
+        {props.children}
+        {/* <DivInner>{props.children}</DivInner> */}
       </Show>
-    </DivOuter>
+    </div>
   )
 }
+
+/*
+   if it is a root it should have a title bar
+   if not a root no title bar
+   DivOuter should have shadow
+*/
 
 function DivOuter(props: { isRouteRoot: boolean; children: any }) {
   return (
     // <div class="component-outer">
-    <div class="component-outer">
+    <div class="component">
       {props.isRouteRoot ? (
-        <div class="component-inner">{props.children}</div>
+        props.children
       ) : (
         props.children
       )}
@@ -60,6 +67,6 @@ function DivOuter(props: { isRouteRoot: boolean; children: any }) {
   )
 }
 
-function DivInner(props: { children: any }) {
-  return <div class="px-2 py-2">{props.children}</div>
-}
+// function DivInner(props: { children: any }) {
+//   return <div class="component">{props.children}</div>
+// }
