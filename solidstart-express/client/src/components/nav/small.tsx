@@ -6,7 +6,7 @@ function HamburgerButton(props: { isOpen: boolean; onClick: () => void }) {
   return (
     <button
       onClick={props.onClick}
-      class="p-2 text-gray-700 hover:bg-gray-100 rounded-md"
+      class="p-2 text-slate-100 hover:bg-slate-600 rounded-md"
       aria-label="Toggle menu"
     >
       <svg
@@ -53,15 +53,15 @@ export function Small() {
 
       {/* Mobile Menu */}
       <Show when={isOpen()}>
-        <div class="absolute top-14 left-0 right-0 bg-white border-b border-gray-200 shadow-lg z-50">
-          <div class="p-4 space-y-2">
+        <div class="absolute top-14 left-0 right-0 bg-slate-600 border-b border-slate-500 shadow-lg z-50">
+          <div class="p-2 space-y-1">
             <For each={navGroups}>
               {(group, idx) => (
-                <div class="border-b border-gray-100 pb-2">
+                <div class="border-b border-slate-500 pb-1">
                   {/* Group Title */}
                   <button
                     onClick={() => toggleGroup(idx())}
-                    class="w-full flex justify-between items-center py-2 px-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded"
+                    class="w-full flex justify-between items-center py-1 px-2 text-sm font-semibold text-slate-100 hover:bg-slate-500 rounded"
                   >
                     <span>{group.groupName}</span>
                     <svg
@@ -83,14 +83,14 @@ export function Small() {
 
                   {/* Group Links */}
                   <Show when={activeGroup() === idx()}>
-                    <div class="pl-4 pt-2 space-y-1">
+                    <div class="pl-3 pt-1 space-y-0.5">
                       <For each={group.links}>
                         {(link) => (
                           <A
                             href={link.href}
-                            class="block py-2 px-3 text-sm rounded"
-                            activeClass="bg-blue-600 text-white"
-                            inactiveClass="text-gray-600 hover:bg-blue-50 hover:text-blue-700"
+                            class="block py-1 px-2 text-sm rounded"
+                            activeClass="bg-white text-slate-900"
+                            inactiveClass="text-slate-100 hover:bg-slate-500 hover:text-white"
                             onClick={() => setIsOpen(false)}
                             end
                           >
