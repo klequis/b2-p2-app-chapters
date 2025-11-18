@@ -1,4 +1,4 @@
-import { For, Show } from 'solid-js'
+import { createEffect, createSignal, For, Show } from 'solid-js'
 import { A } from '@solidjs/router'
 import { createStore } from 'solid-js/store'
 import { navGroups } from './nav-groups'
@@ -32,46 +32,58 @@ function Group(props: { index: number }) {
   
   return (
     <div class="inline-block">
-      <div class={`${isOpen() ? 'bg-white border border-gray-200 rounded shadow-lg' : ''}`}>
-        <button
-          class={`px-2 py-1 text-xs font-medium transition-colors ${
-            isOpen() 
-              ? 'text-blue-600 bg-blue-50 rounded-t' 
-              : 'text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded'
-          }`}
-          onclick={() => setOpen(props.index)}
-        >
-          {store.groups[props.index].groupName}
-        </button>
-        
-        <Show when={isOpen()}>
-          <div class="min-w-[200px]">
-            <div class="py-1 grid grid-cols-1 md:grid-cols-3 gap-x-2">
-              <For each={store.groups[props.index].links}>
-                {(link) => (
-                  <A
-                    href={link.href}
-                    class="block px-3 py-1.5 text-xs hover:bg-blue-50"
-                    inactiveClass="text-gray-700 hover:text-blue-700"
-                    activeClass="text-white bg-blue-600 hover:bg-blue-700"
-                    end
-                  >
-                    {link.text}
-                  </A>
-                )}
-              </For>
-            </div>
-          </div>
-        </Show>
-      </div>
+      <button
+        class={`px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap text-gray-700 ${
+          isOpen() 
+            ? 'bg-gray-300' 
+            : 'hover:text-blue-600'
+        }`}
+        onclick={() => setOpen(props.index)}
+      >
+        {store.groups[props.index].groupName}
+      </button>
     </div>
   )
 }
 
-export function NotPhoneNav() {
+export function SmallPlus() {
+  const [colNum, setColNum] = createSignal(3)
+  
+  createEffect(() => {
+    const grp = store.groups[store.openGroup]
+    if (grp) {
+      setColNum(grp.dropdownCols)
+    }
+  })
+  
   return (
-    <nav class="flex flex-row flex-wrap items-start gap-1">
-      <For each={navGroups}>{(group, idx) => <Group index={idx()} />}</For>
-    </nav>
+    <div class="inline-block">
+      <nav class="flex flex-row bg-gray-200">
+        <For each={navGroups}>{(group, idx) => <Group index={idx()} />}</For>
+      </nav>
+      
+      <Show when={store.openGroup >= 0}>
+        <div class="bg-gray-300 border border-gray-200 border-t-0 rounded-b p-2 inline-block">
+          <div 
+            class={`grid ${colNum() === 3 ? 'gap-x-1 gap-y-1' : 'gap-x-2 gap-y-1'}`}
+            style={{ "grid-template-columns": `repeat(${colNum()}, minmax(0, 1fr))` }}
+          >
+            <For each={store.groups[store.openGroup].links}>
+              {(link) => (
+                <A
+                  href={link.href}
+                  class="block px-3 py-1.5 text-xs rounded whitespace-nowrap"
+                  inactiveClass="text-gray-700 hover:bg-blue-50 hover:text-blue-700"
+                  activeClass="text-white bg-blue-600 hover:bg-blue-700"
+                  end
+                >
+                  {link.text}
+                </A>
+              )}
+            </For>
+          </div>
+        </div>
+      </Show>
+    </div>
   )
 }

@@ -9,6 +9,10 @@ export default {
     {
       pattern: /^btn-(blue|red|green|yellow|gray|indigo|cyan|purple|pink|emerald)-(xs|sm|md|lg)$/,
     },
+    // Grid column classes for dynamic dropdown layouts
+    {
+      pattern: /^grid-cols-(1|2|3|4|5|6)$/,
+    },
   ],
   theme: {
     extend: {

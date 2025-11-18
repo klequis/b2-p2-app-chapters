@@ -38,7 +38,7 @@ function HamburgerButton(props: { isOpen: boolean; onClick: () => void }) {
   )
 }
 
-export function MobileNav() {
+export function Small() {
   const [isOpen, setIsOpen] = createSignal(false)
   const [activeGroup, setActiveGroup] = createSignal<number | null>(null)
 

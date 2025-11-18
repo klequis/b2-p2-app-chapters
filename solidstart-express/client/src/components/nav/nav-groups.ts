@@ -4,6 +4,7 @@ export const navGroups = [
   {
     groupName: 'main',
     displayName: 'Main',
+    dropdownCols: 3,
     links: [
       { text: 'home', href: '/' },
       { text: '/about', href: '/about' }
@@ -12,15 +13,17 @@ export const navGroups = [
   {
     groupName: 'users',
     displayName: '/users:',
+    dropdownCols: 3,
     links: [
       { text: 'Users', href: '/users' },
       { text: 'Add User', href: '/users/add' },
-      { text: 'Users Submission Demo', href: '/users/use-submission-demo' }
+      { text: 'useSubmission Demo', href: '/users/use-submission-demo' }
     ]
   },
   {
     groupName: 'cars',
     displayName: '/cars:',
+    dropdownCols: 3,
     links: [
       { text: 'Cars', href: '/cars' }
     ]
@@ -28,6 +31,7 @@ export const navGroups = [
   {
     groupName: 'actions',
     displayName: '/actions:',
+    dropdownCols: 3,
     links: [
       { text: 'With JS', href: '/actions/with-js' },
       { text: 'No JS', href: '/actions/no-js' },
@@ -37,6 +41,7 @@ export const navGroups = [
   {
     groupName: 'submissions',
     displayName: '/submissions:',
+    dropdownCols: 3,
     links: [
       { text: 'Submissions', href: '/submissions/subs' },
       { text: 'Submission Input', href: '/submissions/sub-input' },
@@ -49,6 +54,7 @@ export const navGroups = [
   {
     groupName: 'errors',
     displayName: '/errors:',
+    dropdownCols: 2,
     links: [
       { text: 'Action Throw', href: '/errors/action-throw' },
       { text: 'Action Try Throw Catch Rethrow', href: '/errors/action-try-throw-catch-rethrow' },
