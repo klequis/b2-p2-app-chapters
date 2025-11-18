@@ -46,30 +46,30 @@
 
 /* yellow */
 .btn-yellow-xs {
-  @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-6 px-2 py-1 text-xs;
+  @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-slate-900 h-6 px-2 py-1 text-xs;
 }
 .btn-yellow-sm {
-  @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-8 px-3 py-1.5 text-sm;
+  @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-slate-900 h-8 px-3 py-1.5 text-sm;
 }
 .btn-yellow-md {
-  @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-10 px-4 py-2 text-base;
+  @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-slate-900 h-10 px-4 py-2 text-base;
 }
 .btn-yellow-lg {
-  @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-gray-900 h-12 px-6 py-2.5 text-lg;
+  @apply inline-flex items-center justify-center rounded-md bg-yellow-400 hover:bg-yellow-500 text-slate-900 h-12 px-6 py-2.5 text-lg;
 }
 
 /* gray */
 .btn-gray-xs {
-  @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-6 px-2 py-1 text-xs;
+  @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-slate-800 h-6 px-2 py-1 text-xs;
 }
 .btn-gray-sm {
-  @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-8 px-3 py-1.5 text-sm;
+  @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-slate-800 h-8 px-3 py-1.5 text-sm;
 }
 .btn-gray-md {
-  @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-10 px-4 py-2 text-base;
+  @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-slate-800 h-10 px-4 py-2 text-base;
 }
 .btn-gray-lg {
-  @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-gray-800 h-12 px-6 py-2.5 text-lg;
+  @apply inline-flex items-center justify-center rounded-md bg-gray-200 hover:bg-gray-400 text-slate-800 h-12 px-6 py-2.5 text-lg;
 }
 
 /* indigo */
@@ -88,16 +88,16 @@
 
 /* cyan */
 .btn-cyan-xs {
-  @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-6 px-2 py-1 text-xs;
+  @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-slate-900 h-6 px-2 py-1 text-xs;
 }
 .btn-cyan-sm {
-  @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-8 px-3 py-1.5 text-sm;
+  @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-slate-900 h-8 px-3 py-1.5 text-sm;
 }
 .btn-cyan-md {
-  @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-10 px-4 py-2 text-base;
+  @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-slate-900 h-10 px-4 py-2 text-base;
 }
 .btn-cyan-lg {
-  @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-gray-900 h-12 px-6 py-2.5 text-lg;
+  @apply inline-flex items-center justify-center rounded-md bg-cyan-400 hover:bg-cyan-600 text-slate-900 h-12 px-6 py-2.5 text-lg;
 }
 
 /* purple */

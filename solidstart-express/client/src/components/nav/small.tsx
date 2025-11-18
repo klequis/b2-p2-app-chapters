@@ -9,7 +9,7 @@ function HamburgerButton(props: { isOpen: boolean; onClick: () => void }) {
   return (
     <button
       onClick={props.onClick}
-      class="p-2 text-slate-100 hover:bg-slate-600 rounded-md"
+      class="p-2 text-slate-700 hover:bg-slate-600 hover:text-slate-100 rounded-md"
       aria-label="Toggle menu"
     >
       <HamburgerIcon isOpen={props.isOpen} />
@@ -65,7 +65,7 @@ export function Small() {
     <div class="mobile-menu-container">
       <button
         onClick={toggleMenu}
-        class="p-2 text-slate-100 hover:bg-slate-600 rounded-md flex items-center gap-2"
+        class="p-2 text-slate-700 hover:bg-slate-600 hover:text-slate-100 rounded-md flex items-center gap-2"
         aria-label="Toggle menu"
       >
         <HamburgerIcon isOpen={isOpen()} />

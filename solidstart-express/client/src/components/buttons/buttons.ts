@@ -68,7 +68,7 @@ const colors: Record<ButtonColors, Color> = {
   },
   gray: {
     border: 'border border-gray-700',
-    textColor: 'text-gray-700',
+    textColor: 'text-slate-700',
     bg: 'bg-gray-300',
   },
   indigo: {

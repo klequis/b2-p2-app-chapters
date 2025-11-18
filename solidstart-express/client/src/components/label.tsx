@@ -33,8 +33,8 @@ export default function Label(props: LabelProps) {
   const [local, others] = splitProps(props, ['check', 'class', 'text'])
   
   const baseClass = local.check 
-    ? 'text-sm font-medium text-gray-700 flex items-center' 
-    : 'block text-sm font-semibold text-gray-700 mb-1'
+    ? 'text-sm font-medium text-slate-700 flex items-center' 
+    : 'block text-sm font-semibold text-slate-700 mb-1'
   const classes = `${baseClass}${local.class ? ` ${local.class}` : ''}`
   
   return (

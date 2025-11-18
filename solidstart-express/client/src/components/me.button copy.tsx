@@ -88,7 +88,7 @@ switch (props.variant) {
   case 'outline-primary': 
     return `${baseClasses} border-2 border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500`
   case 'outline-secondary': 
-    return `${baseClasses} border-2 border-gray-300 text-gray-700 hover:bg-gray-50 focus:ring-gray-500`
+    return `${baseClasses} border-2 border-gray-300 text-slate-700 hover:bg-gray-50 focus:ring-gray-500`
   case 'outline-danger': 
     return `${baseClasses} border-2 border-red-600 text-red-600 hover:bg-red-50 focus:ring-red-500`
   default: 

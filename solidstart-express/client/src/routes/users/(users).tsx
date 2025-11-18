@@ -119,7 +119,7 @@ export default function Users() {
             </Match>
 
             <Match when={users().data.length === 0}>
-              <h3 class="text-gray-600 text-lg font-medium mb-2">
+              <h3 class="text-slate-600 text-lg font-medium mb-2">
                 No users found
               </h3>
             </Match>
