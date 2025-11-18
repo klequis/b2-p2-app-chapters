@@ -3,7 +3,7 @@ import { A, useNavigate, useLocation } from '@solidjs/router'
 import { Component } from '../component/component'
 import { createStore } from 'solid-js/store'
 import { navGroups } from './nav-groups'
-import { MobileNav } from './small'
+import { Small } from './small'
 
 //* Store Data
 function storeData() {
@@ -118,11 +118,11 @@ export function Nav() {
   // const clsNav = `flex flex-row items-start gap-1`
   const clsNav = `flex flex-row items-start gap-1 transition-all duration-700 ease-in-out`
   return (
-    <Component filename="components/nav.tsx" initialState="open">
+    <Component filename="components/nav.tsx" initialState="open" isRouteRoot={false} title="Navigation">
       {/* <nav class={clsNav}>
         <For each={navGroups}>{(group, idx) => <Group index={idx()} />}</For>
       </nav> */}
-      <MobileNav />
+      <Small />
     </Component>
   )
 }

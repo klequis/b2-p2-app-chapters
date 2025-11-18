@@ -116,7 +116,7 @@ export function Nav() {
   // const clsNav = `flex flex-row items-start gap-1`
   const clsNav = `flex flex-row items-start gap-1 transition-all duration-700 ease-in-out`
   return (
-    <Component filename="components/nav.tsx" initialState="open">
+    <Component filename="components/nav.tsx" initialState="open" isRouteRoot={false} title="Navigation">
       <nav class={clsNav}>
         <For each={navGroups}>{(group, idx) => <Group index={idx()} />}</For>
       </nav>
