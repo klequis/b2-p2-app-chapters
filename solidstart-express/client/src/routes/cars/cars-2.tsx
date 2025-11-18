@@ -12,7 +12,6 @@ import { getCars } from '~/client-api/query-action'
 // components
 import { DisplayCar } from '../../components/display-car'
 import { Alert } from '~/components/alert'
-import { PageTitle } from '~/components/page-title'
 import { Component } from '~/components/component/component'
 import { ResetData } from '~/components/reset-data'
 // tmp utils
@@ -38,8 +37,8 @@ export default function Cars() {
       isRouteRoot={true}
       collapsible={true} 
       initialState="open"
+      title="Cars List"
     >
-      <PageTitle text="Cars" />
       <ResetData dataset="cars" />
       <Suspense fallback={<Alert>Loading cars...</Alert>}>
         <Switch

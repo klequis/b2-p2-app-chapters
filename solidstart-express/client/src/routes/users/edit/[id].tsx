@@ -13,7 +13,7 @@ import { logFn, log } from '~/utils'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component/component'
 
-import { Button} from '~/components/buttons/button'
+import { Button } from '~/components/buttons/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -60,7 +60,11 @@ const user: () => QueryResponse<{
 */
   // const sub = useSubmission(updateUser)
   return (
-    <Component filename="users/edit/[id].tsx">
+    <Component
+      filename="users/edit/[id].tsx"
+      isRouteRoot={true}
+      title="Edit User"
+    >
       <h2>Edit User</h2>
       <Show when={!user()}>
         <p>You should never see this because a default value was set</p>
@@ -82,11 +86,7 @@ const user: () => QueryResponse<{
               <p class="form-subtitle">
                 User: {user().data[0].name} (ID: {user().data[0].id})
               </p>
-              <form
-                action={updateUser}
-                method={'post'}
-                novalidate
-              >
+              <form action={updateUser} method={'post'} novalidate>
                 {/* Name Field */}
                 <div class="form-field">
                   <Label for="name" text="Full Name" />
@@ -104,11 +104,7 @@ const user: () => QueryResponse<{
                 {/* Age Field */}
                 <div class="form-field">
                   <Label for="age" text="Age (1-120 years)" />
-                  <input
-                    type="hidden"
-                    name="id"
-                    value={user().data[0].id}
-                  />
+                  <input type="hidden" name="id" value={user().data[0].id} />
                   <input
                     class="form-input"
                     type="number"
@@ -126,16 +122,10 @@ const user: () => QueryResponse<{
                 <div class="form-actions">
                   <Button
                     type="button"
-                    
+                    text="Cancel"
                     onClick={() => window.history.back()}
-                  >
-                    <span class="icon icon-arrow-left icon-me-2"></span>
-                    Cancel
-                  </Button>
-                  <Button type="submit" >
-                    <span class="icon icon-pencil icon-me-2"></span>
-                    Update User
-                  </Button>
+                  />
+                  <Button type="submit" text="Update User" />
                 </div>
               </form>
             </div>

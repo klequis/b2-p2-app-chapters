@@ -86,7 +86,7 @@ export default function SubPending() {
   })
 
   return (
-    <Component filename="submissions/sub-pending.tsx">
+    <Component filename="submissions/sub-pending.tsx" isRouteRoot={true} title="submissions>sub-pending">
       <div class="result-container">
         <h2 class="result-title">sub.pending History</h2>
 

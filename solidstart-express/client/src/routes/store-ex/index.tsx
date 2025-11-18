@@ -1,5 +1,6 @@
 import { createStore } from 'solid-js/store'
 import { createSignal, For } from 'solid-js'
+import { Component } from '~/components/component/component'
 
 type NavGroup = {
   index: number
@@ -68,7 +69,7 @@ function NavGrp(props: { group: NavGroup }) {
 
 export default function NavEx() {
   return (
-    <div>
+    <Component filename="store-ex/index.tsx" isRouteRoot={true} title="Store Example">
       <h1>Hello, {navData.groups[0].displayName}</h1>
       <p>{navData.groups[0].open ? 'Open' : 'Closed'}</p>
       <button
@@ -80,7 +81,7 @@ export default function NavEx() {
       <For each={navData.groups}>
         {(group) => <NavGrp group={group} />}
       </For>
-    </div>
+    </Component>
   )
 }
 

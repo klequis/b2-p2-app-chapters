@@ -8,6 +8,7 @@ import { log, logFn } from '~/utils'
 import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
 import { PageTitle } from '~/components/page-title'
+import { Component } from '~/components/component/component'
 
 export const route = {
   preload() {
@@ -59,7 +60,7 @@ export default function Users() {
   // })
 
   return (
-    <>
+    <Component filename="users/users-2.tsx" isRouteRoot={true} title="Users">
       <PageTitle text="Users" />
       <Switch
         fallback={
@@ -83,7 +84,7 @@ export default function Users() {
           <For each={users().data}>{(u: User) => <DisplayUser user={u} />}</For>
         </Match>
       </Switch>
-    </>
+    </Component>
   )
 }
 

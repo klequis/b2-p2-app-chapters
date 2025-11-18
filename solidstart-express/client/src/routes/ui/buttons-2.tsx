@@ -5,13 +5,11 @@ import { EditIcon } from '~/icons/edit-icon'
 import { A } from '@solidjs/router'
 import { getAllButtonColors, type ButtonColors, type ButtonSizes } from '~/components/buttons/buttons'
 import { Button } from '~/components/buttons/button'
-import { Title } from '@solidjs/meta'
 
 export default function Buttons2() {
 
   return (
-    <Component filename="src/routes/ui/buttons-2.tsx">
-      <Title>Buttons 2</Title>
+    <Component filename="src/routes/ui/buttons-2.tsx" isRouteRoot={true} title="ui>buttons-2">
       <div class="p-8 space-y-8">
         {/* Regular Buttons (shorthand classes: btn-{color}-{size}) */}
         <section>

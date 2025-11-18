@@ -27,7 +27,7 @@ export default function SubResult() {
     // console.log('sub.error:', JSON.stringify(sub.error?.message, null, 2))
   })
   return (
-    <Component filename="submissions/sub-error.tsx">
+    <Component filename="submissions/sub-error.tsx" isRouteRoot={true} title="submissions>sub-error">
       <div class="result-container">
         {/* <ErrorBoundary fallback={(err) => (
         <Alert mode="danger">
@@ -96,10 +96,7 @@ export default function SubResult() {
 
                     {/* Submit Button */}
                     <div class="d-flex justify-content-center pt-3 border-top">
-                      <Button>
-                        <span class="icon icon-exclamation-octagon icon-me-2"></span>
-                        Submit Form (Will Error)
-                      </Button>
+                      <Button type="submit" text="Submit Form (Will Error)" />
                     </div>
                   </form>
                 </div>

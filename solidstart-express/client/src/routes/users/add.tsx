@@ -7,9 +7,7 @@ import { logSubmission } from '~/utils/log-submission'
 import { logSubmissionProxy } from '~/utils/log-submission-proxy'
 import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component/component'
-
-import { PageTitle } from '~/components/page-title'
-import { Button} from '~/components/buttons/button'
+import { Button } from '~/components/buttons/button'
 import Label from '~/components/label'
 
 /*
@@ -43,13 +41,12 @@ export default function AddUser() {
     }
   })
   return (
-    <Component filename="users/add.tsx">
+    <Component filename="users/add.tsx" isRouteRoot={true} title="Add User">
       <div class="form-container">
-        <h1 class="form-title">Add User</h1>
+        {/* //TODO: This should be class 'form-title' but that class needs to be
+        //TODO: modified first to be what form-subtitle is now. */}
         <p class="form-subtitle">Enter user details below</p>
-
         <Alert />
-
         <form action={addUser} method={'post'} novalidate>
           {/* Name Field */}
           <div class="form-field">
@@ -83,16 +80,10 @@ export default function AddUser() {
           <div class="form-actions">
             <Button
               type="button"
-              
+              text="Cancel"
               onClick={() => window.history.back()}
-            >
-              <span class="icon icon-arrow-left icon-me-2"></span>
-              Cancel
-            </Button>
-            <Button type="submit" >
-              <span class="icon icon-person-plus icon-me-2"></span>
-              Add User
-            </Button>
+            />
+            <Button type="submit" text="Add User" />
           </div>
         </form>
       </div>

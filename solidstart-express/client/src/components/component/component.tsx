@@ -1,5 +1,7 @@
+import { Title } from '@solidjs/meta'
 import { ParentProps, Show, createSignal } from 'solid-js'
 import { ComponentTitlebar } from '~/components/component/component-titlebar'
+import { PageTitle } from '~/components/page-title'
 
 /**
  * @filename The filename to display in the title bar
@@ -11,9 +13,11 @@ import { ComponentTitlebar } from '~/components/component/component-titlebar'
 export function Component(
   props: {
     filename: string
+    title: string
     collapsible?: boolean
     initialState?: 'open' | 'closed' // Defaults to 'open'
-    isRouteRoot?: boolean
+    isRouteRoot?: boolean,
+    // pageTitle?: string
   } & ParentProps
 ) {
   const [isCollapsed, setIsCollapsed] = createSignal(
@@ -26,7 +30,7 @@ export function Component(
 
   return (
     <div class="component">
-      {/* if is collapsed */}
+      {/*//* when closed */}
       <Show when={isCollapsed()}>
         <ComponentTitlebar
           filename={props.filename}
@@ -34,7 +38,7 @@ export function Component(
           toggleCollapse={toggleCollapse}
         />
       </Show>
-      {/* if not collapsed */}
+      {/*//* when open */}
       <Show when={!isCollapsed()}>
         <Show when={props.isRouteRoot}>
           <ComponentTitlebar
@@ -42,9 +46,10 @@ export function Component(
             isCollapsed={isCollapsed()}
             toggleCollapse={toggleCollapse}
           />
+          <Title>{props.title}</Title>
         </Show>
+   
         {props.children}
-        {/* <DivInner>{props.children}</DivInner> */}
       </Show>
     </div>
   )
@@ -56,14 +61,14 @@ export function Component(
    DivOuter should have shadow
 */
 
-function DivOuter(props: { isRouteRoot: boolean; children: any }) {
-  return (
-    // <div class="component-outer">
-    <div class="component">
-      {props.isRouteRoot ? props.children : props.children}
-    </div>
-  )
-}
+// function DivOuter(props: { isRouteRoot: boolean; children: any }) {
+//   return (
+//     // <div class="component-outer">
+//     <div class="component">
+//       {props.isRouteRoot ? props.children : props.children}
+//     </div>
+//   )
+// }
 
 // function DivInner(props: { children: any }) {
 //   return <div class="component">{props.children}</div>

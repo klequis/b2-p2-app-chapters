@@ -19,7 +19,7 @@ export default function SubUrl() {
   })
   
   return (
-    <Component filename="submissions/sub-url.tsx">
+    <Component filename="submissions/sub-url.tsx" isRouteRoot={true} title="submissions>sub-url">
       <div class="result-container">
       <h2 class="result-title">sub.url</h2>
       

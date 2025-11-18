@@ -3,12 +3,12 @@ import { Component } from '~/components/component/component'
 import { PageTitle } from '~/components/page-title'
 // ?? import { clientOnly } from '@solidjs/start'
 import { Button } from '~/components/buttons/button'
-import Label from '../../csomponents/label'
+import Label from '~/components/label'
 
 export default function WithJs() {
   let formRef!: HTMLFormElement
   return (
-    <Component filename="actions/with-js.tsx">
+    <Component filename="actions/with-js.tsx" isRouteRoot={true} title="Add User (With JS)">
       <PageTitle text="With .js files" />
       <form
         ref={formRef}

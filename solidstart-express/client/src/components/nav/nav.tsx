@@ -4,7 +4,7 @@ import { SmallPlus } from './small-plus'
 
 export function Nav() {
   return (
-    <Component filename="components/nav.tsx" initialState="open">
+    <Component filename="components/nav.tsx" initialState="open" isRouteRoot={false} title="Navigation">
       <div>
         <div class="sm:hidden">
           <Small />

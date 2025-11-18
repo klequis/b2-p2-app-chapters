@@ -1,6 +1,5 @@
 import {
   createAsyncStore,
-  useNavigate,
   RouteDefinition,
   useSubmission,
 } from '@solidjs/router'
@@ -10,7 +9,6 @@ import { getUsers, deleteUser } from '~/client-api/query-action'
 import { DisplayUser } from '~/components/display-user'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component/component'
-import { PageTitle } from '~/components/page-title'
 import { ResetData } from '~/components/reset-data'
 // tmp utils
 import { logSubmission } from '~/utils/log-submission'
@@ -68,10 +66,8 @@ export default function Users() {
   // })
 
   return (
-    <Component filename="users/(users).tsx" isRouteRoot>
+    <Component filename="users/(users).tsx" isRouteRoot={true} title="Users">
       <div class="flex justify-between items-center mb-4 gap-2">
-        <PageTitle text="Users" />
-
         {/* //TODO: add user functionality */}
         <ButtonLink href="/users/add" text="Add User" color="green" />
         <button class="btn">Red</button>

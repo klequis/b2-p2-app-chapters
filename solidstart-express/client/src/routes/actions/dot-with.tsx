@@ -12,7 +12,7 @@ export default function DotWith() {
   //   log('blue', 'DeleteUser|props:', props)
   // })
   return (
-    <Component filename="actions/dot-with.tsx">
+    <Component filename="actions/dot-with.tsx" isRouteRoot={true} title="`action.with`">
       <form action={deleteCar.with(carId())} method="post">
         <input name="carId" value={carId() ?? ''} />
         <Button type="submit" size="sm" text="Delete Car 1" />

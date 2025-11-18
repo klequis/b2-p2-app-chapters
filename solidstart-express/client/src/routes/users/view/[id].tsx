@@ -33,7 +33,7 @@ export default function User() {
   })
 
   return (
-    <Component filename="users/view/[id].tsx">
+    <Component filename="users/view/[id].tsx" isRouteRoot={true} title="View User">
       <h2>User Detail</h2>
       <Show when={user().data.length > 0} fallback={<p>Loading...</p>}>
         <div>

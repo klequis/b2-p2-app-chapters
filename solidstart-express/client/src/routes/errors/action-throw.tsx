@@ -4,7 +4,6 @@ import { useSubmission } from '@solidjs/router'
 import { createEffect } from 'solid-js'
 import { actionThrow } from '~/client-api/query-action'
 import { Component } from '~/components/component/component'
-import { PageTitle } from '~/components/page-title'
 import { Button } from '~/components/buttons/button'
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
@@ -14,8 +13,7 @@ import FormTitle from '~/components/FormTitle'
 
 export default function ActionThrow() {
   return (
-    <Component filename="errors/action-throw.tsx">
-      <PageTitle text="action>throw" />
+    <Component filename="errors/action-throw.tsx" isRouteRoot={true} title="action>throw">
       <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
           <div class="card shadow-sm border border-danger">

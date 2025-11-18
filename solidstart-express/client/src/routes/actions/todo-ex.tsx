@@ -13,7 +13,7 @@ export default function TodoEx() {
   let formRef!: HTMLFormElement
 
   return (
-    <Component filename="actions/todo-ex.tsx">
+    <Component filename="actions/todo-ex.tsx" isRouteRoot={true} title="Add User (No Redirect)">
       <section class="user-form">
         <header class="header">
           <PageTitle text="Add User" />

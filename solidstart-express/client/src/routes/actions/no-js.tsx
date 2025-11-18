@@ -5,7 +5,7 @@ import { addUser } from '~/client-api/query-action'
 
 export default function NoJSAction() {
   return (
-    <Component filename="routes/actions/no-js.tsx">
+    <Component filename="routes/actions/no-js.tsx" isRouteRoot={true} title="Add User (No JS)">
       <div class="form-container">
         <h1 class="form-title">Add User (No JS)</h1>
         <p class="form-subtitle">This form works without JavaScript enabled</p>

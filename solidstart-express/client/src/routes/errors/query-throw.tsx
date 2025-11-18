@@ -14,8 +14,7 @@ import { log, logFn } from '~/utils'
 import { DisplayUser } from '~/components/display-user'
 import { User } from '~/types'
 import { Alert } from "~/components/alert";
-import { Filename } from "~/components/filename";
-import { PageTitle } from "~/components/page-title";
+import { Component } from '~/components/component/component'
 
 //* Result
 
@@ -27,8 +26,8 @@ export default function QueryThrow() {
   })
 
   return (
-    <div>
-      <PageTitle text="query>throw" />
+    <Component filename="errors/query-throw.tsx" isRouteRoot={true} title="query>throw">
+      
 
       <Suspense
         fallback={
@@ -64,7 +63,7 @@ export default function QueryThrow() {
           </Switch>
         </ErrorBoundary>
       </Suspense>
-    </div>
+    </Component>
   )
 }
 

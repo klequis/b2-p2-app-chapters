@@ -38,7 +38,7 @@ export default function SubInput() {
     }
   })
   return (
-    <Component filename="submissions/sub-input.tsx">
+    <Component filename="submissions/sub-input.tsx" isRouteRoot={true} title="submissions>sub-input">
       <div class="result-container">
       <h2 class="result-title">sub.input</h2>
       <div class="row justify-content-center mb-4">

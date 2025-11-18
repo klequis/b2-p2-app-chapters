@@ -1,6 +1,5 @@
 import { For } from 'solid-js'
 import { Component } from '~/components/component/component'
-import { Title } from '@solidjs/meta'
 
 type Color = {
   name: string
@@ -424,8 +423,7 @@ function ColorGroup(props: { group: ColorGroup }) {
 export default function Colors() {
   // style={{backgroundColor:`${color}`}}
   return (
-    <Component filename="src/routes/ui/colors-2.tsx">
-      <Title>Colors 2</Title>
+    <Component filename="src/routes/ui/colors-2.tsx" isRouteRoot={true} title="ui>colors-2">
       <div class="p-4">
         <div class="mb-8">
           <div class="text-sm font-medium mb-2">Special Colors</div>

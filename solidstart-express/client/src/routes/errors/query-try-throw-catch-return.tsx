@@ -16,7 +16,6 @@ import { Alert } from '~/components/alert'
 import { User } from '~/types'
 import { Component } from '~/components/component/component'
 
-import { PageTitle } from '~/components/page-title'
 
 export default function QueryTryThrowCatchReturn() {
   const users = createAsyncStore(() => throwQueryTryCatchReturn(), {
@@ -24,8 +23,7 @@ export default function QueryTryThrowCatchReturn() {
   })
 
   return (
-    <Component filename="errors/query-try-throw-catch-return.tsx">
-      <PageTitle text="query>try>throw>catch>return" />
+    <Component filename="errors/query-try-throw-catch-return.tsx" isRouteRoot={true} title="query>try>throw>catch>return">
       <Suspense
         fallback={
           <h2 class="text-success">Suspense: Loading users...</h2>
