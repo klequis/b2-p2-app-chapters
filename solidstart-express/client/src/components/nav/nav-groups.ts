@@ -12,7 +12,7 @@ export const navGroups = [
   },
   {
     groupName: 'users',
-    displayName: '/users:',
+    displayName: 'Users',
     dropdownCols: 3,
     links: [
       { text: 'Users', href: '/users' },
@@ -22,7 +22,7 @@ export const navGroups = [
   },
   {
     groupName: 'cars',
-    displayName: '/cars:',
+    displayName: 'Cars',
     dropdownCols: 3,
     links: [
       { text: 'Cars', href: '/cars' }
@@ -30,7 +30,7 @@ export const navGroups = [
   },
   {
     groupName: 'actions',
-    displayName: '/actions:',
+    displayName: 'Actions',
     dropdownCols: 3,
     links: [
       { text: 'With JS', href: '/actions/with-js' },
@@ -40,7 +40,7 @@ export const navGroups = [
   },
   {
     groupName: 'submissions',
-    displayName: '/submissions:',
+    displayName: 'Submissions',
     dropdownCols: 3,
     links: [
       { text: 'Submissions', href: '/submissions/subs' },
@@ -53,7 +53,7 @@ export const navGroups = [
   },
   {
     groupName: 'errors',
-    displayName: '/errors:',
+    displayName: 'Errors',
     dropdownCols: 2,
     links: [
       { text: 'Action Throw', href: '/errors/action-throw' },
