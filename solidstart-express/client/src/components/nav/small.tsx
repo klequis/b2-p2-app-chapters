@@ -1,4 +1,4 @@
-import { For, Show, createSignal } from 'solid-js'
+import { For, Show, createSignal, onCleanup } from 'solid-js'
 import { A } from '@solidjs/router'
 import { navGroups } from './nav-groups'
 
@@ -47,8 +47,24 @@ export function Small() {
     setActiveGroup(activeGroup() === index ? null : index)
   }
 
+  // Close menu when clicking outside
+  const handleClickOutside = (event: MouseEvent) => {
+    const target = event.target as HTMLElement
+    if (isOpen() && !target.closest('.mobile-menu-container')) {
+      setIsOpen(false)
+    }
+  }
+
+  // Add event listener when menu is open
+  if (typeof window !== 'undefined') {
+    document.addEventListener('click', handleClickOutside)
+    onCleanup(() => {
+      document.removeEventListener('click', handleClickOutside)
+    })
+  }
+
   return (
-    <div>
+    <div class="mobile-menu-container">
       <HamburgerButton isOpen={isOpen()} onClick={toggleMenu} />
 
       {/* Mobile Menu */}
