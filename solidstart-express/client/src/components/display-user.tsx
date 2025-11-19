@@ -54,7 +54,7 @@ export function DisplayUser(props: { user: User }) {
               {/* "Hello" */}
               {/* <Camera color="red" size={48} /> */}
               {/* style="width: 1em; height: 1em"  */}
-              <Trash2 class="lucide-icon" color="red"/>
+              <Trash2 class="lucide-icon" />
             </button>
           </form>
 

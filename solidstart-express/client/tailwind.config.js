@@ -27,6 +27,7 @@ export default {
   plugins: [
     function({ addComponents }) {
       addComponents({
+        
         '.btn': {
           '@apply inline-flex items-center justify-center rounded-md font-medium transition-colors': {},
         },
