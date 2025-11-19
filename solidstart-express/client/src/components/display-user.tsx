@@ -1,13 +1,10 @@
 import { useSubmission } from '@solidjs/router'
 import type { User } from '~/types'
 import { deleteUser } from '~/client-api/query-action'
-import { DeleteIcon } from '~/icons/delete-icon'
 import { Link } from './link'
 import { Show, createEffect, createSignal } from 'solid-js'
-// import Trash2 from 'lucide-solid/icons/trash-2'
 import Pencil from 'lucide-solid/icons/pencil'
 import Trash2 from 'lucide-solid/icons/trash-2'
-// import { LIcon } from '~/routes/ui/lucide-icon'
 
 {
   /* <Trash2 /> */

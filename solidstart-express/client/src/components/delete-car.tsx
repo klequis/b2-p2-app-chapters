@@ -1,17 +1,16 @@
 import { deleteCar } from '~/client-api/query-action'
-import { Button } from '~/components/buttons/button'
 import { log } from '~/utils'
 import { createEffect } from 'solid-js'
-import { ButtonIcon } from './buttons/button-icon'
+import Trash2 from 'lucide-solid/icons/trash-2'
 
 export function DeleteCar(props: { id: number }) {
-  createEffect(() => {
-    log('blue', 'DeleteCar|props:', props)
-  })
+  // createEffect(() => {
+  //   log('blue', 'DeleteCar|props:', props)
+  // })
   return (
     <form action={deleteCar.with(props.id)} method="post">
-      <button class="btn-icon btn-red btn-xs" type="submit" title="Delete car" aria-label="Delete car">
-        <span class="icon icon-trash"></span>
+      <button class="lucide-btn" type="submit" title="Delete car" aria-label="Delete car">
+        <Trash2 />
       </button>
     </form>
   )
