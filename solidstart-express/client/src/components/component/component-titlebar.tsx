@@ -18,7 +18,7 @@ export function ComponentTitlebar(props: {
   return (
     <div
       // class="component-titlebar bg-slate-600 flex justify-between items-center whitespace-nowrap"
-      class="flex justify-between items-center whitespace-nowrap"
+      class="mb-2 pb-0.5 bg-slate-600 rounded-t-md flex justify-between items-center whitespace-nowrap"
       onClick={(e) => {
         e.stopPropagation() // Prevent event bubbling
         props.toggleCollapse()

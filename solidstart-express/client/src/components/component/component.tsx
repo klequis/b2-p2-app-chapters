@@ -5,8 +5,9 @@ import { PageTitle } from '~/components/page-title'
 
 /**
  * @filename The filename to display in the title bar
+ * @title The title to set for the browser tab
  * @collapsible Whether the component is collapsible (default: true)
- * @defaultCollapsed The default collapsed state ('open' or 'closed', default: 'open')
+ * @initialState The initial collapsed state ('open' or 'closed', default: 'open')
  * @isRouteRoot Set to `true` when the component is the top-level route component. When true
  * the component will be rendered inside a centered max-width container. Defaults to false.
  */
@@ -16,8 +17,7 @@ export function Component(
     title: string
     collapsible?: boolean
     initialState?: 'open' | 'closed' // Defaults to 'open'
-    isRouteRoot?: boolean,
-    // pageTitle?: string
+    isRouteRoot?: boolean
   } & ParentProps
 ) {
   const [isCollapsed, setIsCollapsed] = createSignal(
@@ -29,47 +29,17 @@ export function Component(
   }
 
   return (
-    <div class="component">
-      {/*//* when closed */}
-      <Show when={isCollapsed()}>
-        <ComponentTitlebar
-          filename={props.filename}
-          isCollapsed={isCollapsed()}
-          toggleCollapse={toggleCollapse}
-        />
-      </Show>
+    <div id="component" class="rounded-md ml-1 mr-1 pb-2 shadow">
+      <Title>{props.title}</Title>
+      <ComponentTitlebar
+        filename={props.filename}
+        isCollapsed={isCollapsed()}
+        toggleCollapse={toggleCollapse}
+      />
       {/*//* when open */}
-      <Show when={!isCollapsed()}>
-        <Show when={props.isRouteRoot}>
-          <ComponentTitlebar
-            filename={props.filename}
-            isCollapsed={isCollapsed()}
-            toggleCollapse={toggleCollapse}
-          />
-          <Title>{props.title}</Title>
-        </Show>
-   
-        {props.children}
-      </Show>
+      <div class="pl-1 pr-1">
+        <Show when={!isCollapsed()}>{props.children}</Show>
+      </div>
     </div>
   )
 }
-
-/*
-   if it is a root it should have a title bar
-   if not a root no title bar
-   DivOuter should have shadow
-*/
-
-// function DivOuter(props: { isRouteRoot: boolean; children: any }) {
-//   return (
-//     // <div class="component-outer">
-//     <div class="component">
-//       {props.isRouteRoot ? props.children : props.children}
-//     </div>
-//   )
-// }
-
-// function DivInner(props: { children: any }) {
-//   return <div class="component">{props.children}</div>
-// }

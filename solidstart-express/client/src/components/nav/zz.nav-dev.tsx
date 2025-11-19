@@ -76,7 +76,7 @@ export default function NavGroup() {
   // })
 
   return (
-    <div id="tmp" class="bg-orange-200 sm:bg-red-200 md:bg-green-200 lg:bg-blue-200 xl:bg-purple-200 p-4">
+    <div class="bg-orange-200 sm:bg-red-200 md:bg-green-200 lg:bg-blue-200 xl:bg-purple-200 p-4">
       <ActiveLinks idx={active()} />
       <Show when={showAll()}>
         <InactiveLinks idx={active()} />
