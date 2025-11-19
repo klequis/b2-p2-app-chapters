@@ -28,10 +28,10 @@ export default {
     function({ addComponents }) {
       addComponents({
         '.lucide-icon': {
-          '@apply w-5 h-5 text-white': {},
+          '@apply w-3 h-3 text-white': {},
         },
         '.lucide-btn': {
-          '@apply bg-red-600 p-1 rounded-lg': {},
+          '@apply bg-red-600 p-1 rounded-md': {},
         },
         '.btn': {
           '@apply inline-flex items-center justify-center rounded-md font-medium transition-colors': {},

@@ -1,17 +1,16 @@
 import { For, Show } from 'solid-js'
-import { OpenChevron } from '~/icons/open-chevron'
+import ChevronRight from 'lucide-solid/icons/chevron-right';
 
 function Segment(props: { segment: string; lastSegment: boolean }) {
   return (
     <div
-      class={`inline-flex items-center ${
-        props.lastSegment ? 'text-white font-bold' : 'text-gray-200'
-      }`}
+      class={`inline-flex items-baseline`}
     >
       {props.segment}
       <Show when={!props.lastSegment}>
         {/* <OpenChevron direction="right" /> */}
-        <span>&nbsp;&gt;&nbsp;</span>
+        {/* <span>&nbsp;&gt;&nbsp;</span> */}
+        <ChevronRight strokeWidth={2} />
       </Show>
     </div>
   )
@@ -20,22 +19,21 @@ function Segment(props: { segment: string; lastSegment: boolean }) {
 export function Filename(props: { text: string }) {
   // Only change the text to look like breadcrumbs, keep original styling
   const segments = props.text.split('/').filter(Boolean)
+  // font-medium 
   return (
     <>
       {/* <OpenChevronRight direction="right" /> */}
       <div
-        id="filename-01"
-        // class="filename text-white tracking-wide text-[1.1rem] flex items-center"
-        class="filename text-white tracking-wide text-[0.9rem] flex items-center"
+        // sclass="text-white inline-flex items-baseline"
+        // class="mt-[0.1rem] mb-[0.1rem] tracking-wide text-[0.9rem] flex items-center"
       >
-        <For each={segments}>
+        <div class="flex">one <ChevronRight class="m-0 p-0 h-3" strokeWidth={2} /></div>
+        {/* <For each={segments}>
           {(segment, idx) => (
-            <Segment
-              segment={segment}
-              lastSegment={idx() === segments.length - 1}
-            />
+            <div class="inline-flex items-baseline">{segment} <div><ChevronRight class="m-0 p-0" strokeWidth={2} /></div></div>
+            
           )}
-        </For>
+        </For> */}
       </div>
     </>
   )

@@ -4,7 +4,7 @@ import type {DataCollections} from '~/types';
 export function ResetData(props: { dataset: DataCollections }) {
   return (
     <form action={resetData.with(props.dataset)} method="post">
-      <button type="submit" class="btn btn-sm btn-red">
+      <button type="submit"  class="btn btn-xs btn-red">
         Reset Users
       </button>
     </form>

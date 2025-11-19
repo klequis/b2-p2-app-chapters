@@ -67,7 +67,7 @@ export default function Users() {
         right={
           <>
             {/* <a class="btn btn-green btn-xs" href="/users/add">Add User</a> */}
-            <button class="btn btn-blue btn-sm">
+            <button class="btn btn-blue btn-xs">
               <A href="/users/add">Add User</A>
             </button>
             <ResetData dataset="users" />

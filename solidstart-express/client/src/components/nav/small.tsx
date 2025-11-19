@@ -1,21 +1,10 @@
 import { For, Show, createSignal, onCleanup, createEffect } from 'solid-js'
 import { A, useLocation } from '@solidjs/router'
 import { navGroups } from './nav-groups'
-import { HamburgerIcon } from '~/icons/hamburger-icon'
-import { DropdownChevron } from '~/icons/dropdown-chevron'
+// import { DropdownChevron } from '~/icons/dropdown-chevron'
 import { BreadcrumbChevron } from '~/icons/breadcrumb-chevron'
-
-function HamburgerButton(props: { isOpen: boolean; onClick: () => void }) {
-  return (
-    <button
-      onClick={props.onClick}
-      class="px-2 py-0.5 text-slate-700 hover:bg-slate-600 hover:text-slate-100 rounded-md"
-      aria-label="Toggle menu"
-    >
-      <HamburgerIcon isOpen={props.isOpen} />
-    </button>
-  )
-}
+import Menu from 'lucide-solid/icons/menu';
+import ChavronDown from 'lucide-solid/icons/chevron-down';
 
 export function Small() {
   const [isOpen, setIsOpen] = createSignal(false)
@@ -68,7 +57,7 @@ export function Small() {
         class="px-2 py-0.5 text-slate-700 hover:bg-slate-600 hover:text-slate-100 rounded-md flex items-center gap-2"
         aria-label="Toggle menu"
       >
-        <HamburgerIcon isOpen={isOpen()} />
+        <Menu class="text-slate-700 hover:text-white" />
         <span class="text-sm font-medium">{getActiveBreadcrumb()}</span>
       </button>
 
@@ -85,7 +74,14 @@ export function Small() {
                     class="w-full flex justify-between items-center py-1 px-2 text-sm font-semibold text-slate-100 hover:bg-slate-500 rounded"
                   >
                     <span>{group.groupName}</span>
-                    <DropdownChevron isOpen={activeGroup() === idx()} />
+                    {/* <DropdownChevron isOpen={activeGroup() === idx()} /> */}
+                    <ChavronDown
+                      // fill="yellow"
+                      // strokeWidth={0}
+                      class={`transform transition-transform duration-200 ${
+                        activeGroup() === idx() ? 'rotate-180' : ''
+                      }`}
+                    />
                   </button>
 
                   {/* Group Links */}
