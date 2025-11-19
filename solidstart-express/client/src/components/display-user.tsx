@@ -4,10 +4,14 @@ import { deleteUser } from '~/client-api/query-action'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { Link } from './link'
 import { Show, createEffect, createSignal } from 'solid-js'
-import Trash2 from 'lucide-solid/icons/trash-2'
+// import Trash2 from 'lucide-solid/icons/trash-2'
 import Pencil from 'lucide-solid/icons/pencil'
+import Trash2 from 'lucide-solid/icons/trash-2'
+// import { LIcon } from '~/routes/ui/lucide-icon'
 
-{/* <Trash2 /> */}
+{
+  /* <Trash2 /> */
+}
 export function DisplayUser(props: { user: User }) {
   const sub = useSubmission(deleteUser)
   const [deleting, setDeleting] = createSignal(
@@ -35,25 +39,16 @@ export function DisplayUser(props: { user: User }) {
       <td class="py-1 px-2">
         {/* Constrain actions column width and keep buttons compact */}
         <div class="btn-cell">
-          <button
+          {/* <button
             class="btn-icon btn-blue btn-xs"
             title="Edit user"
             aria-label="Edit user"
           >
             <Pencil />
-          </button>
+          </button> */}
           <form action={deleteUser.with(props.user.id)} method="post">
-            
-            <button
-              // class="btn-icon btn-red btn-xs"
-              type="submit"
-              title="Delete user"
-              aria-label="Delete user"
-            >
-              {/* <DeleteIcon /> */}
-              {/* "Hello" */}
-              {/* <Camera color="red" size={48} /> */}
-              {/* style="width: 1em; height: 1em"  */}
+            {/* <LIcon /> */}
+            <button class="lucide-btn">
               <Trash2 class="lucide-icon" />
             </button>
           </form>

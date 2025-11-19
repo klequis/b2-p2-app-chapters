@@ -27,12 +27,17 @@ export default {
   plugins: [
     function({ addComponents }) {
       addComponents({
-        
+        '.lucide-icon': {
+          '@apply w-5 h-5 text-white': {},
+        },
+        '.lucide-btn': {
+          '@apply bg-red-600 p-1 rounded-lg': {},
+        },
         '.btn': {
           '@apply inline-flex items-center justify-center rounded-md font-medium transition-colors': {},
         },
         '.btn-icon': {
-          '@apply p-1 w-auto h-auto min-w-0 min-h-0 leading-none': {},
+          '@apply rounded-sm p-1 w-auto h-auto min-w-0 min-h-0 leading-none': {},
         },
         '.btn-xs': {
           '@apply px-2 py-1 text-xs': {},
