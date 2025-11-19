@@ -13,7 +13,7 @@ import { logFn, log } from '~/utils'
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component/component'
 
-import { Button } from '~/components/buttons/button'
+
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -120,12 +120,12 @@ const user: () => QueryResponse<{
 
                 {/* Submit Button */}
                 <div class="form-actions">
-                  <Button
-                    type="button"
-                    text="Cancel"
-                    onClick={() => window.history.back()}
-                  />
-                  <Button type="submit" text="Update User" />
+                  <button type="button" class="btn btn-gray btn-md" onClick={() => window.history.back()}>
+                    Cancel
+                  </button>
+                  <button type="submit" class="btn btn-blue btn-md">
+                    Update User
+                  </button>
                 </div>
               </form>
             </div>
@@ -197,12 +197,8 @@ return (
             </div>
           </div>
           <div class="d-flex justify-content-end gap-2 mt-3">
-                        <Button type="button" >
-              Cancel
-            </Button>
-            <Button type="submit" >
-              Update User
-            </Button>
+                        <button type="button" class="btn btn-gray btn-md">Cancel</button>
+            <button type="submit" class="btn btn-blue btn-md">Update User</button>
           </div>
         </form>
       </Show>

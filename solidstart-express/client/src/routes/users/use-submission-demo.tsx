@@ -5,7 +5,7 @@ import StateSnapshot from '~/components/submission-demo/state-snapshot'
 import { Component } from '~/components/component/component'
 
 import { PageTitle } from '~/components/page-title'
-import { Button } from '~/components/buttons/button'
+
 import Label from '../../components/label'
 
 /**
@@ -211,14 +211,13 @@ export default function NewComponent2() {
 
             <div class="d-flex gap-2">
               <Show when={typeof sub.clear === 'function'}>
-                <Button
-                  size="sm"
-                  text="Clear All"
+                <button
                   type="button"
+                  class="btn btn-gray btn-sm"
                   onClick={clearHistory}
-                  //TODO: need to add disabed state to button
-                  // disabled={sub.pending}
-                />
+                >
+                  Clear All
+                </button>
               </Show>
             </div>
           </div>
@@ -289,20 +288,16 @@ export default function NewComponent2() {
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                   <Switch>
                     <Match when={sub.pending}>
-                      <Button
-                        type="button"
-                        text="Submitting..."
-                        // disabled
-                      />
+                      <button type="button" class="btn btn-gray btn-md">Submitting...</button>
                     </Match>
                     <Match when={sub.error}>
-                      <Button type="submit" text="Try Again" />
+                      <button type="submit" class="btn btn-blue btn-md">Try Again</button>
                     </Match>
                     <Match when={sub.result}>
-                      <Button type="submit" text="Add Another User" />
+                      <button type="submit" class="btn btn-blue btn-md">Add Another User</button>
                     </Match>
                     <Match when={true}>
-                      <Button type="submit" text="Add User" />
+                      <button type="submit" class="btn btn-blue btn-md">Add User</button>
                     </Match>
                   </Switch>
                 </div>
@@ -372,23 +367,23 @@ export default function NewComponent2() {
               {/* Action buttons */}
               <div class="d-grid gap-2">
                 <Show when={typeof sub.clear === 'function'}>
-                  <Button
+                  <button
                     type="button"
-                    text="Clear State"
-                    size="sm"
+                    class="btn btn-gray btn-sm"
                     onClick={() => sub.clear()}
-                    // disabled={sub.pending}
-                  />
+                  >
+                    Clear State
+                  </button>
                 </Show>
 
                 <Show when={typeof sub.retry === 'function' && sub.error}>
-                  <Button
+                  <button
                     type="button"
-                    text="Retry Last Submission"
-                    size="sm"
+                    class="btn btn-blue btn-sm"
                     onClick={() => sub.retry()}
-                    // disabled={sub.pending}
-                  />
+                  >
+                    Retry Last Submission
+                  </button>
                 </Show>
               </div>
             </div>
@@ -405,14 +400,13 @@ export default function NewComponent2() {
               {submissionHistory().length} state transitions
             </small>
             <Show when={submissionHistory().length > 0}>
-              <Button
+              <button
                 type="button"
-                text="Clear History"
-                size="sm"
+                class="btn btn-gray btn-sm"
                 onClick={clearHistory}
-                //TODO what was this for?
-                // title="Clear all submission history"
-              />
+              >
+                Clear History
+              </button>
             </Show>
           </div>
         </div>

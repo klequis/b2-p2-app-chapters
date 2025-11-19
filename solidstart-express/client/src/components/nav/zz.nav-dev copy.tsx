@@ -1,7 +1,7 @@
 import { A } from '@solidjs/router'
 import { createSignal, For, Show, createEffect, createReaction } from 'solid-js'
 import { useLocation } from '@solidjs/router'
-import { ButtonLink } from '~/components/buttons/button-link'
+
 
 type Item = {
   active: boolean
@@ -97,7 +97,7 @@ export default function NavGroup() {
           <div class="flex flex-col gap-1 mb-2">
             <For each={items}>
               {(item, idx) => (
-                <ButtonLink size="xs" href={item.href} text={item.text} />
+                <a class="btn btn-blue btn-xs" href={item.href}>{item.text}</a>
               )}
             </For>
           </div>
@@ -105,12 +105,7 @@ export default function NavGroup() {
 
         <Show when={!showAll()}>
           <div class="mb-2">
-            <ButtonLink
-              size="xs"
-              href={currentItem().href}
-              // text={currentItem().text}
-              text="hi"
-            />
+            <a class="btn btn-blue btn-xs" href={currentItem().href}>hi</a>
           </div>
         </Show> */}
       </div>

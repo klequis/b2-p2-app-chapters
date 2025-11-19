@@ -7,7 +7,7 @@ import { logSubmission } from '~/utils/log-submission'
 import { logSubmissionProxy } from '~/utils/log-submission-proxy'
 import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component/component'
-import { Button } from '~/components/buttons/button'
+
 import Label from '~/components/label'
 
 /*
@@ -78,12 +78,12 @@ export default function AddUser() {
 
           {/* Submit Button */}
           <div class="form-actions">
-            <Button
-              type="button"
-              text="Cancel"
-              onClick={() => window.history.back()}
-            />
-            <Button type="submit" text="Add User" />
+            <button type="button" class="btn btn-gray btn-md" onClick={() => window.history.back()}>
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-blue btn-md">
+              Add User
+            </button>
           </div>
         </form>
       </div>

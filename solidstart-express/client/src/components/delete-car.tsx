@@ -10,9 +10,9 @@ export function DeleteCar(props: { id: number }) {
   })
   return (
     <form action={deleteCar.with(props.id)} method="post">
-      <ButtonIcon color="red" text="Delete car" type="submit" size="sm">
+      <button class="btn-icon btn-red btn-xs" type="submit" title="Delete car" aria-label="Delete car">
         <span class="icon icon-trash"></span>
-      </ButtonIcon>
+      </button>
     </form>
   )
 }

@@ -4,7 +4,7 @@ import { useSubmission } from '@solidjs/router'
 import { createEffect } from 'solid-js'
 import { Component } from '~/components/component/component'
 
-import { Button } from '~/components/buttons/button'
+
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -41,7 +41,7 @@ export default function ActionTryThrowCatchReturn() {
 
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
-                  <Button type="submit" text="Test Try-Catch-Return" />
+                  <button type="submit" class="btn btn-blue btn-md">Test Try-Catch-Return</button>
                 </div>
               </form>
             </div>

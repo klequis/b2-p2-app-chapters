@@ -4,7 +4,8 @@ import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
 import { A } from '@solidjs/router'
 import { getAllButtonColors, type ButtonColors, type ButtonSizes } from '~/components/buttons/buttons'
-import { Button } from '~/components/buttons/button'
+import { DeleteIcon } from '~/icons/delete-icon'
+import { EditIcon } from '~/icons/edit-icon'
 
 export default function Buttons2() {
 
@@ -17,12 +18,7 @@ export default function Buttons2() {
           <div class="flex flex-wrap gap-4">
             <For each={getAllButtonColors()}>
               {(color: ButtonColors) => (
-                <Button
-                  type="button"
-                  text={`${color} button`}
-                  size="sm"
-                  color={color}
-                />
+                <button class={`btn btn-${color} btn-sm`} type="button">{color} button</button>
               )}
             </For>
           </div>
@@ -74,10 +70,10 @@ export default function Buttons2() {
         <section>
           <h2 class="text-xl font-semibold mb-4">Button Sizes</h2>
           <div class="flex flex-wrap items-end gap-4">
-            <Button type="button" text="Extra Small" size="xs" color="blue" />
-            <Button type="button" text="Small" size="sm" color="blue" />
-            <Button type="button" text="Medium" size="md" color="blue" />
-            <Button type="button" text="Large" size="lg" color="blue" />
+            <button class="btn btn-blue btn-xs" type="button">Extra Small</button>
+            <button class="btn btn-blue btn-sm" type="button">Small</button>
+            <button class="btn btn-blue btn-md" type="button">Medium</button>
+            <button class="btn btn-blue btn-lg" type="button">Large</button>
           </div>
         </section>
 

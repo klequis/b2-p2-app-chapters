@@ -3,7 +3,7 @@ import { useSubmission } from '@solidjs/router'
 import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { Component } from '~/components/component/component'
 
-import { Button} from '~/components/buttons/button'
+
 import Label from '~/components/label'
 import FormTitle from '~/components/FormTitle'
 
@@ -61,7 +61,7 @@ export default function SubUrl() {
 
                 {/* Submit Button */}
                 <div class="d-flex justify-content-center pt-3 border-top">
-                  <Button type="submit" text="Submit Form" />
+                  <button type="submit" class="btn btn-blue btn-md">Submit Form</button>
                 </div>
               </form>
             </div>

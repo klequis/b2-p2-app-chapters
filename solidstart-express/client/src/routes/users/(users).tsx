@@ -1,4 +1,5 @@
 import {
+  A,
   createAsyncStore,
   RouteDefinition,
   useSubmission,
@@ -13,7 +14,7 @@ import { ResetData } from '~/components/reset-data'
 // tmp utils
 import { logSubmission } from '~/utils/log-submission'
 import { log, logFn } from '~/utils'
-import { ButtonLink } from '~/components/buttons/button-link'
+
 import { ButtonBar } from '~/components/button-bar'
 
 export const route = {
@@ -23,13 +24,6 @@ export const route = {
 } satisfies RouteDefinition
 
 /*
-//? Sorting
-//? -------
-//* sorted users. could make function
-//* each={users()?.sort((a,b) => a.id - b.id)}
-//* OR use !
-//* each={users()!.sort((a,b) => a.id - b.id)}
-
 //? Use of "!" non-null assertion operator
 //? --------------------------------------
 // const contactsLength = () => contacts()?.length || 0;
@@ -72,8 +66,15 @@ export default function Users() {
       <ButtonBar
         right={
           <>
-            <ButtonLink href="/users/add" text="Add User" color="green" />
+            {/* <a class="btn btn-green btn-xs" href="/users/add">Add User</a> */}
+            <button class="btn btn-blue btn-xs">
+              <A href="/users/add">Add User</A>
+            </button>
             <ResetData dataset="users" />
+            <button class="btn btn-cyan btn-md">Click me</button>
+            <button class="btn btn-blue btn-md">Click me</button>
+            <button class="btn btn-green btn-sm">Success</button>
+            <button class="btn btn-red btn-lg">Delete</button>
           </>
         }
       />

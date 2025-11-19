@@ -1,7 +1,8 @@
 import type { User } from '~/types'
 import { DeleteIcon } from '~/icons/delete-icon'
 import { EditIcon } from '~/icons/edit-icon'
-import ButtonIcon from '~/components/buttons/button-icon'
+import { DeleteIcon } from '~/icons/delete-icon'
+import { EditIcon } from '~/icons/edit-icon'
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg'
 
@@ -46,15 +47,15 @@ export function DisplayUser(props: { user: User }) {
       <Box height="h-32" color="green" type="text" />
       <Box height="h-20" color="blue" type="button" />
       <TWButton size="xs" color="blue" text="Click me" />
-      <ButtonIcon type="button" size="md" color="green" text="Delete Button">
+      <button class="btn-icon btn-green btn-md" type="button" title="Delete Button">
         <DeleteIcon />
-      </ButtonIcon>
-      <button class="bg-blue-500 text-white font-bold rounded hover:bg-blue-700">
+      </button>
+      <button class="btn-icon btn-blue btn-md" type="button" title="Edit Button">
         <EditIcon />
       </button>
-      <ButtonIcon type="submit" size="md">
+      <button class="btn-icon btn-gray btn-md" type="submit" title="Edit Button">
         <EditIcon />
-      </ButtonIcon>
+      </button>
     </div>
   )
 }
