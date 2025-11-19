@@ -6,7 +6,7 @@ export function EditIcon() {
       viewBox="0 0 24 24"
       stroke-width="1.5"
       stroke="currentColor"
-      class="w-[1em] h-[1em] inline-block"
+    //   class="w-[1em] h-[1em] inline-block"
     >
       <path
         stroke-linecap="round"

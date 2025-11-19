@@ -18,3 +18,5 @@ export function DeleteUser(props: { id: number }) {
     </form>
   )
 }
+
+// {/* <span class="icon icon-trash">Delete</span> */}

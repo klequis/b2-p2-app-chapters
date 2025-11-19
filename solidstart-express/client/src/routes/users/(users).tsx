@@ -67,14 +67,10 @@ export default function Users() {
         right={
           <>
             {/* <a class="btn btn-green btn-xs" href="/users/add">Add User</a> */}
-            <button class="btn btn-blue btn-xs">
+            <button class="btn btn-blue btn-sm">
               <A href="/users/add">Add User</A>
             </button>
             <ResetData dataset="users" />
-            <button class="btn btn-cyan btn-md">Click me</button>
-            <button class="btn btn-blue btn-md">Click me</button>
-            <button class="btn btn-green btn-sm">Success</button>
-            <button class="btn btn-red btn-lg">Delete</button>
           </>
         }
       />

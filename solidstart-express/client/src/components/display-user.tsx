@@ -2,10 +2,12 @@ import { useSubmission } from '@solidjs/router'
 import type { User } from '~/types'
 import { deleteUser } from '~/client-api/query-action'
 import { DeleteIcon } from '~/icons/delete-icon'
-import { EditIcon } from '~/icons/edit-icon'
-import { ButtonIcon } from './buttons/button-icon'
 import { Link } from './link'
 import { Show, createEffect, createSignal } from 'solid-js'
+import Trash2 from 'lucide-solid/icons/trash-2'
+import Pencil from 'lucide-solid/icons/pencil'
+
+{/* <Trash2 /> */}
 export function DisplayUser(props: { user: User }) {
   const sub = useSubmission(deleteUser)
   const [deleting, setDeleting] = createSignal(
@@ -38,16 +40,21 @@ export function DisplayUser(props: { user: User }) {
             title="Edit user"
             aria-label="Edit user"
           >
-            <EditIcon />
+            <Pencil />
           </button>
           <form action={deleteUser.with(props.user.id)} method="post">
+            
             <button
-              class="btn-icon btn-red btn-xs"
+              // class="btn-icon btn-red btn-xs"
               type="submit"
               title="Delete user"
               aria-label="Delete user"
             >
-              <DeleteIcon />
+              {/* <DeleteIcon /> */}
+              {/* "Hello" */}
+              {/* <Camera color="red" size={48} /> */}
+              {/* style="width: 1em; height: 1em"  */}
+              <Trash2 class="lucide-icon" color="red"/>
             </button>
           </form>
 
