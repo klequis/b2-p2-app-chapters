@@ -25,7 +25,8 @@ export function Filename(props: { text: string }) {
       {/* <OpenChevronRight direction="right" /> */}
       <div
         id="filename-01"
-        class="filename text-white tracking-wide text-[1.1rem] flex items-center"
+        // class="filename text-white tracking-wide text-[1.1rem] flex items-center"
+        class="filename text-white tracking-wide text-[0.9rem] flex items-center"
       >
         <For each={segments}>
           {(segment, idx) => (
