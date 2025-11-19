@@ -14,6 +14,7 @@ import { ResetData } from '~/components/reset-data'
 import { logSubmission } from '~/utils/log-submission'
 import { log, logFn } from '~/utils'
 import { ButtonLink } from '~/components/buttons/button-link'
+import { ButtonBar } from '~/components/button-bar'
 
 export const route = {
   preload() {
@@ -67,12 +68,15 @@ export default function Users() {
 
   return (
     <Component filename="users/(users).tsx" isRouteRoot={true} title="Users">
-      <div class="flex justify-between items-center mb-4 gap-2">
-        {/* //TODO: add user functionality */}
-        <ButtonLink href="/users/add" text="Add User" color="green" />
-        <button class="btn">Red</button>
-        <ResetData dataset="users" />
-      </div>
+      {/* //TODO: add user functionality */}
+      <ButtonBar
+        right={
+          <>
+            <ButtonLink href="/users/add" text="Add User" color="green" />
+            <ResetData dataset="users" />
+          </>
+        }
+      />
 
       {/* Delete Status Alert */}
       <Show when={sub.pending}>
@@ -119,9 +123,7 @@ export default function Users() {
             </Match>
 
             <Match when={users().data.length === 0}>
-              <h3 class="text-lg font-medium mb-2">
-                No users found
-              </h3>
+              <h3 class="text-lg font-medium mb-2">No users found</h3>
             </Match>
 
             <Match when={users().data.length > 0}>
