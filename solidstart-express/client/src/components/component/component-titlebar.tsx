@@ -17,8 +17,8 @@ export function ComponentTitlebar(props: {
 
   return (
     <div
-      // class="component-titlebar bg-slate-600 text-slate-900 flex justify-between items-center whitespace-nowrap"
-      class=" text-slate-900 flex justify-between items-center whitespace-nowrap"
+      // class="component-titlebar bg-slate-600 flex justify-between items-center whitespace-nowrap"
+      class="flex justify-between items-center whitespace-nowrap"
       onClick={(e) => {
         e.stopPropagation() // Prevent event bubbling
         props.toggleCollapse()
@@ -26,6 +26,7 @@ export function ComponentTitlebar(props: {
     >
       <div class="flex items-center gap-2">
         <Filename text={props.filename} />
+        {/* //TODO: -600 ? */}
         <span class="text-xs text-slate-600">{currentTime()}</span>
       </div>
       <div class="text-white">

@@ -90,7 +90,7 @@ export function SmallPlus() {
                   href={link.href}
                   class="block px-2 py-1.5 text-xs rounded whitespace-nowrap border border-slate-700"
                   inactiveClass="text-slate-100 hover:bg-slate-500 hover:text-white"
-                  activeClass="text-slate-900 bg-white hover:bg-slate-100"
+                  activeClass="bg-white hover:bg-slate-100"
                   end
                 >
                   {link.text}

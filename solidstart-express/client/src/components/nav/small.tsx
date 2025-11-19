@@ -96,7 +96,7 @@ export function Small() {
                           <A
                             href={link.href}
                             class="block py-1 px-2 text-sm rounded"
-                            activeClass="bg-white text-slate-900"
+                            activeClass="bg-white"
                             inactiveClass="text-slate-100 hover:bg-slate-500 hover:text-white"
                             onClick={() => setIsOpen(false)}
                             end
