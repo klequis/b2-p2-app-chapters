@@ -18,12 +18,21 @@ export function ComponentTitlebar(props: {
   })
   // class="flex border text-center"
   // bg-cyan-500
+  // #0284c7
+  // bg-sky-500
   return (
-    <div class="flex bg-sky-500 rounded-t-md pl-2 text-white pb-0.5 shadow-md mb-2">
+    <div
+      class="flex rounded-t-md pl-2 text-white pb-0.5 shadow-md mb-2"
+      style={{ background: '#0284c7' }}
+    >
       {/* <div class="h-4 text-center">one</div> */}
       <div class="text-sm">one</div>
       <div class="mt-[0.4rem] mr-0">
-        <ChevronRight class="text-black size-3 " strokeWidth={2} color="white" />
+        <ChevronRight
+          class="text-black size-3 "
+          strokeWidth={2}
+          color="white"
+        />
       </div>
     </div>
   )
