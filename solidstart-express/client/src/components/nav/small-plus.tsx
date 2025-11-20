@@ -85,7 +85,7 @@ export function SmallPlus() {
       </nav>
       
       <Show when={store.openGroup >= 0}>
-        <div class="bg-slate-500 rounded-b p-2 inline-block">
+        <div class="w-full bg-slate-500 rounded-b p-2 inline-block">
           <div 
             class={`grid ${colNum() === 3 ? 'gap-x-1 gap-y-1' : 'gap-x-2 gap-y-1'}`}
             style={{ "grid-template-columns": `repeat(${colNum()}, minmax(max-content, 1fr))` }}
