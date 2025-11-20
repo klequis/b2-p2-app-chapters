@@ -42,7 +42,7 @@ function Group(props: { index: number }) {
       <button
         class={`px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
           isOpen() 
-            ? 'bg-slate-600 text-white' 
+            ? 'bg-slate-500 text-white' 
             : 'text-slate-100 hover:text-white hover:bg-slate-600'
         }`}
         onclick={() => setOpen(props.index)}
@@ -55,11 +55,13 @@ function Group(props: { index: number }) {
 
 export function SmallPlus() {
   const [colNum, setColNum] = createSignal(3)
+  // const [menuItemsOpen, setMenuItemsOpen] = createSignal(false)
   const location = useLocation()
   
   // Keep dropdown open if it contains the active route
   createEffect(() => {
     const activeGroupIndex = findGroupWithActiveRoute(location.pathname)
+    // setMenuItemsOpen(store.openGroup >= 0)
     if (activeGroupIndex !== -1) {
       setStore('openGroup', activeGroupIndex)
     }
@@ -72,9 +74,13 @@ export function SmallPlus() {
     }
   })
   
+// <nav class="flex flex-row bg-slate-600 shadow rounded-md">
+// open ? rounded-t-md : rounded-md
+//  ${menuItemsOpen() ? 'rounded-t-md' : 'rounded-md'}
+  
   return (
     <div>
-      <nav class="flex flex-row bg-slate-600 shadow rounded-md">
+      <nav class={`flex flex-row bg-slate-600 shadow ${store.openGroup >= 0 ? 'rounded-t-md' : 'rounded-md' }`}>
         <For each={navGroups}>{(group, idx) => <Group index={idx()} />}</For>
       </nav>
       

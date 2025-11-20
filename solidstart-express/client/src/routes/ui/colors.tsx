@@ -1,6 +1,9 @@
 import { createSignal, onMount } from 'solid-js'
 // @ts-ignore
 // For saving data
+/*
+    - https://coolors.co/0ea5e9/palettes
+*/
 
 type Color = { name: string; hex: string }
 
