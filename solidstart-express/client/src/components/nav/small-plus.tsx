@@ -74,12 +74,12 @@ export function SmallPlus() {
   
   return (
     <div>
-      <nav class="flex flex-row bg-slate-700">
+      <nav class="flex flex-row bg-slate-600 shadow rounded-md">
         <For each={navGroups}>{(group, idx) => <Group index={idx()} />}</For>
       </nav>
       
       <Show when={store.openGroup >= 0}>
-        <div class="bg-slate-600 rounded-b p-2 inline-block">
+        <div class="bg-slate-500 rounded-b p-2 inline-block">
           <div 
             class={`grid ${colNum() === 3 ? 'gap-x-1 gap-y-1' : 'gap-x-2 gap-y-1'}`}
             style={{ "grid-template-columns": `repeat(${colNum()}, minmax(max-content, 1fr))` }}
@@ -88,7 +88,7 @@ export function SmallPlus() {
               {(link) => (
                 <A
                   href={link.href}
-                  class="block px-2 py-1.5 text-xs rounded whitespace-nowrap border border-slate-700"
+                  class="block px-2 py-1.5 text-xs rounded whitespace-nowrap bg-slate-600 border border-slate-600"
                   inactiveClass="text-slate-100 hover:bg-slate-500 hover:text-white"
                   activeClass="bg-white hover:bg-slate-100"
                   end
