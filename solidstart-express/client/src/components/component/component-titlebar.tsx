@@ -1,9 +1,34 @@
-import { createEffect, createSignal, Show } from 'solid-js'
-import { Filename } from '~/components/filename'
+import { createEffect, createSignal, For, Show } from 'solid-js'
+import { Filename } from '~/components/component/filename'
 import { getTime } from '~/utils/get-time'
 import ChavronLeft from 'lucide-solid/icons/chevron-left'
 import ChevronDown from 'lucide-solid/icons/chevron-down'
 import ChevronRight from 'lucide-solid/icons/chevron-right'
+// border border-white
+
+function Segment(props: { text: string; separator: boolean }) {
+  return (
+    <div class="inline-flex px-0 py-0">
+      <div class="px-0 py-0"><div class="px-0 py-0">{props.text}</div></div>
+      <Show when={props.separator}>
+        <div class="inline-flex items-center px-0 py-0 pt-[0.18rem]">
+          <ChevronRight size={16} strokeWidth={2} />
+        </div>
+      </Show>
+    </div>
+  )
+}
+
+function Breadcrumbs(props: { text: string }) {
+  const segments = props.text.split('/').filter(Boolean)
+  return (
+    <For each={segments}>
+      {(segment, idx) => (
+        <Segment text={segment} separator={idx() !== segments.length - 1} />
+      )}
+    </For>
+  )
+}
 
 export function ComponentTitlebar(props: {
   filename: string
@@ -22,18 +47,11 @@ export function ComponentTitlebar(props: {
   // bg-sky-500
   return (
     <div
-      class="flex rounded-t-md pl-2 text-white pb-0.5 shadow-md mb-2"
+      class="flex rounded-t-md text-white shadow-md pl-2 py-0.5 mb-2"
       style={{ background: '#0284c7' }}
     >
       {/* <div class="h-4 text-center">one</div> */}
-      <div class="text-sm">one</div>
-      <div class="mt-[0.4rem] mr-0">
-        <ChevronRight
-          class="text-black size-3 "
-          strokeWidth={2}
-          color="white"
-        />
-      </div>
+      <Breadcrumbs text={props.filename} />
     </div>
   )
 }
