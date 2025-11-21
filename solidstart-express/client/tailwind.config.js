@@ -16,8 +16,8 @@ export default {
   ],
   theme: {
     colors: {
-
-    },     
+      
+    },
     extend: {
       screens: {
         'sm': '480px',
