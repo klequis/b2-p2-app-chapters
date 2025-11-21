@@ -6,7 +6,7 @@ interface MarginContainerProps {
 
 export default function MarginContainer(props: MarginContainerProps) {
   return (
-    <div class="ms-3 mt-1">
+    <div>
       {props.children}
     </div>
   )

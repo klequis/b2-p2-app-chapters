@@ -6,7 +6,7 @@ interface BgSuccessContainerProps {
 
 export default function BgSuccessContainer(props: BgSuccessContainerProps) {
   return (
-    <div class="bg-success bg-opacity-10 p-2 rounded">
+    <div>
       {props.children}
     </div>
   )

@@ -51,49 +51,37 @@ export function Small() {
   }
 
   return (
-    <div class="mobile-menu-container">
+    <div>
       <button
         onClick={toggleMenu}
-        class="px-2 py-0.5 text-slate-700 hover:bg-slate-600 hover:text-slate-100 rounded-md flex items-center gap-2"
         aria-label="Toggle menu"
       >
-        <Menu class="text-slate-700 hover:text-white" />
-        <span class="text-sm font-medium">{getActiveBreadcrumb()}</span>
+        <Menu />
+        <span >{getActiveBreadcrumb()}</span>
       </button>
 
       {/* Mobile Menu */}
       <Show when={isOpen()}>
-        <div class="absolute top-14 left-0 right-0 bg-slate-600 border-b border-slate-500 shadow-lg z-50">
-          <div class="p-2 space-y-1">
+        <div >
+          <div >
             <For each={navGroups}>
               {(group, idx) => (
-                <div class="border-b border-slate-500 pb-1">
+                <div>
                   {/* Group Title */}
                   <button
                     onClick={() => toggleGroup(idx())}
-                    class="w-full flex justify-between items-center py-1 px-2 text-sm font-semibold text-slate-100 hover:bg-slate-500 rounded"
                   >
                     <span>{group.groupName}</span>
-                    {/* <DropdownChevron isOpen={activeGroup() === idx()} /> */}
-                    <ChavronDown
-                      // fill="yellow"
-                      // strokeWidth={0}
-                      class={`transform transition-transform duration-200 ${
-                        activeGroup() === idx() ? 'rotate-180' : ''
-                      }`}
-                    />
+                    <ChavronDown />
                   </button>
 
                   {/* Group Links */}
                   <Show when={activeGroup() === idx()}>
-                    <div class="pl-3 pt-1 space-y-0.5">
+                    <div >
                       <For each={group.links}>
                         {(link) => (
                           <A
                             href={link.href}
-                            class="block py-1 px-2 text-sm rounded"
-                            activeClass="bg-white"
-                            inactiveClass="text-slate-100 hover:bg-slate-500 hover:text-white"
                             onClick={() => setIsOpen(false)}
                             end
                           >

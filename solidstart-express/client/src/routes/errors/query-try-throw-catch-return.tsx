@@ -26,7 +26,7 @@ export default function QueryTryThrowCatchReturn() {
     <Component filename="errors/query-try-throw-catch-return.tsx" isRouteRoot={true} title="query>try>throw>catch>return">
       <Suspense
         fallback={
-          <h2 class="text-success">Suspense: Loading users...</h2>
+          <h2>Suspense: Loading users...</h2>
         }
       >
         <ErrorBoundary
@@ -40,11 +40,11 @@ export default function QueryTryThrowCatchReturn() {
             </div>
           </Show>
           <Switch
-            fallback={<h2 style={{ color: 'red' }}>Switch: No users found</h2>}
+            fallback={<h2>Switch: No users found</h2>}
           >
                       <Match when={users().data.length === 0}>
             <Alert mode="info">
-              <h2 class="text-danger">Switch: No users found</h2>
+              <h2>Switch: No users found</h2>
             </Alert>
           </Match>
           </Switch>

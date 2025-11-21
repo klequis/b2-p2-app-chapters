@@ -66,8 +66,7 @@ export default function Users() {
       <ButtonBar
         right={
           <>
-            {/* <a class="btn btn-green btn-xs" href="/users/add">Add User</a> */}
-            <button class="btn btn-blue btn-xs">
+            <button>
               <A href="/users/add">Add User</A>
             </button>
             <ResetData dataset="users" />
@@ -78,13 +77,13 @@ export default function Users() {
       {/* Delete Status Alert */}
       <Show when={sub.pending}>
         <Alert mode="danger">
-          <div class="flex items-center">
+          <div>
             <div>
-              <span class="font-semibold">
+              <span>
                 Deleting user #{sub.input?.[0].toString()}
               </span>
               <br />
-              <span class="text-sm">
+              <span>
                 {getUserNameById(users().data, sub.input?.[0] as number)}
               </span>
             </div>
@@ -93,8 +92,7 @@ export default function Users() {
       </Show>
 
       {/* Users Content */}
-      <div class="card">
-        {/* <div class="card-body"> */}
+      <div>
         <Suspense
           fallback={
             <Alert mode="info">Suspense fallback: Loading users...</Alert>
@@ -110,9 +108,9 @@ export default function Users() {
             <Match when={!users().success}>
               <Alert mode="danger">
                 <h2>Fetch of users failed: `users.success === false`</h2>
-                <p class="mb-2">{users().error?.message}</p>
+                <p>{users().error?.message}</p>
                 {users().error?.tip && (
-                  <div class="mt-2 p-3 bg-yellow-50 text-yellow-800 rounded">
+                  <div>
                     <strong>Tip:</strong> {users().error?.tip}
                   </div>
                 )}
@@ -120,12 +118,12 @@ export default function Users() {
             </Match>
 
             <Match when={users().data.length === 0}>
-              <h3 class="text-lg font-medium mb-2">No users found</h3>
+              <h3>No users found</h3>
             </Match>
 
             <Match when={users().data.length > 0}>
-              <div class="overflow-x-auto">
-                <table class="w-full table-auto">
+              <div>
+                <table>
                   <TableHead />
                   <tbody>
                     <For each={users().data}>
@@ -147,12 +145,12 @@ function TableHead() {
   return (
     <thead>
       {/* thead > tr */}
-      <tr class="text-left bg-gray-100">
+      <tr>
         {/* thead > tr > th */}
-        <th class="py-1 px-2">ID</th>
-        <th class="py-1 px-2">Name</th>
-        <th class="py-1 px-2">Age</th>
-        <th class="py-1 px-2">Actions</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Actions</th>
       </tr>
     </thead>
   )

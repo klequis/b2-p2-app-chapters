@@ -4,7 +4,7 @@ import { createEffect, createSignal, Match, onMount, Switch } from 'solid-js'
 import { Component } from '~/components/component/component'
 
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 import FormTitle from '~/components/FormTitle'
 
 export default function SubUrl() {
@@ -20,38 +20,36 @@ export default function SubUrl() {
   
   return (
     <Component filename="submissions/sub-url.tsx" isRouteRoot={true} title="submissions>sub-url">
-      <div class="result-container">
-      <h2 class="result-title">sub.url</h2>
+      <div>
+      <h2>sub.url</h2>
       
-      <div class="row justify-content-center mb-4">
-        <div class="col-12 col-md-8 col-lg-6">
-          <div class="card shadow-sm border-secondary">
-            <div class="card-body">
+      <div>
+        <div>
+          <div>
+            <div>
               <FormTitle text="URL Submission Test" />
-              <form action={addUserNoRedirect} method="post" class="needs-validation" novalidate>
+              <form action={addUserNoRedirect} method="post" novalidate>
                 {/* Name Field */}
-                <div class="mb-4">
+                <div>
                   <Label for="name" text="Name" />
                   <input
                     type="text"
                     id="name"
                     name="name"
                     value="Ian"
-                    class="form-control"
                     placeholder="Enter name (test URL tracking)"
                     required
                   />
                 </div>
 
                 {/* Age Field */}
-                <div class="mb-4">
+                <div>
                   <Label for="age" text="Age" />
                   <input
                     type="number"
                     id="age"
                     name="age"
                     value="32"
-                    class="form-control"
                     placeholder="Enter age (monitor URL changes)"
                     min="1"
                     max="120"
@@ -60,8 +58,8 @@ export default function SubUrl() {
                 </div>
 
                 {/* Submit Button */}
-                <div class="d-flex justify-content-center pt-3 border-top">
-                  <button type="submit" class="btn btn-blue btn-md">Submit Form</button>
+                <div>
+                  <button type="submit">Submit Form</button>
                 </div>
               </form>
             </div>
@@ -69,14 +67,14 @@ export default function SubUrl() {
         </div>
       </div>
 
-      <div id="sub-url" class="data-section debug-section">
-        <h4 class="console-log-heading">console.log(sub.url) - encoded</h4>
-        <pre class="code-output url-wrap">
+      <div id="sub-url">
+        <h4>console.log(sub.url) - encoded</h4>
+        <pre>
           {sub.url ? `"${sub.url}"` : 'undefined'}
         </pre>
         
-        <h4 class="console-log-heading">console.log(sub.url) - decoded</h4>
-        <pre class="code-output url-wrap">
+        <h4>console.log(sub.url) - decoded</h4>
+        <pre>
           {sub.url ? `"${decodeURIComponent(sub.url)}"` : 'undefined'}
         </pre>
       </div>

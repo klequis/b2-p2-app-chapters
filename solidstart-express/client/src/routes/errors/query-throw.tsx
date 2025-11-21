@@ -67,13 +67,4 @@ export default function QueryThrow() {
   )
 }
 
-/*
-// Commented out error handling code:
-// <Show when={users().error}>
-//   <div class="error">
-//     <h2>Error loading users</h2>
-//     <p>{(users() as Error).message}</p>
-//   </div>
-//   <Fatal error={users() as Error} />
-// </Show>
-*/
+

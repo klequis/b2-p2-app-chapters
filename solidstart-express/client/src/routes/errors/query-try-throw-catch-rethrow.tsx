@@ -32,23 +32,23 @@ export default function QueryTryThrowCatchRethrow() {
 
       <Suspense
         fallback={
-          <h2 class="text-success">Suspense: Loading users...</h2>
+          <h2>Suspense: Loading users...</h2>
         }
       >
         <ErrorBoundary
           fallback={(err) => (
-            <div class="text-danger">
+            <div>
               <h3>ErrorBoundary: Error loading users</h3>
               <p>{(err as Error).message}</p>
             </div>
           )}
         >
           <Switch
-            fallback={<h2 style={{ color: 'red' }}>Switch: No users found</h2>}
+            fallback={<h2>Switch: No users found</h2>}
           >
                       <Match when={users().data.length === 0}>
             <Alert mode="info">
-              <h3 class="text-danger">Switch: No users found</h3>
+              <h3>Switch: No users found</h3>
             </Alert>
           </Match>
           </Switch>

@@ -16,8 +16,6 @@ export function OpenChevron(props: {
 
   return (
     <svg
-      class="w-4 h-4 transition-transform"
-      classList={{ [getRotation()]: true }}
       fill="currentColor"
       viewBox="0 0 24 24"
     >

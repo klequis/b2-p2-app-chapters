@@ -60,14 +60,14 @@ export default function Cars() {
             </Alert>
           </Match>
           <Match when={cars().data.length > 0}>
-            <div class="overflow-x-auto">
-              <table class="w-full table-auto">
+            <div>
+              <table>
                 <thead>
-                  <tr class="text-left bg-gray-100">
-                    <th class="py-1 px-2">ID</th>
-                    <th class="py-1 px-2">Make/Model</th>
-                    <th class="py-1 px-2">Year</th>
-                    <th class="py-1 px-2">Miles</th>
+                  <tr>
+                    <th>ID</th>
+                    <th>Make/Model</th>
+                    <th>Year</th>
+                    <th>Miles</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -1,6 +1,6 @@
 export function Loading() {
   return (
-    <div class="alert alert-primary" role="alert">
+    <div>
       A simple primary alert—check it out!
     </div>
   )

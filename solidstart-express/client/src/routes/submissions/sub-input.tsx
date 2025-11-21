@@ -6,7 +6,7 @@ import { log } from '~/utils'
 import { Component } from '~/components/component/component'
 
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 import FormTitle from '~/components/FormTitle'
 
 export default function SubInput() {
@@ -39,37 +39,35 @@ export default function SubInput() {
   })
   return (
     <Component filename="submissions/sub-input.tsx" isRouteRoot={true} title="submissions>sub-input">
-      <div class="result-container">
-      <h2 class="result-title">sub.input</h2>
-      <div class="row justify-content-center mb-4">
-        <div class="col-12 col-md-8 col-lg-6">
-          <div class="card shadow-sm">
-            <div class="card-body">
+      <div>
+      <h2>sub.input</h2>
+      <div>
+        <div>
+          <div>
+            <div>
               <FormTitle text="Submission Input Test" />
-              <form action={addUserNoRedirect} method="post" class="needs-validation" novalidate>
+              <form action={addUserNoRedirect} method="post" novalidate>
                 {/* Name Field */}
-                <div class="mb-4">
+                <div>
                   <Label for="name" text="Name" />
                   <input
                     type="text"
                     id="name"
                     name="name"
                     value="Ian"
-                    class="form-control"
                     placeholder="Enter name (default for testing)"
                     required
                   />
                 </div>
 
                 {/* Age Field */}
-                <div class="mb-4">
+                <div>
                   <Label for="age" text="Age" />
                   <input
                     type="number"
                     id="age"
                     name="age"
                     value="32"
-                    class="form-control"
                     placeholder="Enter age (default for testing)"
                     min="1"
                     max="120"
@@ -78,8 +76,8 @@ export default function SubInput() {
                 </div>
 
                 {/* Submit Button */}
-                <div class="d-flex justify-content-center pt-3 border-top">
-                  <button type="submit" class="btn btn-blue btn-md">Submit Form</button>
+                <div>
+                  <button type="submit">Submit Form</button>
                 </div>
               </form>
             </div>
@@ -87,22 +85,22 @@ export default function SubInput() {
         </div>
       </div>
 
-      <div id="sub-input" class="data-section debug-section">
-        <h4 class="console-log-heading">console.log(sub.input)</h4>
+      <div id="sub-input">
+        <h4>console.log(sub.input)</h4>
 
-        <pre class="code-output">
+        <pre>
           {sub.input
             ? `[${sub.input.map((item) => item.constructor.name).join(', ')}]`
             : 'undefined'}
         </pre>
 
-        <h4 class="console-log-heading">console.log(sub.input.length)</h4>
-        <pre class="code-output">
+        <h4>console.log(sub.input.length)</h4>
+        <pre>
           {sub.input ? `${sub.input.length}` : 'undefined'}
         </pre>
 
-        <h4 class="console-log-heading">console.log(sub.input[0])</h4>
-        <pre class="code-output">
+        <h4>console.log(sub.input[0])</h4>
+        <pre>
           {sub.input && sub.input[0]
             ? `${sub.input[0].constructor.name} {size: ${
                 Array.from(sub.input[0]).length
@@ -110,29 +108,29 @@ export default function SubInput() {
             : 'undefined'}
         </pre>
 
-        <h4 class="console-log-heading">console.log((sub.input[0] as any).size)</h4>
-        <pre class="code-output">
+        <h4>console.log((sub.input[0] as any).size)</h4>
+        <pre>
           {sub.input && sub.input[0]
             ? `${(sub.input[0] as any).size || 'undefined'}`
             : 'undefined'}
         </pre>
 
-        <h4 class="console-log-heading">console.log(sub.input[0].get('name'))</h4>
-        <pre class="code-output">
+        <h4>console.log(sub.input[0].get('name'))</h4>
+        <pre>
           {sub.input && sub.input[0]
             ? `${sub.input[0].get('name') || 'null'}`
             : 'undefined'}
         </pre>
 
-        <h4 class="console-log-heading">console.log(sub.input[0].get('age'))</h4>
-        <pre class="code-output">
+        <h4>console.log(sub.input[0].get('age'))</h4>
+        <pre>
           {sub.input && sub.input[0]
             ? `${sub.input[0].get('age') || 'null'}`
             : 'undefined'}
         </pre>
 
-        <h4 class="console-log-heading">console.log(data)</h4>
-        <pre class="code-output">
+        <h4>console.log(data)</h4>
+        <pre>
           {inputData() ? `${JSON.stringify(inputData(), null, 2)}` : '[]'}
         </pre>
         {/*         */}

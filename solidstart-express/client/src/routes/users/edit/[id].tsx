@@ -14,7 +14,7 @@ import { Alert } from '~/components/alert'
 import { Component } from '~/components/component/component'
 
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 import FormTitle from '~/components/FormTitle'
 
 export const route = {
@@ -81,17 +81,16 @@ const user: () => QueryResponse<{
             </Alert>
           </Match>
           <Match when={user().data.length > 0}>
-            <div class="form-container">
-              <h1 class="form-title">Edit User</h1>
-              <p class="form-subtitle">
+            <div>
+              <h1>Edit User</h1>
+              <p>
                 User: {user().data[0].name} (ID: {user().data[0].id})
               </p>
               <form action={updateUser} method={'post'} novalidate>
                 {/* Name Field */}
-                <div class="form-field">
+                <div>
                   <Label for="name" text="Full Name" />
                   <input
-                    class="form-input"
                     type="text"
                     name="name"
                     id="name"
@@ -102,11 +101,10 @@ const user: () => QueryResponse<{
                 </div>
 
                 {/* Age Field */}
-                <div class="form-field">
+                <div>
                   <Label for="age" text="Age (1-120 years)" />
                   <input type="hidden" name="id" value={user().data[0].id} />
                   <input
-                    class="form-input"
                     type="number"
                     name="age"
                     id="age"
@@ -119,11 +117,11 @@ const user: () => QueryResponse<{
                 </div>
 
                 {/* Submit Button */}
-                <div class="form-actions">
-                  <button type="button" class="btn btn-gray btn-md" onClick={() => window.history.back()}>
+                <div>
+                  <button type="button" onClick={() => window.history.back()}>
                     Cancel
                   </button>
-                  <button type="submit" class="btn btn-blue btn-md">
+                  <button type="submit">
                     Update User
                   </button>
                 </div>
@@ -132,76 +130,6 @@ const user: () => QueryResponse<{
           </Match>
         </Switch>
       </Show>
-
-      {/* <Show when={user().error} fallback={null}>
-        <p class="text-danger">Error: {user().error}</p>
-      </Show>
-      <Show when={user().data.length === 0}>
-        <p>User().data.length is 0</p>
-      </Show>
-      <Show when={!user().data}>
-        <p>User().data is undefined</p>
-      </Show>
-      <Show when={user().data.length > 0} fallback={<p>Show Loading...</p>}>
-        <p>User: {JSON.stringify(user().data[0])}</p>
-      </Show> */}
     </Component>
   )
 }
-/*
-return (
-    <>
-      <h2 class="mb-4">Edit User</h2>
-      // <Show when={sub.result}>
-          // <Show when={sub.result}
-      // </Show>
-      <Show
-        when={user().data.length > 0}
-        fallback={
-          <div class="d-flex justify-content-center">
-            <div class="spinner-border" role="status">
-              <span class="visually-hidden">Loading...</span>
-            </div>
-          </div>
-        }
-      >
-        <form action={updateUser} method="post">
-          <input type="hidden" name="id" value={user().data[0].id} />
-          <div class="d-flex mb-3">
-            <Label for="id" text="ID:" class="form-label-fixed" />
-            <div class="form-input-container">
-              <span>{user().data[0].id}</span>
-            </div>
-          </div>
-          <div class="d-flex mb-3">
-            <Label for="name" text="Name:" class="form-label-fixed" />
-            <div class="form-input-container">
-              <input
-                id="name"
-                name="name"
-                class="form-control"
-                value={user().data[0].name}
-              />
-            </div>
-          </div>
-          <div class="d-flex mb-3">
-            <Label for="age" text="Age:" class="form-label-fixed" />
-            <div class="form-input-container">
-              <input
-                id="age"
-                name="age"
-                type="number"
-                class="form-control"
-                value={user().data[0].age}
-              />
-            </div>
-          </div>
-          <div class="d-flex justify-content-end gap-2 mt-3">
-                        <button type="button" class="btn btn-gray btn-md">Cancel</button>
-            <button type="submit" class="btn btn-blue btn-md">Update User</button>
-          </div>
-        </form>
-      </Show>
-    </>
-  )
-  */

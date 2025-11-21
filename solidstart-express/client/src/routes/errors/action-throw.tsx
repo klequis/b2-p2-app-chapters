@@ -5,7 +5,7 @@ import { createEffect } from 'solid-js'
 import { actionThrow } from '~/client-api/query-action'
 import { Component } from '~/components/component/component'
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 import FormTitle from '~/components/FormTitle'
 
 //* Result
@@ -14,22 +14,20 @@ import FormTitle from '~/components/FormTitle'
 export default function ActionThrow() {
   return (
     <Component filename="errors/action-throw.tsx" isRouteRoot={true} title="action>throw">
-      <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-6">
-          <div class="card shadow-sm border border-danger">
-            <div class="card-body">
+      <div>
+        <div>
+          <div>
+            <div>
               <FormTitle text="Action Throw Test" />
               <form
                 action={throwActon}
                 method={'post'}
-                class="needs-validation"
                 novalidate
               >
                 {/* Name Field */}
-                <div class="mb-4">
+                <div>
                   <Label for="name" text="Name" />
                   <input
-                    class="form-control"
                     type="text"
                     name="name"
                     id="name"
@@ -39,8 +37,8 @@ export default function ActionThrow() {
                 </div>
 
                 {/* Submit Button */}s
-                <div class="d-flex justify-content-center pt-3 border-top">
-                  <button type="submit" class="btn btn-blue btn-md">Test Action Throw</button>
+                <div>
+                  <button type="submit">Test Action Throw</button>
                 </div>
               </form>
             </div>

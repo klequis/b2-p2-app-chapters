@@ -10,6 +10,6 @@ export default function TextStrong(props: TextStrongProps) {
   const classes = [colorClass, sizeClass].filter(Boolean).join(' ')
   
   return (
-    <strong class={classes}>{props.children}</strong>
+    <strong>{props.children}</strong>
   )
 }

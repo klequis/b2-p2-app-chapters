@@ -7,8 +7,8 @@ export function LIcon() {
     // bg-red-600 p-1 rounded-lg
   return (
 
-    <button class="lucide-btn">
-      <Trash2 class="lucide-icon" />
+    <button>
+      <Trash2 />
     </button>
   )
 }
@@ -17,7 +17,7 @@ export default function LucideIcon() {
   // const user:User = { id: 1, name: 'Test User', age: 30 }
   return (
     <>
-      <div class="mb-4"></div>
+      <div></div>
       <Users />
     </>
   )

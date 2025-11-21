@@ -8,7 +8,7 @@ import { logSubmissionProxy } from '~/utils/log-submission-proxy'
 import { logSubmissionInput } from '~/utils/log-submission-input'
 import { Component } from '~/components/component/component'
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 
 /*
   //* userSubmission props
@@ -42,17 +42,16 @@ export default function AddUser() {
   })
   return (
     <Component filename="users/add.tsx" isRouteRoot={true} title="Add User">
-      <div class="form-container">
+      <div>
         {/* //TODO: This should be class 'form-title' but that class needs to be
         //TODO: modified first to be what form-subtitle is now. */}
-        <p class="form-subtitle">Enter user details below</p>
+        <p>Enter user details below</p>
         <Alert />
         <form action={addUser} method={'post'} novalidate>
           {/* Name Field */}
-          <div class="form-field">
+          <div>
             <Label for="name" text="Full Name" />
             <input
-              class="form-input"
               type="text"
               name="name"
               id="name"
@@ -62,10 +61,9 @@ export default function AddUser() {
           </div>
 
           {/* Age Field */}
-          <div class="form-field">
+          <div>
             <Label for="age" text="Age (1-120 years)" />
             <input
-              class="form-input"
               type="number"
               name="age"
               id="age"
@@ -77,11 +75,11 @@ export default function AddUser() {
           </div>
 
           {/* Submit Button */}
-          <div class="form-actions">
-            <button type="button" class="btn btn-gray btn-md" onClick={() => window.history.back()}>
+          <div>
+            <button type="button" onClick={() => window.history.back()}>
               Cancel
             </button>
-            <button type="submit" class="btn btn-blue btn-md">
+            <button type="submit">
               Add User
             </button>
           </div>

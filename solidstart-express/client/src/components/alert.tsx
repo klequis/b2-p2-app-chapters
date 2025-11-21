@@ -24,7 +24,7 @@ export function Alert(props: ParentProps & { mode?: Mode }) {
   }
   
   return (
-    <div class={getAlertClasses()} role="alert">
+    <div>
       {props.children}
     </div>
   )

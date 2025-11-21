@@ -6,7 +6,7 @@ import { Component } from '~/components/component/component'
 
 import { PageTitle } from '~/components/page-title'
 
-import Label from '../../components/label'
+import Label from '../../components/zz.label'
 
 /**
  * Advanced demonstration of useSubmission(addUserNoRedirect) with interactive features
@@ -173,47 +173,45 @@ export default function NewComponent2() {
       title="useSubmission Demo #2"
     >
       <PageTitle text="useSubmission Demo #2: Advanced Patterns & Interactive Features" />
-      <p class="text-muted">
+      <p>
         Dynamic UI responses, validation states, and submission tracking
       </p>
 
       {/* Real-time submission status bar */}
-      <div class="card mb-4">
-        <div class="card-body p-2">
-          <div class="d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center">
+      <div>
+        <div>
+          <div>
+            <div>
               <Switch
-                fallback={<span class="badge bg-secondary me-2">IDLE</span>}
+                fallback={<span>IDLE</span>}
               >
                 <Match when={sub.pending}>
-                  <span class="badge bg-warning me-2">
+                  <span>
                     <span
-                      class="spinner-border spinner-border-sm me-1"
                       role="status"
                     ></span>
                     PENDING
                   </span>
                 </Match>
                 <Match when={sub.result && !sub.error}>
-                  <span class="badge bg-success me-2">SUCCESS</span>
+                  <span>SUCCESS</span>
                 </Match>
                 <Match when={sub.error}>
-                  <span class="badge bg-danger me-2">ERROR</span>
+                  <span>ERROR</span>
                 </Match>
               </Switch>
 
-              <small class="text-muted">
+              <small>
                 <Show when={sub.url}>
                   Action: {decodeURIComponent(sub.url!)}
                 </Show>
               </small>
             </div>
 
-            <div class="d-flex gap-2">
+            <div>
               <Show when={typeof sub.clear === 'function'}>
                 <button
                   type="button"
-                  class="btn btn-gray btn-sm"
                   onClick={clearHistory}
                 >
                   Clear All
@@ -225,33 +223,30 @@ export default function NewComponent2() {
       </div>
 
       {/* Dynamic form with real-time feedback */}
-      <div class="row">
-        <div class="col-lg-8">
-          <div class="card">
-            <div class="card-body">
+      <div>
+        <div>
+          <div>
+            <div>
               {/* Complete form with all fields */}
               <form action={addUserNoRedirect} method="post">
-                <div class="mb-4">
+                <div>
                   <Label for="name2" text="Name:" />
                   <Switch>
                     <Match when={sub.pending}>
-                      <small class="text-warning ms-2">(Submitting...)</small>
+                      <small>(Submitting...)</small>
                     </Match>
                     <Match when={sub.error}>
-                      <small class="text-danger ms-2">
+                      <small>
                         (Previous submission failed)
                       </small>
                     </Match>
                     <Match when={sub.result}>
-                      <small class="text-success ms-2">
+                      <small>
                         (Previous submission succeeded)
                       </small>
                     </Match>
                   </Switch>
                   <input
-                    class={`form-control ${sub.error ? 'is-invalid' : ''} ${
-                      sub.result ? 'is-valid' : ''
-                    }`}
                     type="text"
                     name="name"
                     id="name2"
@@ -262,18 +257,15 @@ export default function NewComponent2() {
                     }
                   />
                   <Show when={sub.error}>
-                    <div class="invalid-feedback">
+                    <div>
                       Please correct the errors and try again.
                     </div>
                   </Show>
                 </div>
 
-                <div class="mb-4">
+                <div>
                   <Label for="age2" text="Age:" />
                   <input
-                    class={`form-control ${sub.error ? 'is-invalid' : ''} ${
-                      sub.result ? 'is-valid' : ''
-                    }`}
                     type="number"
                     name="age"
                     id="age2"
@@ -285,19 +277,19 @@ export default function NewComponent2() {
                 </div>
 
                 {/* Advanced button states with Switch/Match */}
-                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <div>
                   <Switch>
                     <Match when={sub.pending}>
-                      <button type="button" class="btn btn-gray btn-md">Submitting...</button>
+                      <button type="button">Submitting...</button>
                     </Match>
                     <Match when={sub.error}>
-                      <button type="submit" class="btn btn-blue btn-md">Try Again</button>
+                      <button type="submit">Try Again</button>
                     </Match>
                     <Match when={sub.result}>
-                      <button type="submit" class="btn btn-blue btn-md">Add Another User</button>
+                      <button type="submit">Add Another User</button>
                     </Match>
                     <Match when={true}>
-                      <button type="submit" class="btn btn-blue btn-md">Add User</button>
+                      <button type="submit">Add User</button>
                     </Match>
                   </Switch>
                 </div>
@@ -307,55 +299,54 @@ export default function NewComponent2() {
         </div>
 
         {/* Real-time submission monitoring panel */}
-        <div class="col-lg-4">
-          <div class="card">
-            <div class="card-header bg-info text-white">
-              <h4 class="mb-0">Live Monitor</h4>
+        <div>
+          <div>
+            <div>
+              <h4>Live Monitor</h4>
             </div>
-            <div class="card-body">
+            <div>
               {/* Current state display */}
-              <div class="mb-3">
+              <div>
                 <h6>Current State:</h6>
                 <Switch
                   fallback={
-                    <div class="alert alert-light py-2">
+                    <div>
                       <small>🔄 Idle - Ready for submission</small>
                     </div>
                   }
                 >
                   <Match when={sub.pending}>
-                    <div class="alert alert-warning py-2">
-                      <div class="d-flex align-items-center">
+                    <div>
+                      <div>
                         <div
-                          class="spinner-border spinner-border-sm me-2"
                           role="status"
                         ></div>
                         <div>
-                          <small>
-                            <strong>Processing submission</strong>
-                          </small>
-                          <Show when={sub.input}>
-                            <br />
-                            <small class="text-muted">
-                              FormData objects: {sub.input?.length || 0}
+                            <small>
+                              <strong>Processing submission</strong>
                             </small>
+                            <Show when={sub.input}>
+                              <br />
+                              <small>
+                                FormData objects: {sub.input?.length || 0}
+                              </small>
                           </Show>
                         </div>
                       </div>
                     </div>
                   </Match>
                   <Match when={sub.error}>
-                    <div class="alert alert-danger py-2">
+                    <div>
                       <small>
                         ❌ <strong>Error:</strong>{' '}
-                        <span class="text-dark">
+                        <span>
                           {sub.error?.message || 'Submission failed'}
                         </span>
                       </small>
                     </div>
                   </Match>
                   <Match when={sub.result}>
-                    <div class="alert alert-success py-2">
+                    <div>
                       <small>
                         ✅ <strong>Success:</strong> User created successfully
                       </small>
@@ -365,11 +356,10 @@ export default function NewComponent2() {
               </div>
 
               {/* Action buttons */}
-              <div class="d-grid gap-2">
+              <div>
                 <Show when={typeof sub.clear === 'function'}>
                   <button
                     type="button"
-                    class="btn btn-gray btn-sm"
                     onClick={() => sub.clear()}
                   >
                     Clear State
@@ -379,7 +369,6 @@ export default function NewComponent2() {
                 <Show when={typeof sub.retry === 'function' && sub.error}>
                   <button
                     type="button"
-                    class="btn btn-blue btn-sm"
                     onClick={() => sub.retry()}
                   >
                     Retry Last Submission
@@ -392,17 +381,16 @@ export default function NewComponent2() {
       </div>
 
       {/* Pending State Change History */}
-      <div class="card mt-4">
-        <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
-          <h3 class="mb-0">Pending State Change History</h3>
-          <div class="d-flex align-items-center gap-3">
-            <small class="text-light">
+      <div>
+        <div>
+          <h3>Pending State Change History</h3>
+          <div>
+            <small>
               {submissionHistory().length} state transitions
             </small>
             <Show when={submissionHistory().length > 0}>
               <button
                 type="button"
-                class="btn btn-gray btn-sm"
                 onClick={clearHistory}
               >
                 Clear History
@@ -410,8 +398,8 @@ export default function NewComponent2() {
             </Show>
           </div>
         </div>
-        <div class="card-body">
-          <p class="text-muted mb-3">
+        <div>
+          <p>
             <strong>
               This tracks only when <code>sub.pending</code> changes
             </strong>{' '}
@@ -420,8 +408,8 @@ export default function NewComponent2() {
           <Show
             when={submissionHistory().length > 0}
             fallback={
-              <div class="text-center py-4">
-                <div class="text-muted">
+              <div>
+                <div>
                   <h5>No pending state changes yet</h5>
                   <p>
                     Submit the form to see when <code>sub.pending</code>{' '}
@@ -432,46 +420,45 @@ export default function NewComponent2() {
               </div>
             }
           >
-            <div class="timeline">
+            <div>
               <For each={getGroupedSubmissions()}>
                 {(submission, submissionIndex) => (
-                  <div class="submission-group mb-5">
+                  <div>
                     {/* Clickable Submission Header */}
-                    <div class="submission-header bg-primary bg-opacity-10 p-3 rounded-top border">
+                    <div>
                       <button
-                        class="text-decoration-none p-0 d-flex justify-content-between align-items-center w-100 text-start"
                         type="button"
                         onClick={() =>
                           toggleSubmission(submission.submissionNumber)
                         }
                       >
-                        <div class="d-flex align-items-center">
-                          <span class="me-3">
+                        <div>
+                          <span>
                             <Show
                               when={isSubmissionCollapsed(
                                 submission.submissionNumber
                               )}
                               fallback={
-                                <span class="badge bg-success text-white">
+                                <span>
                                   ▼ Expanded
                                 </span>
                               }
                             >
-                              <span class="badge bg-secondary text-white">
+                              <span>
                                 ► Collapsed
                               </span>
                             </Show>
                           </span>
-                          <h4 class="mb-0 text-primary">
+                          <h4>
                             Submission #{submission.submissionNumber} [
                             {submission.startTime.toLocaleString()}]
                           </h4>
                         </div>
-                        <div class="d-flex align-items-center">
-                          <small class="text-muted me-2">
+                        <div>
+                          <small>
                             {submission.transitions.length} transitions
                           </small>
-                          <span class="text-primary fs-4">
+                          <span>
                             {isSubmissionCollapsed(submission.submissionNumber)
                               ? '►'
                               : '▼'}
@@ -484,39 +471,39 @@ export default function NewComponent2() {
                     <Show
                       when={!isSubmissionCollapsed(submission.submissionNumber)}
                     >
-                      <div class="transitions-container">
+                      <div>
                         <For each={submission.transitions.slice().reverse()}>
                           {(event, transitionIndex) => (
-                            <div class="transition-item mb-3 p-3 border rounded bg-white ms-4">
-                              <div class="d-flex justify-content-between align-items-start mb-3">
-                                <h5 class="text-secondary mb-0">
+                            <div>
+                              <div>
+                                <h5>
                                   Transition #
                                   {submission.transitions.length -
                                     transitionIndex()}
                                 </h5>
-                                <small class="text-dark">
+                                <small>
                                   {event.timestamp.toLocaleTimeString()}
                                 </small>
                               </div>
 
-                              <div class="row mb-3">
-                                <div class="col-md-3">
-                                  <h6 class="text-dark mb-2">
+                              <div>
+                                <div>
+                                  <h6>
                                     pending changed to:
                                   </h6>
                                   <Switch>
                                     <Match when={event.pending === true}>
-                                      <span class="badge bg-warning text-dark fs-6">
+                                      <span>
                                         🔄 TRUE
                                       </span>
                                     </Match>
                                     <Match when={event.pending === false}>
-                                      <span class="badge bg-success text-white fs-6">
+                                      <span>
                                         ✅ FALSE
                                       </span>
                                     </Match>
                                     <Match when={event.pending === undefined}>
-                                      <span class="badge bg-secondary text-white fs-6">
+                                      <span>
                                         ⚪ UNDEFINED
                                       </span>
                                     </Match>

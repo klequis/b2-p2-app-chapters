@@ -3,12 +3,10 @@ import type { RouteSectionProps, A } from '@solidjs/router'
 import { Component } from './component/component'
 import { Nav } from '~/components/nav/nav'
 import Breakpoint from './breakpoint'
-// import NavDev from '~/components/nav/nav-dev'
 
 export function RootLayout(props: RouteSectionProps) {
   return (
-    // <div class="max-w-5xl mx-auto px-4">
-    <div class="root-layout">
+    <div>
       <Breakpoint />
       <Component
         filename="components/root-layout.tsx"
@@ -16,9 +14,7 @@ export function RootLayout(props: RouteSectionProps) {
         isRouteRoot={false}
         title="Root Layout"
       >
-        
         <Nav />
-        {/* <NavDev /> */}
         <Suspense>
           {/*//TODO: re-enable ErrorBoundary */}
           {/* <ErrorBoundary fallback={<div>ErrorBoundary in RootLayout</div>}> */}

@@ -55,12 +55,12 @@ function NavGrp(props: { group: NavGroup }) {
 
   }
   return (<>
-    <div id={props.group.groupName} class="nav-group">
-      <div class="nav-group-title" onClick={toggleIsOpen}>
+    <div id={props.group.groupName}>
+      <div onClick={toggleIsOpen}>
         <p>{props.group.groupName}{' '}{isOpen() ? '(open)' : '(closed)'}</p>
         <p>{navData.groups[idx].open ? '(open)' : '(closed)'}</p>
       </div>
-      <button onClick={toggleIsOpen} class="btn-blue-sm">
+      <button onClick={toggleIsOpen}>
         Toggle
       </button>
     </div>
@@ -73,7 +73,6 @@ export default function NavEx() {
       <h1>Hello, {navData.groups[0].displayName}</h1>
       <p>{navData.groups[0].open ? 'Open' : 'Closed'}</p>
       <button
-        class="btn-green-md"
         onClick={() => setNavData('groups', 0, 'open', (prev) => !prev)}
       >
         Toggle Nav Group
@@ -84,42 +83,3 @@ export default function NavEx() {
     </Component>
   )
 }
-
-
-// function StoreEx() {
-//   const [store, setStore] = createStore({
-//     userCount: 3,
-//     users: [
-//       {
-//         id: 0,
-//         username: 'felix909',
-//         location: 'England',
-//         loggedIn: false,
-//       },
-//       {
-//         id: 1,
-//         username: 'tracy634',
-//         location: 'Canada',
-//         loggedIn: true,
-//       },
-//       {
-//         id: 2,
-//         username: 'johny123',
-//         location: 'India',
-//         loggedIn: true,
-//       },
-//     ],
-//   })
-//   return (
-//     <div>
-//       <h1>Hello, {store.users[0].username}</h1> {/* Accessing a store value */}
-//       <p>{store.users[0].loggedIn ? 'Logged In' : 'Logged Out'}</p>
-//       <button
-//         class="btn-blue-md"
-//         onClick={() => setStore('users', 0, 'loggedIn', (prev) => !prev)}
-//       >
-//         Toggle Login Status
-//       </button>
-//     </div>
-//   )
-// }

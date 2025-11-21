@@ -42,9 +42,9 @@ export default function StateSnapshot(props: StateSnapshotProps) {
   })
 
   return (
-    <div class="col-md-9">
-      <h6 class="">State Snapshot:</h6>
-      <div class="">
+    <div>
+      <h6>State Snapshot:</h6>
+      <div>
         {/* Input State - Restored FormData iteration */}
         <StateSection label="input" className="">
           <Show
@@ -86,7 +86,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
                     <Show
                       when={props.input && props.input[0]}
                       fallback={
-                        <div class="">
+                        <div>
                           No entries found during iteration
                         </div>
                       }
@@ -94,19 +94,19 @@ export default function StateSnapshot(props: StateSnapshotProps) {
                       <Show
                         when={entries().length > 0}
                         fallback={
-                          <div class="">
+                          <div>
                             No entries found during iteration
                           </div>
                         }
                       >
                         <For each={entries()}>
                           {(entry) => (
-                            <div class="">
+                            <div>
                               <CodeTextDarkBold>
                                 {entry.key}
                               </CodeTextDarkBold>
                               :
-                              <code class="">
+                              <code>
                                 "{entry.value}"
                               </code>
                             </div>
@@ -148,7 +148,7 @@ export default function StateSnapshot(props: StateSnapshotProps) {
               <Show when={props.result?.success}>
                 <BgSuccessContainer>
                   <TextStrong color="success">✅ Success</TextStrong>
-                  <pre class="">
+                  <pre>
                     {JSON.stringify(props.result?.data, null, 2)}
                   </pre>
                 </BgSuccessContainer>

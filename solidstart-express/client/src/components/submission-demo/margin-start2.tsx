@@ -6,7 +6,7 @@ interface MarginStart2Props {
 
 export default function MarginStart2(props: MarginStart2Props) {
   return (
-    <div class="ms-2">
+    <div>
       {props.children}
     </div>
   )

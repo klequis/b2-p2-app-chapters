@@ -5,8 +5,8 @@ interface BgDangerContainerProps {
 
 export default function BgDangerContainer(props: BgDangerContainerProps) {
   return (
-    <div class={`bg-danger bg-opacity-10 p-2 rounded ${props.className || ''}`}>
-      <strong class="text-danger">
+    <div >
+      <strong>
         {props.message}
       </strong>
     </div>

@@ -5,7 +5,7 @@ import { createEffect } from 'solid-js'
 import { Component } from '~/components/component/component'
 
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 import FormTitle from '~/components/FormTitle'
 
 //* Result
@@ -15,22 +15,20 @@ import FormTitle from '~/components/FormTitle'
 export default function ActionTryThrowCatchReturn() {
   return (
     <Component filename="errors/action-try-throw-catch-return.tsx" isRouteRoot={true} title="action>try>throw>catch>return">
-      <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-6">
-          <div class="card shadow-sm border-info">
-            <div class="card-body">
+      <div>
+        <div>
+          <div>
+            <div>
               <FormTitle text="Try-Catch-Return Test" />
               <form
                 action={throwActonTryCatchReturn}
                 method={'post'}
-                class="needs-validation"
                 novalidate
               >
                 {/* Name Field */}
-                <div class="mb-4">
+                <div>
                   <Label for="name" text="Name" />
                   <input
-                    class="form-control"
                     type="text"
                     name="name"
                     id="name"
@@ -40,8 +38,8 @@ export default function ActionTryThrowCatchReturn() {
                 </div>
 
                 {/* Submit Button */}
-                <div class="d-flex justify-content-center pt-3 border-top">
-                  <button type="submit" class="btn btn-blue btn-md">Test Try-Catch-Return</button>
+                <div>
+                  <button type="submit">Test Try-Catch-Return</button>
                 </div>
               </form>
             </div>

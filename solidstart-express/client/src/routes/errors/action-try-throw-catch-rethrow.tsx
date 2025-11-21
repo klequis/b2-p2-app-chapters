@@ -7,7 +7,7 @@ import { Alert } from '~/components/alert'
 import { Component } from '~/components/component/component'
 
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 import FormTitle from '~/components/FormTitle'
 
 //* Result
@@ -24,24 +24,22 @@ export default function ActionTryThrowCatchRethrow() {
     <Component filename="errors/action-try-throw-catch-rethrow.tsx" isRouteRoot={true} title="action>try>throw>catch>rethrow">
       <ErrorBoundary fallback={(err) => <Alert>Error occurred in component</Alert>}>
         <Suspense
-          fallback={<h2 class="bg-danger text-white p-2">Getting Contact</h2>}
+          fallback={<h2>Getting Contact</h2>}
         >
-          <div class="row justify-content-center mb-4">
-            <div class="col-12 col-md-8 col-lg-6">
-              <div class="card shadow-sm border-warning">
-                <div class="card-body">
+          <div>
+            <div>
+              <div>
+                <div>
                   <FormTitle text="Try-Catch-Rethrow Test" />
                   <form
                     action={actionTryThrowCatchRethrow}
                     method={'post'}
-                    class="needs-validation"
                     novalidate
                   >
                     {/* Name Field */}
-                    <div class="mb-4">
+                    <div>
                       <Label for="name" text="Name" />
                       <input 
-                        class="form-control" 
                         type="text" 
                         name="name" 
                         id="name" 
@@ -51,8 +49,8 @@ export default function ActionTryThrowCatchRethrow() {
                     </div>
 
                     {/* Submit Button */}
-                    <div class="d-flex justify-content-center pt-3 border-top">
-                      <button type="submit" class="btn btn-blue btn-md">Test Try-Catch-Rethrow</button>
+                    <div>
+                      <button type="submit">Test Try-Catch-Rethrow</button>
                     </div>
                   </form>
                 </div>
@@ -60,7 +58,7 @@ export default function ActionTryThrowCatchRethrow() {
             </div>
           </div>
           <Show when={sub.error}>
-            <div class="bg-red">
+            <div>
               <Alert mode="danger">
                 <h3>Error occurred during submission.</h3>
                 <p>{sub.error?.message}</p>
@@ -73,7 +71,7 @@ export default function ActionTryThrowCatchRethrow() {
             </Alert>
           </Show>
           <Show when={sub.pending}>
-            <div class="bg-blue">
+            <div>
               <h2>Pending</h2>
               <h3>input: {sub.input?.[0].toString()}</h3>
             </div>

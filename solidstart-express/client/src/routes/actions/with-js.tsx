@@ -3,7 +3,7 @@ import { Component } from '~/components/component/component'
 import { PageTitle } from '~/components/page-title'
 // ?? import { clientOnly } from '@solidjs/start'
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 
 export default function WithJs() {
   let formRef!: HTMLFormElement
@@ -14,7 +14,6 @@ export default function WithJs() {
         ref={formRef}
         action={addUserNoRedirect}
         method="post"
-        class="result-form"
         onSubmit={(e) => {
           // Wait a tick and then reset the form
           // Otherwise the form inputs are cleard too soon and
@@ -24,15 +23,15 @@ export default function WithJs() {
           }, 0)
         }}
       >
-        <div class="mb-4">
+        <div>
           <Label for="name" text="Name" />
-          <input type="text" id="name" name="name" class="form-input" />
+          <input type="text" id="name" name="name" />
         </div>
-        <div class="mb-4">
+        <div>
           <Label for="age" text="Age" />
-          <input type="number" id="age" name="age" class="form-input" />
+          <input type="number" id="age" name="age" />
         </div>
-        <button type="submit" class="btn btn-blue btn-md">Submit Form</button>
+        <button type="submit">Submit Form</button>
       </form>
     </Component>
   )

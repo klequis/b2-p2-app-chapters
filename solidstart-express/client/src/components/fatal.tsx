@@ -1,9 +1,7 @@
-import { PageTitle } from './page-title'
-
 export default function Fatal(props: { error: Error }) {
   return (
-    <div class="fatal">
-      <PageTitle text="Fatal Error" />
+    <div>
+      <h1>Fatal Error</h1>
       <p>{props.error.message}</p>
     </div>
   )

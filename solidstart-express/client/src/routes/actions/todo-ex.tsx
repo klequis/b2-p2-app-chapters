@@ -5,7 +5,7 @@ import { Component } from '~/components/component/component'
 
 import { PageTitle } from '~/components/page-title'
 import { Button } from '~/components/buttons/button'
-import Label from '../../components/label'
+import Label from '../../components/zz.label'
 
 export default function TodoEx() {
   let nameInputRef!: HTMLInputElement
@@ -14,8 +14,8 @@ export default function TodoEx() {
 
   return (
     <Component filename="actions/todo-ex.tsx" isRouteRoot={true} title="Add User (No Redirect)">
-      <section class="user-form">
-        <header class="header">
+      <section>
+        <header>
           <PageTitle text="Add User" />
 
           <form
@@ -36,26 +36,24 @@ export default function TodoEx() {
               }, 100)
             }}
           >
-            <div class="mb-4">
+            <div>
               <Label for="name" text="Name" />
               <input
                 name="name"
                 id="name"
                 type="text"
-                class="form-input"
                 placeholder="Enter user name"
                 ref={nameInputRef}
                 autofocus
               />
             </div>
 
-            <div class="mb-4">
+            <div>
               <Label for="age" text="Age" />
               <input
                 name="age"
                 id="age"
                 type="number"
-                class="form-input"
                 placeholder="Enter user age"
                 ref={ageInputRef}
               />

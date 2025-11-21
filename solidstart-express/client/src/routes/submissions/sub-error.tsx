@@ -9,7 +9,7 @@ import { Alert } from '~/components/alert'
 import { Component } from '~/components/component/component'
 
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 import FormTitle from '~/components/FormTitle'
 
 export default function SubResult() {
@@ -28,14 +28,14 @@ export default function SubResult() {
   })
   return (
     <Component filename="submissions/sub-error.tsx" isRouteRoot={true} title="submissions>sub-error">
-      <div class="result-container">
+      <div>
         {/* <ErrorBoundary fallback={(err) => (
         <Alert mode="danger">
           <h2>ErrorBoundary caught an error:</h2>
           <p>{err.message}</p>
         </Alert>
       )}> */}
-        <h4 class="console-log-heading">console.log(sub.result)</h4>
+        <h4>console.log(sub.result)</h4>
         <Alert mode="success">
           <h2>I got it to work!</h2>
         </Alert>
@@ -46,47 +46,44 @@ export default function SubResult() {
             <div>
               <Alert mode="danger">
                 <p>Error: {sub.error.message}</p>
-                <button type="button" class="btn btn-gray btn-md" onClick={() => sub.clear()}>Clear</button>
-                <button type="button" class="btn btn-blue btn-md" onClick={async () => sub.retry()}>Retry</button>
+                <button type="button" onClick={() => sub.clear()}>Clear</button>
+                <button type="button" onClick={async () => sub.retry()}>Retry</button>
               </Alert>
             </div>
           )}
         </Show>
         <Show when={!sub.error}>
-          <div class="row justify-content-center mb-4">
-            <div class="col-12 col-md-8 col-lg-6">
-              <div class="card shadow-sm border-danger">
-                <div class="card-body">
+          <div>
+            <div>
+              <div>
+                <div>
                   <FormTitle text="Error Submission Test" />
                   <form
                     action={addUserThrowNoRedirect}
                     method="post"
-                    class="needs-validation"
                     novalidate
                   >
                     {/* Name Field */}
-                    <div class="mb-4">
+                    <div>
                       <Label for="name" text="Name" />
                       <input
                         type="text"
                         id="name"
                         name="name"
                         value="Ian"
-                        class="form-control"
                         placeholder="Enter name (will trigger error)"
                         required
                       />
                     </div>
 
                     {/* Age Field */}
-                    <div class="mb-4">
+                    <div>
                       <Label for="age" text="Age" />
                       <input
                         type="number"
                         id="age"
                         name="age"
                         value="32"
-                        class="form-control"
                         placeholder="Enter age (test error handling)"
                         min="1"
                         max="120"
@@ -95,8 +92,8 @@ export default function SubResult() {
                     </div>
 
                     {/* Submit Button */}
-                    <div class="d-flex justify-content-center pt-3 border-top">
-                      <button type="submit" class="btn btn-blue btn-md">Submit Form (Will Error)</button>
+                    <div>
+                      <button type="submit">Submit Form (Will Error)</button>
                     </div>
                   </form>
                 </div>
@@ -105,9 +102,9 @@ export default function SubResult() {
           </div>
         </Show>
 
-        <div id="sub-result" class="data-section debug-section">
-          <h4 class="console-log-heading">console.log(sub.error)</h4>
-          <pre class="code-output">
+        <div id="sub-result">
+          <h4>console.log(sub.error)</h4>
+          <pre>
             {sub.error
               ? JSON.stringify(sub.error?.message, null, 2)
               : 'undefined'}

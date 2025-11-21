@@ -26,32 +26,25 @@ export function DisplayUser(props: { user: User }) {
 
   return (
     //* tbody > tr
-    <tr class="border-b border-gray-200 hover:bg-gray-50">
+    <tr>
       {/* //* tbody > tr > td */}
       <td>{props.user.id}</td>
-      <td class="py-1 px-2">
+      <td>
         <Link href={`/users/view/${props.user.id}`} text={props.user.name} />
       </td>
-      <td class="py-1 px-2">{props.user.age}</td>
-      <td class="py-1 px-2">
+      <td>{props.user.age}</td>
+      <td>
         {/* Constrain actions column width and keep buttons compact */}
-        <div class="btn-cell">
-          {/* <button
-            class="btn-icon btn-blue btn-xs"
-            title="Edit user"
-            aria-label="Edit user"
-          >
-            <Pencil />
-          </button> */}
+        <div>
           <form action={deleteUser.with(props.user.id)} method="post">
             {/* <LIcon /> */}
-            <button class="lucide-btn">
-              <Trash2 class="lucide-icon" />
+            <button>
+              <Trash2 />
             </button>
           </form>
 
           <Show when={deleting()}>
-            <span class="ml-2 text-red-500 font-semibold">Deleting...</span>
+            <span>Deleting...</span>
           </Show>
         </div>
       </td>

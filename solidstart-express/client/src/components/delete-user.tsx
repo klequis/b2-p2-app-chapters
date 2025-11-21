@@ -10,13 +10,11 @@ export function DeleteUser(props: { id: number }) {
   //   log('blue', 'DeleteUser|props:', props)
   // })
   return (
-    <form id="user-delete" action={deleteUser.with(props.id)} method="post">
-      <button type="submit" class="btn btn-red btn-md">
-        {/* <span class="icon icon-trash">Delete</span> */}
+    <form action={deleteUser.with(props.id)} method="post">
+      <button type="submit">
         Delete
       </button>
     </form>
   )
 }
 
-// {/* <span class="icon icon-trash">Delete</span> */}

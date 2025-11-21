@@ -6,7 +6,7 @@ interface AlertWarningProps {
 
 export default function AlertWarning(props: AlertWarningProps) {
   return (
-    <div class="alert alert-warning py-2">
+    <div >
       {props.children}
     </div>
   )

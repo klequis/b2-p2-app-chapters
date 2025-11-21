@@ -9,7 +9,7 @@ export function DeleteCar(props: { id: number }) {
   // })
   return (
     <form action={deleteCar.with(props.id)} method="post">
-      <button class="lucide-btn" type="submit" title="Delete car" aria-label="Delete car">
+      <button>
         <Trash2 />
       </button>
     </form>

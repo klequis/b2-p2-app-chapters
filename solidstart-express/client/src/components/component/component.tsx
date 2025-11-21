@@ -1,7 +1,6 @@
 import { Title } from '@solidjs/meta'
 import { ParentProps, Show, createSignal } from 'solid-js'
 import { ComponentTitlebar } from '~/components/component/component-titlebar'
-import { PageTitle } from '~/components/page-title'
 
 /**
  * @filename The filename to display in the title bar
@@ -29,7 +28,7 @@ export function Component(
   }
 
   return (
-    <div id="component" class="rounded-md ml-1 mr-1 pb-2 shadow">
+    <div>
       <Title>{props.title}</Title>
       <ComponentTitlebar
         filename={props.filename}
@@ -37,7 +36,7 @@ export function Component(
         toggleCollapse={toggleCollapse}
       />
       {/*//* when open */}
-      <div class="pl-1 pr-1">
+      <div>
         <Show when={!isCollapsed()}>{props.children}</Show>
       </div>
     </div>

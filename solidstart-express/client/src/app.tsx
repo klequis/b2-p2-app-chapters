@@ -2,14 +2,11 @@ import { Router } from '@solidjs/router'
 import { FileRoutes } from '@solidjs/start/router'
 import { RootLayout } from './components/root-layout'
 import { Link, MetaProvider, Title } from '@solidjs/meta'
-import { Component } from './components/component/component'
-
-import './app.css'
 
 export default function App() {
   return (
     <MetaProvider>
-      <main class="app">
+      <main>
 
         <Title>simple-intro</Title>
         <Link rel="preconnect" href="https://fonts.googleapis.com" />

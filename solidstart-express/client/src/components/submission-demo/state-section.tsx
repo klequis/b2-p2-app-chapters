@@ -8,8 +8,8 @@ interface StateSectionProps {
 
 export default function StateSection(props: StateSectionProps) {
   return (
-    <div class={props.className || "mb-2"}>
-      <TextStrongDark>{props.label}</TextStrongDark>:
+    <div>
+      <TextStrongDark>{props.label}:</TextStrongDark>
       {props.children}
     </div>
   )

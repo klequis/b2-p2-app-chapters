@@ -1,12 +1,12 @@
 import { Alert } from '~/components/alert'
 import { Component } from '~/components/component/component'
 
-export default function Alerts() {
+export function Alerts() {
   return (
     <Component filename="src/routes/ui/alerts.tsx" isRouteRoot={true} title="ui>alerts">
-      <div class="p-8 space-y-8">
+      <div>
         <section>
-          <h2 class="text-xl font-semibold mb-4">Alerts</h2>
+          <h2>Alerts</h2>
           <Alert mode="primary">
             This is a primary alert—check it out!
           </Alert>

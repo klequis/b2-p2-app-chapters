@@ -5,7 +5,7 @@ import { getTime } from '~/utils'
 import { Component } from '~/components/component/component'
 
 
-import Label from '~/components/label'
+import Label from '~/components/zz.label'
 import FormTitle from '~/components/FormTitle'
 
 type PendingHistoryEntry = {
@@ -87,43 +87,40 @@ export default function SubPending() {
 
   return (
     <Component filename="submissions/sub-pending.tsx" isRouteRoot={true} title="submissions>sub-pending">
-      <div class="result-container">
-        <h2 class="result-title">sub.pending History</h2>
+      <div>
+        <h2>sub.pending History</h2>
 
-        <div class="row justify-content-center mb-4">
-          <div class="col-12 col-md-8 col-lg-6">
-            <div class="card shadow-sm border-info">
-              <div class="card-body">
+        <div>
+          <div>
+            <div>
+              <div>
                 <FormTitle text="Pending Submission Test" />
                 <form
                   action={addUserNoRedirect}
                   method="post"
-                  class="needs-validation"
                   novalidate
                 >
                   {/* Name Field */}
-                  <div class="mb-4">
+                  <div>
                     <Label for="name" text="Name" />
                     <input
                       type="text"
                       id="name"
                       name="name"
                       value="Ian"
-                      class="form-control"
                       placeholder="Enter name (track pending state)"
                       required
                     />
                   </div>
 
                   {/* Age Field */}
-                  <div class="mb-4">
+                  <div>
                     <Label for="age" text="Age" />
                     <input
                       type="number"
                       id="age"
                       name="age"
                       value="32"
-                      class="form-control"
                       placeholder="Enter age (monitor progress)"
                       min="1"
                       max="120"
@@ -131,8 +128,8 @@ export default function SubPending() {
                     />
                   </div>
                   {/* Submit Button */}
-                  <div class="d-flex justify-content-center pt-3 border-top">
-                    <button type="submit" class="btn btn-blue btn-md">Submit Form</button>
+                  <div>
+                    <button type="submit">Submit Form</button>
                   </div>
                 </form>
               </div>
@@ -140,20 +137,16 @@ export default function SubPending() {
           </div>
         </div>
 
-        <div id="sub-pending" class="data-section debug-section">
-          <h4 class="debug-heading">Current Value</h4>
-          <pre
-            class={`code-output ${
-              currentValueChanged() ? 'value-changed' : ''
-            }`}
-          >
+        <div id="sub-pending">
+          <h4>Current Value</h4>
+          <pre>
             {String(sub.pending)}
           </pre>
 
-          <h4 class="console-log-heading">
+          <h4>
             console.log(sub.pending) - History
           </h4>
-          <pre class="code-output">
+          <pre>
             <For each={pendingHistory()}>
               {(entry) =>
                 entry.isHeader

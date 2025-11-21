@@ -4,6 +4,6 @@ interface TextStrongDarkProps {
 
 export default function TextStrongDark(props: TextStrongDarkProps) {
   return (
-    <strong class="text-dark">{props.children}</strong>
+    <strong>{props.children}</strong>
   )
 }
