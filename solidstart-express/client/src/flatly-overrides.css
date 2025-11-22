@@ -1,6 +1,64 @@
 /* ===== Tailwind-Style Responsive Utilities ===== */
 
+/* xs: breakpoint - Only visible at xs (0-575px) */
+.xs\:bg-red {
+  display: none;
+}
 
+@media (max-width: 575px) {
+  .xs\:bg-red {
+    display: block;
+    background-color: var(--bs-danger);
+  }
+}
+
+/* sm: breakpoint - Only visible at sm (576-767px) */
+.sm\:bg-orange {
+  display: none;
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .sm\:bg-orange {
+    display: block;
+    background-color: var(--bs-warning);
+  }
+}
+
+/* md: breakpoint - Only visible at md (768-991px) */
+.md\:bg-green {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .md\:bg-green {
+    display: block;
+    background-color: var(--bs-success);
+  }
+}
+
+/* lg: breakpoint - Only visible at lg (992-1199px) */
+.lg\:bg-blue {
+  display: none;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .lg\:bg-blue {
+    display: block;
+    background-color: var(--bs-info);
+  }
+}
+
+/* xl: breakpoint - Only visible at xl (1200px+) */
+.xl\:bg-purple {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .xl\:bg-purple {
+    display: block;
+    background-color: #9b59b6;
+  }
+}
 
 /* Background colors */
 .bg-red { background-color: var(--bs-danger); }
