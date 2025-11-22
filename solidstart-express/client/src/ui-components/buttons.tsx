@@ -2,6 +2,8 @@ import { createEffect, createSignal } from 'solid-js'
 import { A } from '@solidjs/router'
 import Trash2 from 'lucide-solid/icons/trash-2'
 import CircleAlert from 'lucide-solid/icons/circle-alert'
+import { Test1 } from '~/components/test/test1'
+import { Test2 } from '~/components/test/test2'
 
 
 export function Buttons() {
@@ -13,6 +15,10 @@ export function Buttons() {
 
   return (
     <>
+    <h2>Buttons</h2>
+    <button class="btn-success-fill">Success Fill</button>
+    <button class="btn-success-outline">Success Outline</button>
+
     <div>{active() ? 'Active' : 'Inactive'}</div>
       <div>
         {/* <A href="#" class="btn btn-success">Success Active</A> */}

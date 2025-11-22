@@ -3,7 +3,9 @@ import { FileRoutes } from '@solidjs/start/router'
 import { RootLayout } from './components/root-layout'
 import { Link, MetaProvider, Title } from '@solidjs/meta'
 import "./flatly.css"
-import "./app.scss"
+import "./buttons.css"
+// import "./app.scss"
+
 export default function App() {
   return (
     <MetaProvider>

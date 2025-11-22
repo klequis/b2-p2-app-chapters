@@ -65,14 +65,14 @@ export default function Users() {
       {/* //TODO: add user functionality */}
       <hr />
       <div style={{ display: 'flex', gap: '30px'}}>
-        <button class="btn">Test</button>
-        <button class="btn-new">Link</button>
+        <button class="btn">B-1</button>
+        <button class="btn-new">B-2</button>
       </div>
       <div>
-        <button class="btn btn-success">Test</button>
-        <button class="btn-new btn-new-success">Link</button>
-        <button class="btn-new btn-success">Link</button>
-        <button class="btn btn-success-active">Active</button>
+        <button class="btn btn-success">B-3</button>
+        <button class="btn-new btn-new-success">B-4</button>
+        <button class="btn-new btn-success">B-5</button>
+        <button class="btn btn-success-active">B-6</button>
       </div>
       <hr />
       <ButtonBar
