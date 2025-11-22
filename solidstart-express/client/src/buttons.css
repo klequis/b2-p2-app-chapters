@@ -1,105 +1,32 @@
-.btn-success-fill {
-  /* Base .btn styles */
-  --bs-btn-padding-x: 0.75rem;
-  --bs-btn-padding-y: 0.375rem;
-  --bs-btn-font-family: ;
-  --bs-btn-font-size: 1rem;
-  --bs-btn-font-weight: 400;
-  --bs-btn-line-height: 1.5;
-  --bs-btn-color: var(--bs-body-color);
-  --bs-btn-bg: transparent;
-  --bs-btn-border-width: var(--bs-border-width);
-  --bs-btn-border-color: transparent;
-  --bs-btn-border-radius: var(--bs-border-radius);
-  --bs-btn-hover-border-color: transparent;
-  --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
-  --bs-btn-disabled-opacity: 0.65;
-  --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);
-  display: inline-block;
-  padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
-  font-family: var(--bs-btn-font-family);
-  font-size: var(--bs-btn-font-size);
-  font-weight: var(--bs-btn-font-weight);
-  line-height: var(--bs-btn-line-height);
-  color: var(--bs-btn-color);
-  text-align: center;
-  text-decoration: none;
-  vertical-align: middle;
-  cursor: pointer;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
-  border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
-  border-radius: var(--bs-btn-border-radius);
-  background-color: var(--bs-btn-bg);
-  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-  
-  /* .btn-success specific styles */
-  --bs-btn-color: #fff;
-  --bs-btn-bg: #18bc9c;
-  --bs-btn-border-color: #18bc9c;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #14a085;
-  --bs-btn-hover-border-color: #13967d;
-  --bs-btn-focus-shadow-rgb: 59, 198, 171;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #13967d;
-  --bs-btn-active-border-color: #128d75;
-  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #18bc9c;
-  --bs-btn-disabled-border-color: #18bc9c;
+:root {
+  /* Button size variables */
+  --btn-pad-xs-x: 0.5rem;
+  --btn-pad-xs-y: 0.25rem;
+  --btn-font-size-xs: 0.875rem;
+  --btn-font-size-sm: 0.875rem;
+  --btn-font-size-md: 1rem;
+  --btn-font-size-lg: 1.25rem;
+  --btn-pad-sm-x: 0.625rem;
+  --btn-pad-sm-y: 0.3125rem;
+  --btn-pad-md-x: 0.75rem;
+  --btn-pad-md-y: 0.375rem;
+  --btn-pad-lg-x: 1rem;
+  --btn-pad-lg-y: 0.5rem;
+  --btn-border-radius-xs: 0.25rem;
+  --btn-border-radius-sm: 0.3rem;
+  --btn-border-radius-md: 0.375rem;
+  --btn-border-radius-lg: 0.5rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn-success-fill {
-    transition: none;
-  }
-}
 
-.btn-success-fill:hover {
-  color: var(--bs-btn-hover-color);
-  background-color: var(--bs-btn-hover-bg);
-  border-color: var(--bs-btn-hover-border-color);
-}
 
-.btn-success-fill:focus-visible {
-  color: var(--bs-btn-hover-color);
-  background-color: var(--bs-btn-hover-bg);
-  border-color: var(--bs-btn-hover-border-color);
-  outline: 0;
-  box-shadow: var(--bs-btn-focus-box-shadow);
-}
-
-.btn-success-fill:active,
-.btn-success-fill.active,
-.btn-success-fill.show {
-  color: var(--bs-btn-active-color);
-  background-color: var(--bs-btn-active-bg);
-  border-color: var(--bs-btn-active-border-color);
-}
-
-.btn-success-fill:active:focus-visible,
-.btn-success-fill.active:focus-visible,
-.btn-success-fill.show:focus-visible {
-  box-shadow: var(--bs-btn-focus-box-shadow);
-}
-
-.btn-success-fill:disabled,
-.btn-success-fill.disabled,
-fieldset:disabled .btn-success-fill {
-  color: var(--bs-btn-disabled-color);
-  pointer-events: none;
-  background-color: var(--bs-btn-disabled-bg);
-  border-color: var(--bs-btn-disabled-border-color);
-  opacity: var(--bs-btn-disabled-opacity);
-}
-
-.btn-success-outline {
+.btn-success {
   /* Base .btn-new styles */
   display: inline-block;
   padding: 0.375rem 0.75rem;
-  font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family: Lato, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol';
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
@@ -111,8 +38,9 @@ fieldset:disabled .btn-success-fill {
   -webkit-user-select: none;
   -moz-user-select: none;
   user-select: none;
-  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-  
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
   /* .btn-new-success specific styles */
   color: #18bc9c;
   background-color: transparent;
@@ -120,18 +48,18 @@ fieldset:disabled .btn-success-fill {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-success-outline {
+  .btn-success {
     transition: none;
   }
 }
 
-.btn-success-outline:hover {
+.btn-success:hover {
   color: #fff;
   background-color: #18bc9c;
   border-color: #18bc9c;
 }
 
-.btn-success-outline:focus-visible {
+.btn-success:focus-visible {
   color: #fff;
   background-color: #18bc9c;
   border-color: #18bc9c;
@@ -139,26 +67,46 @@ fieldset:disabled .btn-success-fill {
   box-shadow: 0 0 0 0.25rem rgba(24, 188, 156, 0.5);
 }
 
-.btn-success-outline:active,
-.btn-success-outline.active,
-.btn-success-outline.show {
+.btn-success:active,
+.btn-success.active,
+.btn-success.show {
   color: #fff;
   background-color: #18bc9c;
   border-color: #18bc9c;
 }
 
-.btn-success-outline:active:focus-visible,
-.btn-success-outline.active:focus-visible,
-.btn-success-outline.show:focus-visible {
+.btn-success:active:focus-visible,
+.btn-success.active:focus-visible,
+.btn-success.show:focus-visible {
   box-shadow: 0 0 0 0.25rem rgba(24, 188, 156, 0.5);
 }
 
-.btn-success-outline:disabled,
-.btn-success-outline.disabled,
-fieldset:disabled .btn-success-outline {
+.btn-success:disabled,
+.btn-success.disabled,
+fieldset:disabled .btn-success {
   color: #18bc9c;
   background-color: transparent;
   border-color: #18bc9c;
   pointer-events: none;
   opacity: 0.65;
+}
+.btn-xs {
+  padding: var(--btn-pad-xs-y) var(--btn-pad-xs-x);
+  font-size: var(--btn-font-size-xs);
+  border-radius: var(--btn-border-radius-xs);
+}
+.btn-sm {
+  padding: var(--btn-pad-sm-y) var(--btn-pad-sm-x);
+  font-size: var(--btn-font-size-sm);
+  border-radius: var(--btn-border-radius-sm);
+}
+.btn-md {
+  padding: var(--btn-pad-md-y) var(--btn-pad-md-x);
+  font-size: var(--btn-font-size-md);
+  border-radius: var(--btn-border-radius-md);
+}
+.btn-lg {
+  padding: var(--btn-pad-lg-y) var(--btn-pad-lg-x);
+  font-size: var(--btn-font-size-lg);
+  border-radius: var(--btn-border-radius-lg);
 }

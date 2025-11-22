@@ -2,7 +2,7 @@ import { Router } from '@solidjs/router'
 import { FileRoutes } from '@solidjs/start/router'
 import { RootLayout } from './components/root-layout'
 import { Link, MetaProvider, Title } from '@solidjs/meta'
-import "./flatly.css"
+// import "./flatly.css"
 import "./buttons.css"
 // import "./app.scss"
 
