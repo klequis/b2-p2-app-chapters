@@ -35,6 +35,20 @@ export function Buttons() {
         <button class="btn btn-danger btn-lg">Danger (lg)</button>
       </div>
       <div class="button-row">
+        <A href="#" class="btn-link btn-success btn-xs">
+          Link xs
+        </A>
+        <A href="#" class="btn-link btn-success btn-sm">
+          Link sm
+        </A>
+        <A href="#" class="btn-link btn-warn btn-md">
+          Link md
+        </A>
+        <A href="#" class="btn-link btn-danger btn-lg">
+          Link lg
+        </A>
+      </div>
+      <div class="button-row">
         <button class="btn-icon btn-success btn-xs">
           <ThumbsUp />
         </button>
