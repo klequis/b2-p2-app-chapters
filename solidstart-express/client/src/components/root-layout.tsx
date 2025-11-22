@@ -7,7 +7,9 @@ import Breakpoint from './breakpoint'
 export function RootLayout(props: RouteSectionProps) {
   return (
     <div>
+      <h2>break</h2>
       <Breakpoint />
+      <h2>/break</h2>
       <Component
         filename="components/root-layout.tsx"
         collapsible={false}

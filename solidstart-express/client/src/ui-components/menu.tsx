@@ -60,6 +60,14 @@ export function Menu() {
     }
   })
 
+  const getColumnClass = () => {
+    if (store.openGroup >= 0) {
+      const cols = store.groups[store.openGroup].dropdownCols
+      return `nav-menu-dropdown-links-cols-${cols}`
+    }
+    return ''
+  }
+
   return (
     <div class="nav-menu-container">
       <nav class="nav-menu">
@@ -70,7 +78,7 @@ export function Menu() {
 
       <Show when={store.openGroup >= 0}>
         <div class="nav-menu-dropdown">
-          <div class="nav-menu-dropdown-links">
+          <div class={`nav-menu-dropdown-links ${getColumnClass()}`}>
             <For each={store.groups[store.openGroup].links}>
               {(link) => (
                 <A 

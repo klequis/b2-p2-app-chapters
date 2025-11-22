@@ -1,0 +1,109 @@
+.container {
+  display: flex;
+  width: 100%;
+}
+
+.span {
+  flex: 1;
+  padding: 0.1rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* Base classes - always visible unless overridden */
+.block {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Background colors */
+.bgRed {
+  background-color: #e74c3c;
+}
+
+.bgOrange {
+  background-color: #f39c12;
+}
+
+.bgGreen {
+  background-color: #18bc9c;
+}
+
+.bgBlue {
+  background-color: #3498db;
+}
+
+.bgPurple {
+  background-color: #9b59b6;
+}
+
+.bgDark {
+  background-color: #2c3e50;
+}
+
+/* xs: prefix - applies from 0px+ (default, no media query needed) */
+.xs\:block {
+  display: block;
+}
+
+.xs\:hidden {
+  display: none;
+}
+
+/* sm: prefix - applies from 576px+ */
+@media (min-width: 576px) {
+  .sm\:block {
+    display: block;
+  }
+  
+  .sm\:hidden {
+    display: none;
+  }
+}
+
+/* md: prefix - applies from 768px+ */
+@media (min-width: 768px) {
+  .md\:block {
+    display: block;
+  }
+  
+  .md\:hidden {
+    display: none;
+  }
+}
+
+/* lg: prefix - applies from 992px+ */
+@media (min-width: 992px) {
+  .lg\:block {
+    display: block;
+  }
+  
+  .lg\:hidden {
+    display: none;
+  }
+}
+
+/* xl: prefix - applies from 1200px+ */
+@media (min-width: 1200px) {
+  .xl\:block {
+    display: block;
+  }
+  
+  .xl\:hidden {
+    display: none;
+  }
+}
+
+/* xxl: prefix - applies from 1400px+ */
+@media (min-width: 1400px) {
+  .xxl\:block {
+    display: block;
+  }
+  
+  .xxl\:hidden {
+    display: none;
+  }
+}

@@ -1,12 +1,11 @@
 export default function Breakpoint() {
   return (
     <div>
-      <span>xs</span>
-      <span>sm</span>
-      <span>md</span>
-      <span>lg</span>
-      <span>xl</span>
-      <span>2xl</span>
+      <span class="xs:bg-red">xs</span>
+      <span class="sm:bg-orange">sm</span>
+      <span class="md:bg-green">md</span>
+      <span class="lg:bg-blue">lg</span>
+      <span class="xl:bg-purple">xl</span>
     </div>
   )
 }

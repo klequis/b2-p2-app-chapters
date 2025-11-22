@@ -1,3 +1,16 @@
+/* ===== Tailwind-Style Responsive Utilities ===== */
+
+
+
+/* Background colors */
+.bg-red { background-color: var(--bs-danger); }
+.bg-orange { background-color: var(--bs-warning); }
+.bg-green { background-color: var(--bs-success); }
+.bg-blue { background-color: var(--bs-info); }
+.bg-purple { background-color: #9b59b6; }
+.bg-dark { background-color: var(--bs-primary); }
+.bg-white { background-color: #fff; }
+
 /* ===== Tabbed Menu Styles ===== */
 
 /* Menu container wrapper */
@@ -33,7 +46,7 @@
 /* Menu link base styles (for both tabs and buttons) */
 .nav-menu-link {
   display: block;
-  padding: 0.5rem 2rem;
+  padding: 0.5rem 1rem;
   margin-bottom: -1px;
   font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   font-size: 1rem;
@@ -97,9 +110,18 @@
 
 /* Dropdown links container */
 .nav-menu-dropdown-links {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 0.5rem;
+}
+
+/* 2-column layout */
+.nav-menu-dropdown-links-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* 3-column layout */
+.nav-menu-dropdown-links-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 /* Dropdown link */
@@ -118,6 +140,127 @@
 }
 
 .nav-menu-dropdown-link.active {
+  background-color: #18bc9c;
+  color: #fff;
+  font-weight: 500;
+}
+
+
+/* ===== Mobile Menu Styles ===== */
+
+/* Mobile menu container */
+.nav-menu-mobile-container {
+  margin-bottom: 1rem;
+}
+
+/* Hamburger button */
+.nav-menu-mobile-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: none;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.nav-menu-mobile-hamburger:hover {
+  background-color: #f8f9fa;
+}
+
+.nav-menu-mobile-hamburger:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(44, 62, 80, 0.25);
+}
+
+/* Hamburger lines */
+.nav-menu-mobile-hamburger-line {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  background-color: #2c3e50;
+  border-radius: 2px;
+}
+
+/* Mobile menu nav */
+.nav-menu-mobile {
+  margin-top: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+/* Mobile menu group */
+.nav-menu-mobile-group {
+  border-bottom: 1px solid #ced4da;
+}
+
+.nav-menu-mobile-group:last-child {
+  border-bottom: none;
+}
+
+/* Mobile menu group button */
+.nav-menu-mobile-group-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2c3e50;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.nav-menu-mobile-group-btn:hover {
+  background-color: #f8f9fa;
+  color: #18bc9c;
+}
+
+.nav-menu-mobile-group-btn.active {
+  background-color: #f8f9fa;
+  color: #18bc9c;
+}
+
+/* Mobile menu chevron */
+.nav-menu-mobile-chevron {
+  font-size: 0.75rem;
+  transition: transform 0.15s ease-in-out;
+}
+
+/* Mobile menu links container */
+.nav-menu-mobile-links {
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+  border-top: 1px solid #ced4da;
+}
+
+/* Mobile menu link */
+.nav-menu-mobile-link {
+  display: block;
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-size: 0.875rem;
+  color: #2c3e50;
+  text-decoration: none;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.nav-menu-mobile-link:hover {
+  background-color: #e9ecef;
+  color: #18bc9c;
+}
+
+.nav-menu-mobile-link.active {
   background-color: #18bc9c;
   color: #fff;
   font-weight: 500;
