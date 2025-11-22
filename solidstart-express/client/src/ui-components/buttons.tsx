@@ -16,32 +16,50 @@ export function Buttons() {
   return (
     <>
       <h2>Buttons</h2>
-      <div>
+      <div class="button-row">
         <button class="btn btn-success btn-xs">Success (xs)</button>
         <button class="btn btn-success btn-sm">Success (sm)</button>
         <button class="btn btn-success btn-md">Success (md)</button>
         <button class="btn btn-success btn-lg">Success (lg)</button>
       </div>
-      <div>
+      <div class="button-row">
         <button class="btn btn-warn btn-xs">Warn (xs)</button>
         <button class="btn btn-warn btn-sm">Warn (sm)</button>
         <button class="btn btn-warn btn-md">Warn (md)</button>
         <button class="btn btn-warn btn-lg">Warn (lg)</button>
       </div>
-      <div>
+      <div class="button-row">
         <button class="btn btn-danger btn-xs">Danger (xs)</button>
         <button class="btn btn-danger btn-sm">Danger (sm)</button>
         <button class="btn btn-danger btn-md">Danger (md)</button>
         <button class="btn btn-danger btn-lg">Danger (lg)</button>
       </div>
-      <div>
-        <button class="btn-icon btn-success">
+      <div class="button-row">
+        <button class="btn-icon btn-success btn-xs">
           <ThumbsUp />
         </button>
-        <button class="btn-icon btn-warn">
+        <button class="btn-icon btn-success btn-md">
+          <ThumbsUp />
+        </button>
+        <button class="btn-icon btn-success btn-lg">
+          <ThumbsUp />
+        </button>
+        <button class="btn-icon btn-warn btn-xs">
           <CircleAlert />
         </button>
-        <button class="btn-icon btn-danger">
+        <button class="btn-icon btn-warn btn-md">
+          <CircleAlert />
+        </button>
+        <button class="btn-icon btn-warn btn-lg">
+          <CircleAlert />
+        </button>
+        <button class="btn-icon btn-danger btn-xs">
+          <Trash2 />
+        </button>
+        <button class="btn-icon btn-danger btn-md">
+          <Trash2 />
+        </button>
+        <button class="btn-icon btn-danger btn-lg">
           <Trash2 />
         </button>
       </div>

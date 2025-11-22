@@ -4,6 +4,7 @@ import { RootLayout } from './components/root-layout'
 import { Link, MetaProvider, Title } from '@solidjs/meta'
 // import "./flatly.css"
 import "./buttons.css"
+import "./ui.css"
 // import "./app.scss"
 
 export default function App() {

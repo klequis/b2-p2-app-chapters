@@ -23,19 +23,6 @@ export const route = {
   },
 } satisfies RouteDefinition
 
-/*
-//? Use of "!" non-null assertion operator
-//? --------------------------------------
-// const contactsLength = () => contacts()?.length || 0;
-// https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-
-//* `users()?.length! > 0` the `!` is well protected
-//*  by <Show when={users()}> and we can safely use
-//*  the non-null assertion operator `!` to tell TypeScript
-//*  that `users()?.length` will not be null or undefined.
-
-//! const users: AccessorWithLatest<Error | User[] | undefined> 
-*/
-
 const getUserById = (users: User[], id: number): User | undefined => {
   return users.find((u) => u.id === id)
 }
@@ -47,11 +34,6 @@ const getUserNameById = (users: User[], id: number): string => {
 
 export default function Users() {
   const users = createAsyncStore(() => getUsers(), {
-    //* setting a typed initial value simplifies the syntax
-    //* in the JSX in the rturn statement.
-    //TODO: If you have time, explain
-    //TODO: what it would be if you din't set the initial value
-    //TODO: maybe show what it would be if the return type were simplier
     initialValue: { success: true, data: [] as User[], error: null },
   })
   const sub = useSubmission(deleteUser)
@@ -62,23 +44,10 @@ export default function Users() {
 
   return (
     <Component filename="users/(users).tsx" isRouteRoot={true} title="Users">
-      {/* //TODO: add user functionality */}
-      <hr />
-      <div style={{ display: 'flex', gap: '30px'}}>
-        <button class="btn">B-1</button>
-        <button class="btn-new">B-2</button>
-      </div>
-      <div>
-        <button class="btn btn-success">B-3</button>
-        <button class="btn-new btn-new-success">B-4</button>
-        <button class="btn-new btn-success">B-5</button>
-        <button class="btn btn-success-active">B-6</button>
-      </div>
-      <hr />
       <ButtonBar
         right={
           <>
-            <button class="btn">
+            <button class="btn-icon btn-success btn-md">
               <A href="/users/add">Add User</A>
             </button>
             <ResetData dataset="users" />
