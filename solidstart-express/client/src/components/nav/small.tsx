@@ -1,7 +1,6 @@
 import { For, Show, createSignal, onCleanup, createEffect } from 'solid-js'
 import { A, useLocation } from '@solidjs/router'
 import { navGroups } from './nav-groups'
-// import { DropdownChevron } from '~/icons/dropdown-chevron'
 import { BreadcrumbChevron } from '~/icons/breadcrumb-chevron'
 import Menu from 'lucide-solid/icons/menu';
 import ChavronDown from 'lucide-solid/icons/chevron-down';

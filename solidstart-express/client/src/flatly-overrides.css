@@ -60,6 +60,18 @@
   }
 }
 
+/* xs: junk - Only at xs (0-575px) */
+.xs\:junk {
+  display: none;
+}
+
+@media (max-width: 575px) {
+  .xs\:junk {
+    display: block;
+    padding: 2rem;
+  }
+}
+
 /* Background colors */
 .bg-red { background-color: var(--bs-danger); }
 .bg-orange { background-color: var(--bs-warning); }
@@ -698,4 +710,8 @@ fieldset:disabled .btn-danger-lg {
   border-color: #e74c3c;
   pointer-events: none;
   opacity: 0.65;
+}
+
+.junk {
+  padding: 2rem;
 }
