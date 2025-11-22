@@ -63,10 +63,22 @@ export default function Users() {
   return (
     <Component filename="users/(users).tsx" isRouteRoot={true} title="Users">
       {/* //TODO: add user functionality */}
+      <hr />
+      <div style={{ display: 'flex', gap: '30px'}}>
+        <button class="btn">Test</button>
+        <button class="btn-new">Link</button>
+      </div>
+      <div>
+        <button class="btn btn-success">Test</button>
+        <button class="btn-new btn-new-success">Link</button>
+        <button class="btn-new btn-success">Link</button>
+        <button class="btn btn-success-active">Active</button>
+      </div>
+      <hr />
       <ButtonBar
         right={
           <>
-            <button>
+            <button class="btn">
               <A href="/users/add">Add User</A>
             </button>
             <ResetData dataset="users" />
@@ -79,9 +91,7 @@ export default function Users() {
         <Alert mode="danger">
           <div>
             <div>
-              <span>
-                Deleting user #{sub.input?.[0].toString()}
-              </span>
+              <span>Deleting user #{sub.input?.[0].toString()}</span>
               <br />
               <span>
                 {getUserNameById(users().data, sub.input?.[0] as number)}
@@ -123,7 +133,7 @@ export default function Users() {
 
             <Match when={users().data.length > 0}>
               <div>
-                <table>
+                <table class="table table-sm table-hover">
                   <TableHead />
                   <tbody>
                     <For each={users().data}>
@@ -146,7 +156,6 @@ function TableHead() {
     <thead>
       {/* thead > tr */}
       <tr>
-        {/* thead > tr > th */}
         <th>ID</th>
         <th>Name</th>
         <th>Age</th>

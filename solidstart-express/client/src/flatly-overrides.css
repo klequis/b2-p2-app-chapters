@@ -1,0 +1,374 @@
+
+
+/* Shared base styles for all btn-success-*, btn-warn-*, and btn-danger-* variants */
+.btn-success-xs,
+.btn-success-sm,
+.btn-success-md,
+.btn-success-lg,
+.btn-warn-xs,
+.btn-warn-sm,
+.btn-warn-md,
+.btn-warn-lg,
+.btn-danger-xs,
+.btn-danger-sm,
+.btn-danger-md,
+.btn-danger-lg {
+  /* Layout */
+  display: inline-block;
+  
+  /* Typography */
+  font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  
+  /* Visual */
+  vertical-align: middle;
+  cursor: pointer;
+  
+  /* User interaction */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  
+  /* Transitions */
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  
+  /* Base styles */
+  background-color: transparent;
+  border: 1px solid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-success-xs,
+  .btn-success-sm,
+  .btn-success-md,
+  .btn-success-lg,
+  .btn-warn-xs,
+  .btn-warn-sm,
+  .btn-warn-md,
+  .btn-warn-lg,
+  .btn-danger-xs,
+  .btn-danger-sm,
+  .btn-danger-md,
+  .btn-danger-lg {
+    transition: none;
+  }
+}
+
+/* Success color */
+.btn-success-xs,
+.btn-success-sm,
+.btn-success-md,
+.btn-success-lg {
+  color: #18bc9c;
+  border-color: #18bc9c;
+}
+
+/* Warning color */
+.btn-warn-xs,
+.btn-warn-sm,
+.btn-warn-md,
+.btn-warn-lg {
+  color: #f39c12;
+  border-color: #f39c12;
+}
+
+/* Danger color */
+.btn-danger-xs,
+.btn-danger-sm,
+.btn-danger-md,
+.btn-danger-lg {
+  color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+/* Size-specific properties for success */
+.btn-success-xs {
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.btn-success-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+}
+
+.btn-success-md {
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  border-radius: 0.375rem;
+}
+
+.btn-success-lg {
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+  border-radius: 0.5rem;
+}
+
+/* Size-specific properties for warning */
+.btn-warn-xs {
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.btn-warn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+}
+
+.btn-warn-md {
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  border-radius: 0.375rem;
+}
+
+.btn-warn-lg {
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+  border-radius: 0.5rem;
+}
+
+/* Danger sizes */
+.btn-danger-xs {
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.btn-danger-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+}
+
+.btn-danger-md {
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  border-radius: 0.375rem;
+}
+
+.btn-danger-lg {
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+  border-radius: 0.5rem;
+}
+
+/* Shared hover state */
+.btn-success-xs:hover,
+.btn-success-sm:hover,
+.btn-success-md:hover,
+.btn-success-lg:hover,
+.btn-warn-xs:hover,
+.btn-warn-sm:hover,
+.btn-warn-md:hover,
+.btn-warn-lg:hover,
+.btn-danger-xs:hover,
+.btn-danger-sm:hover,
+.btn-danger-md:hover,
+.btn-danger-lg:hover {
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+}
+
+/* Success focus-visible state */
+.btn-success-xs:focus-visible,
+.btn-success-sm:focus-visible,
+.btn-success-md:focus-visible,
+.btn-success-lg:focus-visible {
+  color: #18bc9c;
+  background-color: transparent;
+  border-color: #18bc9c;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(24, 188, 156, 0.5);
+}
+
+/* Warning focus-visible state */
+.btn-warn-xs:focus-visible,
+.btn-warn-sm:focus-visible,
+.btn-warn-md:focus-visible,
+.btn-warn-lg:focus-visible {
+  color: #f39c12;
+  background-color: transparent;
+  border-color: #f39c12;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(243, 156, 18, 0.5);
+}
+
+/* Danger focus-visible state */
+.btn-danger-xs:focus-visible,
+.btn-danger-sm:focus-visible,
+.btn-danger-md:focus-visible,
+.btn-danger-lg:focus-visible {
+  color: #e74c3c;
+  background-color: transparent;
+  border-color: #e74c3c;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(231, 76, 60, 0.5);
+}
+
+/* Success active state */
+.btn-success-xs:active,
+.btn-success-xs.active,
+.btn-success-xs.show,
+.btn-success-sm:active,
+.btn-success-sm.active,
+.btn-success-sm.show,
+.btn-success-md:active,
+.btn-success-md.active,
+.btn-success-md.show,
+.btn-success-lg:active,
+.btn-success-lg.active,
+.btn-success-lg.show {
+  color: #18bc9c;
+  background-color: transparent;
+  border-color: #18bc9c;
+}
+
+/* Warning active state */
+.btn-warn-xs:active,
+.btn-warn-xs.active,
+.btn-warn-xs.show,
+.btn-warn-sm:active,
+.btn-warn-sm.active,
+.btn-warn-sm.show,
+.btn-warn-md:active,
+.btn-warn-md.active,
+.btn-warn-md.show,
+.btn-warn-lg:active,
+.btn-warn-lg.active,
+.btn-warn-lg.show {
+  color: #f39c12;
+  background-color: transparent;
+  border-color: #f39c12;
+}
+
+/* Danger active state */
+.btn-danger-xs:active,
+.btn-danger-xs.active,
+.btn-danger-xs.show,
+.btn-danger-sm:active,
+.btn-danger-sm.active,
+.btn-danger-sm.show,
+.btn-danger-md:active,
+.btn-danger-md.active,
+.btn-danger-md.show,
+.btn-danger-lg:active,
+.btn-danger-lg.active,
+.btn-danger-lg.show {
+  color: #e74c3c;
+  background-color: transparent;
+  border-color: #e74c3c;
+}
+
+/* Success active + focus-visible state */
+.btn-success-xs:active:focus-visible,
+.btn-success-xs.active:focus-visible,
+.btn-success-xs.show:focus-visible,
+.btn-success-sm:active:focus-visible,
+.btn-success-sm.active:focus-visible,
+.btn-success-sm.show:focus-visible,
+.btn-success-md:active:focus-visible,
+.btn-success-md.active:focus-visible,
+.btn-success-md.show:focus-visible,
+.btn-success-lg:active:focus-visible,
+.btn-success-lg.active:focus-visible,
+.btn-success-lg.show:focus-visible {
+  box-shadow: 0 0 0 0.25rem rgba(24, 188, 156, 0.5);
+}
+
+/* Warning active + focus-visible state */
+.btn-warn-xs:active:focus-visible,
+.btn-warn-xs.active:focus-visible,
+.btn-warn-xs.show:focus-visible,
+.btn-warn-sm:active:focus-visible,
+.btn-warn-sm.active:focus-visible,
+.btn-warn-sm.show:focus-visible,
+.btn-warn-md:active:focus-visible,
+.btn-warn-md.active:focus-visible,
+.btn-warn-md.show:focus-visible,
+.btn-warn-lg:active:focus-visible,
+.btn-warn-lg.active:focus-visible,
+.btn-warn-lg.show:focus-visible {
+  box-shadow: 0 0 0 0.25rem rgba(243, 156, 18, 0.5);
+}
+
+/* Danger active + focus-visible state */
+.btn-danger-xs:active:focus-visible,
+.btn-danger-xs.active:focus-visible,
+.btn-danger-xs.show:focus-visible,
+.btn-danger-sm:active:focus-visible,
+.btn-danger-sm.active:focus-visible,
+.btn-danger-sm.show:focus-visible,
+.btn-danger-md:active:focus-visible,
+.btn-danger-md.active:focus-visible,
+.btn-danger-md.show:focus-visible,
+.btn-danger-lg:active:focus-visible,
+.btn-danger-lg.active:focus-visible,
+.btn-danger-lg.show:focus-visible {
+  box-shadow: 0 0 0 0.25rem rgba(231, 76, 60, 0.5);
+}
+
+/* Success disabled state */
+.btn-success-xs:disabled,
+.btn-success-xs.disabled,
+fieldset:disabled .btn-success-xs,
+.btn-success-sm:disabled,
+.btn-success-sm.disabled,
+fieldset:disabled .btn-success-sm,
+.btn-success-md:disabled,
+.btn-success-md.disabled,
+fieldset:disabled .btn-success-md,
+.btn-success-lg:disabled,
+.btn-success-lg.disabled,
+fieldset:disabled .btn-success-lg {
+  color: #18bc9c;
+  background-color: transparent;
+  border-color: #18bc9c;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* Warning disabled state */
+.btn-warn-xs:disabled,
+.btn-warn-xs.disabled,
+fieldset:disabled .btn-warn-xs,
+.btn-warn-sm:disabled,
+.btn-warn-sm.disabled,
+fieldset:disabled .btn-warn-sm,
+.btn-warn-md:disabled,
+.btn-warn-md.disabled,
+fieldset:disabled .btn-warn-md,
+.btn-warn-lg:disabled,
+.btn-warn-lg.disabled,
+fieldset:disabled .btn-warn-lg {
+  color: #f39c12;
+  background-color: transparent;
+  border-color: #f39c12;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* Danger disabled state */
+.btn-danger-xs:disabled,
+.btn-danger-xs.disabled,
+fieldset:disabled .btn-danger-xs,
+.btn-danger-sm:disabled,
+.btn-danger-sm.disabled,
+fieldset:disabled .btn-danger-sm,
+.btn-danger-md:disabled,
+.btn-danger-md.disabled,
+fieldset:disabled .btn-danger-md,
+.btn-danger-lg:disabled,
+.btn-danger-lg.disabled,
+fieldset:disabled .btn-danger-lg {
+  color: #e74c3c;
+  background-color: transparent;
+  border-color: #e74c3c;
+  pointer-events: none;
+  opacity: 0.65;
+}
