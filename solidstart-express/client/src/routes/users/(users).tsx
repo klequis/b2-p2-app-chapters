@@ -23,19 +23,6 @@ export const route = {
   },
 } satisfies RouteDefinition
 
-/*
-//? Use of "!" non-null assertion operator
-//? --------------------------------------
-// const contactsLength = () => contacts()?.length || 0;
-// https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-
-//* `users()?.length! > 0` the `!` is well protected
-//*  by <Show when={users()}> and we can safely use
-//*  the non-null assertion operator `!` to tell TypeScript
-//*  that `users()?.length` will not be null or undefined.
-
-//! const users: AccessorWithLatest<Error | User[] | undefined> 
-*/
-
 const getUserById = (users: User[], id: number): User | undefined => {
   return users.find((u) => u.id === id)
 }
@@ -73,12 +60,16 @@ export default function Users() {
         <button class="btn-new btn-new-success">B-4</button>
         <button class="btn-new btn-success">B-5</button>
         <button class="btn btn-success-active">B-6</button>
+        <button class="btn-icon btn-success btn-md">
       </div>
       <hr />
       <ButtonBar
         right={
           <>
             <button class="btn">
+              <A href="/users/add">Add User</A>
+            </button>
+            <button class="btn-icon btn-success btn-md">
               <A href="/users/add">Add User</A>
             </button>
             <ResetData dataset="users" />
