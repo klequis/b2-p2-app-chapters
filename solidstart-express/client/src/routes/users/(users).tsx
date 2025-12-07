@@ -50,6 +50,9 @@ export default function Users() {
             <button class="btn-icon btn-success btn-md">
               <A href="/users/add">Add User</A>
             </button>
+            <button class="btn-icon btn-success btn-md">
+              <A href="/users/add">Add User</A>
+            </button>
             <ResetData dataset="users" />
           </>
         }

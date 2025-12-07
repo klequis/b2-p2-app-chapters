@@ -14,7 +14,7 @@ export function RootLayout(props: RouteSectionProps) {
         isRouteRoot={false}
         title="Root Layout"
       >
-        {/* <Nav /> */}
+        <Nav />
         <Suspense>
           {/*//TODO: re-enable ErrorBoundary */}
           {/* <ErrorBoundary fallback={<div>ErrorBoundary in RootLayout</div>}> */}
